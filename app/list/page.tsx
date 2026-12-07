@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { SUB_COUNTY_COUNTS } from "../../lib/data";
 
 const properties = [
   {
@@ -44,6 +45,16 @@ const properties = [
     rating: 4.95,
     beds: 2, baths: 2, reviews: 142,
     images: ["/images/safari-camp-chairs.jpg", "/images/wooden-boat.jpg", "/images/safari-roof.jpg"]
+  },
+  {
+    id: 5,
+    name: "Property Name 5",
+    location: "Saku, Marsabit",
+    price: 5100,
+    priceCategory: "mid",
+    rating: 4.62,
+    beds: 2, baths: 1, reviews: 47,
+    images: ["/images/coffee-sheep.jpg", "/images/safari-lounge.jpg", "/images/food-cooking.jpg"]
   }
 ];
 
@@ -51,12 +62,21 @@ export default function ListPage() {
   const [filterMid, setFilterMid] = useState(true);
   const [filterUnder, setFilterUnder] = useState(false);
   const [filterOver, setFilterOver] = useState(false);
+  const [rating47, setRating47] = useState(true);
+  const [rating45, setRating45] = useState(false);
+
+  const anyPriceFilter = filterUnder || filterMid || filterOver;
+  // Ticked rating boxes combine like the price boxes: the lowest ticked
+  // threshold applies. Nothing ticked means no rating filter.
+  const minRating = rating45 ? 4.5 : rating47 ? 4.7 : 0;
 
   const filteredProperties = properties.filter(p => {
-    if (p.priceCategory === "mid" && filterMid) return true;
-    if (p.priceCategory === "under4000" && filterUnder) return true;
-    if (p.priceCategory === "over8000" && filterOver) return true;
-    return false;
+    const priceOk =
+      !anyPriceFilter ||
+      (p.priceCategory === "mid" && filterMid) ||
+      (p.priceCategory === "under4000" && filterUnder) ||
+      (p.priceCategory === "over8000" && filterOver);
+    return priceOk && p.rating >= minRating;
   });
 
   return (
@@ -72,8 +92,8 @@ export default function ListPage() {
       </nav>
 
       <div className="mb-8">
-        <h1 className="text-[26px] font-semibold tracking-tight text-gray-900">45 properties in Saku</h1>
-        <p className="text-sm text-gray-500 mt-1">List supplied per sub-county · Prices per night</p>
+        <h1 className="text-[26px] font-semibold tracking-tight text-gray-900">{SUB_COUNTY_COUNTS.Saku} properties in Saku</h1>
+        <p className="text-sm text-gray-500 mt-1">List supplied per sub-county · Prices per night · Showing {filteredProperties.length} sample listings</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-8 items-start">
@@ -98,8 +118,8 @@ export default function ListPage() {
           
           <div className="border-b border-gray-200 pb-5 mb-5">
             <h4 className="font-semibold text-sm mb-3">Rating</h4>
-            <label className="flex items-center gap-3 py-1.5 text-sm cursor-pointer"><input type="checkbox" className="w-4 h-4 accent-[#ff385c]" defaultChecked /> <span>4.7 and above</span></label>
-            <label className="flex items-center gap-3 py-1.5 text-sm cursor-pointer"><input type="checkbox" className="w-4 h-4 accent-[#ff385c]" /> <span>4.5 and above</span></label>
+            <label className="flex items-center gap-3 py-1.5 text-sm cursor-pointer"><input type="checkbox" className="w-4 h-4 accent-[#ff385c]" checked={rating47} onChange={(e) => setRating47(e.target.checked)} /> <span>4.7 and above</span></label>
+            <label className="flex items-center gap-3 py-1.5 text-sm cursor-pointer"><input type="checkbox" className="w-4 h-4 accent-[#ff385c]" checked={rating45} onChange={(e) => setRating45(e.target.checked)} /> <span>4.5 and above</span></label>
           </div>
         </div>
 

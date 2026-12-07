@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SUB_COUNTY_COUNTS, TOTAL_PROPERTIES } from "../../lib/data";
 
 export default function MarsabitPage() {
   return (
@@ -18,7 +19,7 @@ export default function MarsabitPage() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
         <div className="relative z-10 p-10 text-white">
           <h1 className="text-5xl font-bold tracking-tight mb-2">Marsabit</h1>
-          <p className="text-[15px] opacity-90">45 properties · Saku, North Horr, Laisamis, Moyale</p>
+          <p className="text-[15px] opacity-90">{TOTAL_PROPERTIES} properties · Saku, North Horr, Laisamis, Moyale</p>
         </div>
       </div>
 
@@ -43,7 +44,7 @@ export default function MarsabitPage() {
           </div>
           <div className="p-4 flex flex-col">
             <h3 className="font-semibold text-[16px] text-gray-900">Saku</h3>
-            <p className="text-[13.5px] text-gray-500 mt-0.5">18 properties</p>
+            <p className="text-[13.5px] text-gray-500 mt-0.5">{SUB_COUNTY_COUNTS.Saku} properties</p>
             <span className="mt-3 border border-gray-900 rounded-lg px-3 py-1.5 text-[13px] font-semibold self-start group-hover:bg-gray-50 transition">View properties</span>
           </div>
         </Link>
@@ -58,7 +59,7 @@ export default function MarsabitPage() {
           </div>
           <div className="p-4 flex flex-col">
             <h3 className="font-semibold text-[16px] text-gray-900">North Horr</h3>
-            <p className="text-[13.5px] text-gray-500 mt-0.5">9 properties</p>
+            <p className="text-[13.5px] text-gray-500 mt-0.5">{SUB_COUNTY_COUNTS["North Horr"]} properties</p>
             <span className="mt-3 border border-gray-900 rounded-lg px-3 py-1.5 text-[13px] font-semibold self-start group-hover:bg-gray-50 transition">View properties</span>
           </div>
         </Link>
@@ -73,7 +74,7 @@ export default function MarsabitPage() {
           </div>
           <div className="p-4 flex flex-col">
             <h3 className="font-semibold text-[16px] text-gray-900">Laisamis</h3>
-            <p className="text-[13.5px] text-gray-500 mt-0.5">7 properties</p>
+            <p className="text-[13.5px] text-gray-500 mt-0.5">{SUB_COUNTY_COUNTS.Laisamis} properties</p>
             <span className="mt-3 border border-gray-900 rounded-lg px-3 py-1.5 text-[13px] font-semibold self-start group-hover:bg-gray-50 transition">View properties</span>
           </div>
         </Link>
@@ -88,7 +89,7 @@ export default function MarsabitPage() {
           </div>
           <div className="p-4 flex flex-col">
             <h3 className="font-semibold text-[16px] text-gray-900">Moyale</h3>
-            <p className="text-[13.5px] text-gray-500 mt-0.5">11 properties</p>
+            <p className="text-[13.5px] text-gray-500 mt-0.5">{SUB_COUNTY_COUNTS.Moyale} properties</p>
             <span className="mt-3 border border-gray-900 rounded-lg px-3 py-1.5 text-[13px] font-semibold self-start group-hover:bg-gray-50 transition">View properties</span>
           </div>
         </Link>

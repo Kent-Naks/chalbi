@@ -43,7 +43,7 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 py-6 border-t border-gray-200 text-[13px] text-gray-500">
-          <span>© 2025 Chalbi · Design mockup — placeholder data only.</span>
+          <span>© {new Date().getFullYear()} Chalbi · Design mockup — placeholder data only.</span>
           <span>Travel that delivers care.</span>
         </div>
       </div>
