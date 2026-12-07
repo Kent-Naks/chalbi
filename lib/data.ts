@@ -54,6 +54,14 @@ export function categoryHref(c: Category) {
   return `/list?type=${c.value}`;
 }
 
+export type Host = {
+  name: string;
+  since: string;
+  responseTime: string;
+  languages: string[];
+  verified: boolean;
+};
+
 export type Property = {
   id: number;
   name: string;
@@ -66,10 +74,17 @@ export type Property = {
   reviews: number;
   types: PropertyType[];
   images: string[];
+  type: string; // display label, e.g. "Lodge"
+  description: string;
+  amenities: string[];
+  maxGuests: number;
+  host: Host;
 };
 
 // Placeholder listings until real property data is loaded.
-export const PROPERTIES: Property[] = [
+type BaseProperty = Omit<Property, "type" | "description" | "amenities" | "maxGuests" | "host">;
+
+const BASE_PROPERTIES: BaseProperty[] = [
   { id: 1, name: "Property Name 1", subCounty: "Saku", price: 4500, priceCategory: "mid", rating: 4.92, beds: 2, baths: 1, reviews: 124, types: ["lodge", "trending"], images: ["/images/safari-mud.jpg", "/images/safari-jeep.jpg", "/images/safari-camp-tents.jpg"] },
   { id: 2, name: "Property Name 2", subCounty: "Saku", price: 6200, priceCategory: "mid", rating: 4.85, beds: 3, baths: 2, reviews: 88, types: ["guesthouse", "family"], images: ["/images/safari-tent-red.jpg", "/images/safari-dining.jpg", "/images/food-pot.jpg"] },
   { id: 3, name: "Property Name 3", subCounty: "Saku", price: 3800, priceCategory: "under4000", rating: 4.78, beds: 1, baths: 1, reviews: 61, types: ["banda"], images: ["/images/safari-truck-dust.jpg", "/images/safari-lounge.jpg", "/images/food-cooking.jpg"] },
@@ -82,3 +97,91 @@ export const PROPERTIES: Property[] = [
   { id: 10, name: "Property Name 10", subCounty: "Moyale", price: 5400, priceCategory: "mid", rating: 4.68, beds: 3, baths: 2, reviews: 54, types: ["guesthouse", "family"], images: ["/images/lake-children.jpg", "/images/fisherman.jpg", "/images/lake-sunset.jpg"] },
   { id: 11, name: "Property Name 11", subCounty: "Moyale", price: 6900, priceCategory: "mid", rating: 4.9, beds: 2, baths: 2, reviews: 93, types: ["lodge", "trending"], images: ["/images/wooden-boat.jpg", "/images/lake-sunset.jpg", "/images/safari-tent-red.jpg"] },
 ];
+
+// Five photos per property for the detail-page gallery.
+const GALLERY: Record<number, string[]> = {
+  1: ["/images/safari-mud.jpg", "/images/safari-jeep.jpg", "/images/safari-camp-tents.jpg", "/images/safari-sunset.jpg", "/images/food-pot.jpg"],
+  2: ["/images/safari-tent-red.jpg", "/images/safari-dining.jpg", "/images/food-pot.jpg", "/images/safari-lounge.jpg", "/images/maasai-circle.jpg"],
+  3: ["/images/safari-truck-dust.jpg", "/images/safari-lounge.jpg", "/images/food-cooking.jpg", "/images/safari-camp-chairs.jpg", "/images/desert-heart.jpg"],
+  4: ["/images/safari-camp-chairs.jpg", "/images/wooden-boat.jpg", "/images/safari-roof.jpg", "/images/dune-sitting.jpg", "/images/safari-sunset.jpg"],
+  5: ["/images/coffee-sheep.jpg", "/images/safari-lounge.jpg", "/images/food-cooking.jpg", "/images/goat-selfie.jpg", "/images/maasai-horn.jpg"],
+  6: ["/images/dune-sitting.jpg", "/images/camel-ride.jpg", "/images/safari-sunset.jpg", "/images/quad-bike.jpg", "/images/safari-camp-tents.jpg"],
+  7: ["/images/salt-pan-group.jpg", "/images/quad-bike.jpg", "/images/safari-camp-tents.jpg", "/images/desert-heart.jpg", "/images/food-pot.jpg"],
+  8: ["/images/maasai-circle.jpg", "/images/goat-selfie.jpg", "/images/food-pot.jpg", "/images/coffee-sheep.jpg", "/images/safari-dining.jpg"],
+  9: ["/images/safari-dining.jpg", "/images/safari-lounge.jpg", "/images/safari-jeep.jpg", "/images/safari-tent-red.jpg", "/images/safari-roof.jpg"],
+  10: ["/images/lake-children.jpg", "/images/fisherman.jpg", "/images/lake-sunset.jpg", "/images/wooden-boat.jpg", "/images/food-cooking.jpg"],
+  11: ["/images/wooden-boat.jpg", "/images/lake-sunset.jpg", "/images/safari-tent-red.jpg", "/images/fisherman.jpg", "/images/safari-lounge.jpg"],
+};
+
+const TYPE_LABEL: Record<string, string> = {
+  lodge: "Lodge", guesthouse: "Guesthouse", banda: "Banda", homestay: "Homestay", desert: "Desert stay",
+};
+const TYPE_AMENITIES: Record<string, string[]> = {
+  lodge: ["Restaurant on site", "Hot water", "Secure parking", "Wi-Fi"],
+  guesthouse: ["Breakfast included", "Hot water", "Secure parking", "Wi-Fi"],
+  banda: ["Mosquito nets", "Shared bathroom", "Campfire area", "Parking"],
+  homestay: ["Home-cooked meals", "Hot water", "Meet the family", "Parking"],
+  desert: ["Guided dune walks", "Star-gazing", "Mosquito nets", "Parking"],
+};
+
+// Placeholder host and description data until real listings are loaded.
+export const PROPERTIES: Property[] = BASE_PROPERTIES.map((p) => {
+  const kind = p.types.find((t) => TYPE_LABEL[t]) ?? "lodge";
+  const label = TYPE_LABEL[kind];
+  return {
+    ...p,
+    images: GALLERY[p.id] ?? p.images,
+    type: label,
+    maxGuests: p.beds * 2,
+    description: `A ${label.toLowerCase()} in ${p.subCounty}, Marsabit County. [Property description goes here: the setting, the rooms, and what makes a stay special.]`,
+    amenities: [...TYPE_AMENITIES[kind], "Bed linen and towels", "Local guide on request"],
+    host: {
+      name: `Host Name ${p.id}`,
+      since: p.id % 2 ? "2024" : "2023",
+      responseTime: "Usually replies within a few hours",
+      languages: ["English", "Kiswahili"],
+      verified: true,
+    },
+  };
+});
+
+export function getProperty(id: number) {
+  return PROPERTIES.find((p) => p.id === id);
+}
+
+// Whole nights between two ISO dates (YYYY-MM-DD). 0 if missing or reversed.
+export function nightsBetween(checkIn: string, checkOut: string) {
+  if (!checkIn || !checkOut) return 0;
+  const toUtc = (s: string) => {
+    const [y, m, d] = s.split("-").map(Number);
+    return Date.UTC(y, m - 1, d);
+  };
+  const n = Math.round((toUtc(checkOut) - toUtc(checkIn)) / 86400000);
+  return n > 0 ? n : 0;
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+// "11 Dec 2026"
+export function formatDate(iso: string) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return y && m && d ? `${d} ${MONTHS[m - 1]} ${y}` : "";
+}
+
+// "11 – 14 Dec 2026", "30 Dec 2026 – 2 Jan 2027"
+export function formatRange(checkIn: string, checkOut: string) {
+  const [y1, m1, d1] = checkIn.split("-").map(Number);
+  const [y2, m2, d2] = checkOut.split("-").map(Number);
+  if (!y1 || !y2) return "";
+  if (y1 === y2 && m1 === m2) return `${d1} – ${d2} ${MONTHS[m2 - 1]} ${y2}`;
+  if (y1 === y2) return `${d1} ${MONTHS[m1 - 1]} – ${d2} ${MONTHS[m2 - 1]} ${y2}`;
+  return `${formatDate(checkIn)} – ${formatDate(checkOut)}`;
+}
+
+export function priceBreakdown(pricePerNight: number, nights: number) {
+  const total = pricePerNight * nights;
+  const impact = Math.round(total * IMPACT_SHARE);
+  return { nights, subtotal: total, total, impact };
+}
+
+export const kes = (n: number) => `KES ${n.toLocaleString("en-KE")}`;

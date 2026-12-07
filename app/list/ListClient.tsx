@@ -20,6 +20,11 @@ export default function ListClient() {
   const guests = Number(params.get("guests")) || 0;
   const checkIn = params.get("in") ?? "";
   const checkOut = params.get("out") ?? "";
+  const keep = new URLSearchParams();
+  if (checkIn) keep.set("in", checkIn);
+  if (checkOut) keep.set("out", checkOut);
+  if (guests) keep.set("guests", String(guests));
+  const detailQs = keep.toString() ? `?${keep.toString()}` : "";
   const typeCat = CATEGORIES.find((c) => c.kind === "type" && c.value === typeParam) ?? null;
 
   // Price and rating boxes start unticked so every category shows its listings.
@@ -95,7 +100,7 @@ export default function ListClient() {
         {/* Results */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-8">
           {filteredProperties.map((prop) => (
-            <Link href="/invoice" key={prop.id} className="group flex flex-col">
+            <Link href={`/property/${prop.id}${detailQs}`} key={prop.id} className="group flex flex-col">
               
               {/* Carousel */}
               <div className="relative aspect-square w-full rounded-xl overflow-hidden bg-gray-200 mb-3 group-hover:shadow-md transition">

@@ -61,7 +61,7 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 bg-white border-b border-gray-200 transition-all duration-300">
+    <header className="print:hidden sticky top-0 z-50 bg-white border-b border-gray-200 transition-all duration-300">
       
       {/* Top Bar */}
       <div className="max-w-[1280px] mx-auto px-6 h-[72px] flex items-center justify-between gap-5">

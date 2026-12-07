@@ -1,0 +1,80 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { kes, nightsBetween, priceBreakdown } from "../lib/data";
+
+const field = "w-full bg-transparent text-sm outline-none";
+
+export default function ReserveCard({ id, price, maxGuests, rating, reviews }: {
+  id: number; price: number; maxGuests: number; rating: number; reviews: number;
+}) {
+  const router = useRouter();
+  const params = useSearchParams();
+  const [checkIn, setCheckIn] = useState(params.get("in") ?? "");
+  const [checkOut, setCheckOut] = useState(params.get("out") ?? "");
+  const [guests, setGuests] = useState(Math.min(Number(params.get("guests")) || 1, maxGuests));
+  const [error, setError] = useState("");
+
+  const nights = nightsBetween(checkIn, checkOut);
+  const b = priceBreakdown(price, nights);
+
+  function reserve() {
+    if (!nights) {
+      setError(checkIn && checkOut ? "Check-out must be after check-in." : "Choose your check-in and check-out dates.");
+      return;
+    }
+    const now = new Date(); // read on click only
+    const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    if (checkIn < todayIso) {
+      setError("Check-in can't be in the past.");
+      return;
+    }
+    router.push(`/book/${id}?in=${checkIn}&out=${checkOut}&guests=${guests}`);
+  }
+
+  return (
+    <div className="border border-gray-200 rounded-2xl p-6 shadow-[0_6px_24px_rgba(0,0,0,0.12)] bg-white">
+      <div className="flex items-baseline justify-between mb-4">
+        <p><span className="text-[22px] font-semibold">{kes(price)}</span> <span className="text-gray-500 text-sm">night</span></p>
+        <span className="text-[13px] flex items-center gap-1"><svg width="12" height="12" viewBox="0 0 24 24"><use href="#i-star"/></svg>{rating} · {reviews} reviews</span>
+      </div>
+
+      <div className="border border-gray-400 rounded-xl overflow-hidden">
+        <div className="grid grid-cols-2">
+          <label className="p-3 border-r border-gray-400">
+            <span className="block text-[10px] font-bold uppercase tracking-wide">Check-in</span>
+            <input type="date" value={checkIn} onChange={(e) => { setCheckIn(e.target.value); setError(""); }} className={field} />
+          </label>
+          <label className="p-3">
+            <span className="block text-[10px] font-bold uppercase tracking-wide">Check-out</span>
+            <input type="date" value={checkOut} min={checkIn || undefined} onChange={(e) => { setCheckOut(e.target.value); setError(""); }} className={field} />
+          </label>
+        </div>
+        <label className="block p-3 border-t border-gray-400">
+          <span className="block text-[10px] font-bold uppercase tracking-wide">Guests</span>
+          <select value={guests} onChange={(e) => setGuests(Number(e.target.value))} className={field}>
+            {Array.from({ length: maxGuests }, (_, i) => i + 1).map((n) => (
+              <option key={n} value={n}>{n} guest{n === 1 ? "" : "s"}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+
+      {error && <p role="alert" className="text-sm text-[#c13515] mt-3">{error}</p>}
+
+      <button type="button" onClick={reserve} className="mt-4 w-full bg-gradient-to-r from-[#E61E4D] to-[#D70466] text-white py-3.5 rounded-lg font-semibold hover:brightness-110 transition">
+        Reserve
+      </button>
+      <p className="text-center text-[13px] text-gray-500 mt-3">You won&apos;t be charged yet</p>
+
+      {nights > 0 && (
+        <div className="mt-5 text-[15px]">
+          <div className="flex justify-between py-1"><span className="underline">{kes(price)} × {nights} night{nights === 1 ? "" : "s"}</span><span>{kes(b.subtotal)}</span></div>
+          <div className="flex justify-between pt-4 mt-3 border-t border-gray-200 font-semibold"><span>Total</span><span>{kes(b.total)}</span></div>
+          <p className="mt-3 flex items-center gap-2 text-[13px] text-gray-600"><svg width="16" height="16" viewBox="0 0 24 24" className="text-[#ff385c] shrink-0"><use href="#i-heart"/></svg>{kes(b.impact)} of this booking supports maternal health.</p>
+        </div>
+      )}
+    </div>
+  );
+}
