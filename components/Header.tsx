@@ -1,33 +1,75 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
-import { CATEGORIES, categoryHref } from "../lib/data";
+import { CATEGORIES, SUB_COUNTIES, categoryHref } from "../lib/data";
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function shortDate(iso: string) {
+  const [, m, d] = iso.split("-").map(Number);
+  return m && d ? `${d} ${MONTHS[m - 1]}` : "";
+}
 
 export default function Header() {
   const [isCompact, setIsCompact] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const langRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
   const params = useSearchParams();
   const activeCategory =
     CATEGORIES.find((c) => c.kind === "sub" && c.value === params.get("sub"))?.name ??
     CATEGORIES.find((c) => c.kind === "type" && c.value === params.get("type"))?.name ??
     "All";
 
+  // Current search, so the bar reflects what the list page is showing.
+  const qSub = params.get("sub") ?? "";
+  const qIn = params.get("in") ?? "";
+  const qOut = params.get("out") ?? "";
+  const qGuests = params.get("guests") ?? "";
+
+  // Close the menu or the language popover on outside click or Escape.
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen && !langOpen) return;
     const onDown = (e: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) setMenuOpen(false);
+      const t = e.target as Node;
+      if (menuRef.current && !menuRef.current.contains(t)) setMenuOpen(false);
+      if (langRef.current && !langRef.current.contains(t)) setLangOpen(false);
     };
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        setLangOpen(false);
+      }
+    };
     document.addEventListener("mousedown", onDown);
     document.addEventListener("keydown", onKey);
     return () => {
       document.removeEventListener("mousedown", onDown);
       document.removeEventListener("keydown", onKey);
     };
-  }, [menuOpen]);
+  }, [menuOpen, langOpen]);
+
+  function onSearch(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const next = new URLSearchParams();
+    const sub = String(f.get("sub") ?? "");
+    const checkIn = String(f.get("in") ?? "");
+    let checkOut = String(f.get("out") ?? "");
+    const guests = String(f.get("guests") ?? "");
+    const type = params.get("type");
+    if (sub) next.set("sub", sub);
+    if (type) next.set("type", type);
+    if (checkIn) next.set("in", checkIn);
+    if (checkOut && checkIn && checkOut <= checkIn) checkOut = ""; // check-out must be after check-in
+    if (checkOut) next.set("out", checkOut);
+    if (guests) next.set("guests", guests);
+    const qs = next.toString();
+    router.push(qs ? `/list?${qs}` : "/list");
+  }
 
   useEffect(() => {
     const handleScroll = () => {
@@ -59,9 +101,27 @@ export default function Header() {
 
         <div className="flex items-center gap-2">
           <Link href="/list-your-property" className="hidden md:block text-sm font-medium px-3 py-2.5 rounded-full hover:bg-gray-100 transition">List your property</Link>
-          <button className="w-10 h-10 rounded-full hover:bg-gray-100 flex items-center justify-center">
-            <svg width="20" height="20" viewBox="0 0 24 24" className="text-gray-900"><use href="#i-globe"/></svg>
-          </button>
+          <div className="relative" ref={langRef}>
+            <button
+              onClick={() => setLangOpen((o) => !o)}
+              aria-haspopup="menu"
+              aria-expanded={langOpen}
+              aria-label="Language and currency"
+              className="w-10 h-10 rounded-full hover:bg-gray-100 flex items-center justify-center"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" className="text-gray-900"><use href="#i-globe"/></svg>
+            </button>
+            {langOpen && (
+              <div role="menu" className="absolute right-0 top-[calc(100%+8px)] w-64 bg-white border border-gray-200 rounded-2xl shadow-xl p-4 text-sm z-50">
+                <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Language</p>
+                <button role="menuitemradio" aria-checked="true" onClick={() => setLangOpen(false)} className="w-full flex justify-between items-center px-3 py-2 rounded-lg bg-gray-100 font-semibold">English <span aria-hidden>✓</span></button>
+                <button role="menuitemradio" aria-checked="false" disabled className="w-full flex justify-between items-center px-3 py-2 rounded-lg text-gray-400 cursor-not-allowed">Kiswahili <span className="text-[11px]">Coming soon</span></button>
+                <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mt-4 mb-2">Currency</p>
+                <button role="menuitemradio" aria-checked="true" onClick={() => setLangOpen(false)} className="w-full flex justify-between items-center px-3 py-2 rounded-lg bg-gray-100 font-semibold">KES · Kenyan shilling <span aria-hidden>✓</span></button>
+                <button role="menuitemradio" aria-checked="false" disabled className="w-full flex justify-between items-center px-3 py-2 rounded-lg text-gray-400 cursor-not-allowed">USD <span className="text-[11px]">Coming soon</span></button>
+              </div>
+            )}
+          </div>
           <Link href="/signin" className="text-sm font-semibold px-3 py-2.5 rounded-full hover:bg-gray-100 transition">Sign in</Link>
           <div className="relative" ref={menuRef}>
             <button
@@ -106,45 +166,58 @@ export default function Header() {
 
       {/* Shrinking Search Bar */}
       <div className="flex justify-center pb-4 px-6 transition-all duration-300">
-        <Link 
-          href="/list" 
-          className={`flex items-center bg-white border border-gray-300 rounded-full shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer ${
-            isCompact ? "w-full max-w-[560px] h-[48px] pl-2" : "w-full max-w-[860px] h-[66px] pl-2"
-          }`}
-        >
-          <div className={`flex-1 border-r border-gray-200 transition-all ${isCompact ? "px-4 py-0 flex flex-row items-center justify-center h-10" : "px-6 py-2"}`}>
-            {!isCompact && <span className="block text-xs font-semibold text-gray-900">Where</span>}
-            <span className={`block text-gray-500 truncate ${isCompact ? "text-[13px] font-medium text-gray-900" : "text-sm"}`}>
-              {isCompact ? "Anywhere" : "Search destinations"}
+        {isCompact ? (
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            aria-label="Edit search"
+            className="flex items-center bg-white border border-gray-300 rounded-full shadow-sm hover:shadow-md transition-all duration-300 w-full max-w-[560px] h-[48px] pl-2 text-left"
+          >
+            <span className="flex-1 px-4 text-[13px] font-medium text-gray-900 border-r border-gray-200 truncate">{qSub || "Anywhere"}</span>
+            <span className="flex-1 px-4 text-[13px] font-medium text-gray-900 border-r border-gray-200 truncate hidden sm:block">
+              {qIn ? `${shortDate(qIn)}${qOut ? ` – ${shortDate(qOut)}` : ""}` : "Any week"}
             </span>
-          </div>
-          
-          <div className={`flex-1 border-r border-gray-200 hidden sm:flex transition-all ${isCompact ? "px-4 py-0 flex-row items-center justify-center h-10" : "px-6 py-2 flex-col justify-center"}`}>
-            {!isCompact && <span className="block text-xs font-semibold text-gray-900">Check in</span>}
-            <span className={`block text-gray-500 ${isCompact ? "text-[13px] font-medium text-gray-900" : "text-sm"}`}>
-              {isCompact ? "Any week" : "Add dates"}
+            <span className="flex-1 px-4 text-[13px] font-medium text-gray-900 truncate hidden sm:block">{qGuests ? `${qGuests} guest${qGuests === "1" ? "" : "s"}` : "Add guests"}</span>
+            <span className="w-8 h-8 mr-2 bg-[#ff385c] rounded-full flex items-center justify-center text-white shrink-0">
+              <svg width="14" height="14" viewBox="0 0 24 24"><use href="#i-search"/></svg>
             </span>
-          </div>
-          
-          <div className={`flex-1 border-r border-gray-200 hidden sm:flex transition-all ${isCompact ? "px-4 py-0 flex-row items-center justify-center h-10" : "px-6 py-2 flex-col justify-center"}`}>
-            {!isCompact && <span className="block text-xs font-semibold text-gray-900">Check out</span>}
-            <span className={`block text-gray-500 ${isCompact ? "text-[13px] font-medium text-gray-900" : "text-sm"}`}>
-              {isCompact ? "Add dates" : "Add dates"}
-            </span>
-          </div>
-          
-          <div className={`flex-[1.2] flex justify-between items-center transition-all ${isCompact ? "px-4 h-10" : "px-6 py-2"}`}>
-            <div className={`hidden sm:flex flex-col ${isCompact ? "justify-center" : ""}`}>
-              {!isCompact && <span className="block text-xs font-semibold text-gray-900">Who</span>}
-              <span className={`block text-gray-500 ${isCompact ? "text-[13px] font-medium text-gray-900" : "text-sm"}`}>
-                {isCompact ? "Add guests" : "Add guests"}
-              </span>
+          </button>
+        ) : (
+          <form
+            key={params.toString()}
+            onSubmit={onSearch}
+            role="search"
+            className="flex items-center bg-white border border-gray-300 rounded-full shadow-sm hover:shadow-md transition-all duration-300 w-full max-w-[860px] h-[66px] pl-2"
+          >
+            <label className="flex-1 border-r border-gray-200 px-6 py-2 flex flex-col justify-center min-w-0">
+              <span className="text-xs font-semibold text-gray-900">Where</span>
+              <select name="sub" defaultValue={qSub} className="bg-transparent text-sm text-gray-500 outline-none w-full truncate cursor-pointer">
+                <option value="">Anywhere in Marsabit</option>
+                {SUB_COUNTIES.map((sc) => <option key={sc} value={sc}>{sc}</option>)}
+              </select>
+            </label>
+            <label className="flex-1 border-r border-gray-200 px-6 py-2 hidden sm:flex flex-col justify-center min-w-0">
+              <span className="text-xs font-semibold text-gray-900">Check in</span>
+              <input type="date" name="in" defaultValue={qIn} className="bg-transparent text-sm text-gray-500 outline-none w-full" />
+            </label>
+            <label className="flex-1 border-r border-gray-200 px-6 py-2 hidden sm:flex flex-col justify-center min-w-0">
+              <span className="text-xs font-semibold text-gray-900">Check out</span>
+              <input type="date" name="out" defaultValue={qOut} min={qIn || undefined} className="bg-transparent text-sm text-gray-500 outline-none w-full" />
+            </label>
+            <div className="flex-[1.2] flex justify-between items-center px-6 py-2 min-w-0">
+              <label className="hidden sm:flex flex-col min-w-0">
+                <span className="text-xs font-semibold text-gray-900">Who</span>
+                <select name="guests" defaultValue={qGuests} className="bg-transparent text-sm text-gray-500 outline-none cursor-pointer">
+                  <option value="">Add guests</option>
+                  {[1, 2, 3, 4, 5, 6, 8, 10].map((n) => <option key={n} value={n}>{n} guest{n === 1 ? "" : "s"}</option>)}
+                </select>
+              </label>
+              <button type="submit" aria-label="Search" className="w-12 h-12 bg-[#ff385c] rounded-full flex items-center justify-center text-white shrink-0 ml-auto sm:ml-0 hover:brightness-110 transition">
+                <svg width="20" height="20" viewBox="0 0 24 24"><use href="#i-search"/></svg>
+              </button>
             </div>
-            <div className={`bg-[#ff385c] rounded-full flex items-center justify-center text-white shrink-0 ml-auto sm:ml-0 transition-all ${isCompact ? "w-8 h-8" : "w-12 h-12"}`}>
-              <svg width={isCompact ? "14" : "20"} height={isCompact ? "14" : "20"} viewBox="0 0 24 24"><use href="#i-search"/></svg>
-            </div>
-          </div>
-        </Link>
+          </form>
+        )}
       </div>
 
       {/* Category Pills Strip */}

@@ -6,11 +6,20 @@ import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { CATEGORIES, PROPERTIES, SUB_COUNTIES, SUB_COUNTY_COUNTS, TOTAL_PROPERTIES, type PropertyType } from "../../lib/data";
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function fmt(iso: string) {
+  const [, m, d] = iso.split("-").map(Number);
+  return m && d ? `${d} ${MONTHS[m - 1]}` : "";
+}
+
 export default function ListClient() {
   const params = useSearchParams();
   const subParam = params.get("sub");
   const typeParam = params.get("type");
   const sub = SUB_COUNTIES.find((s) => s === subParam) ?? null;
+  const guests = Number(params.get("guests")) || 0;
+  const checkIn = params.get("in") ?? "";
+  const checkOut = params.get("out") ?? "";
   const typeCat = CATEGORIES.find((c) => c.kind === "type" && c.value === typeParam) ?? null;
 
   // Price and rating boxes start unticked so every category shows its listings.
@@ -27,6 +36,8 @@ export default function ListClient() {
 
   const filteredProperties = PROPERTIES.filter(p => {
     if (sub && p.subCounty !== sub) return false;
+    // Sleeps roughly two guests per bed.
+    if (guests && p.beds * 2 < guests) return false;
     if (typeCat && !p.types.includes(typeCat.value as PropertyType)) return false;
     const priceOk =
       !anyPriceFilter ||
@@ -50,7 +61,8 @@ export default function ListClient() {
 
       <div className="mb-8">
         <h1 className="text-[26px] font-semibold tracking-tight text-gray-900">{sub ? `${SUB_COUNTY_COUNTS[sub]} properties in ${sub}` : `${TOTAL_PROPERTIES} properties in Marsabit County`}</h1>
-        <p className="text-sm text-gray-500 mt-1">Prices per night{typeCat ? ` · ${typeCat.name}` : ""} · Showing {filteredProperties.length} sample listings</p>
+        <p className="text-sm text-gray-500 mt-1">Prices per night{typeCat ? ` · ${typeCat.name}` : ""}{checkIn ? ` · ${fmt(checkIn)}${checkOut ? ` – ${fmt(checkOut)}` : ""}` : ""}{guests ? ` · ${guests} guest${guests === 1 ? "" : "s"}` : ""} · Showing {filteredProperties.length} sample listings</p>
+        {checkIn && <p className="text-xs text-gray-400 mt-1">Dates are carried through for now. Live availability arrives with bookings.</p>}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-8 items-start">
