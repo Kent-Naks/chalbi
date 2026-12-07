@@ -1,26 +1,33 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect } from "react";
-
-const categories = [
-  { name: "All", icon: "#i-house" },
-  { name: "Trending", icon: "#i-flame" },
-  { name: "Lodges", icon: "#i-bed" },
-  { name: "Guesthouses", icon: "#i-building" },
-  { name: "Bandas", icon: "#i-cabin" },
-  { name: "Homestays", icon: "#i-house" },
-  { name: "Desert stays", icon: "#i-sun" },
-  { name: "Family", icon: "#i-users" },
-  { name: "Saku", icon: "#i-mountain" },
-  { name: "North Horr", icon: "#i-dune" },
-  { name: "Laisamis", icon: "#i-palm" },
-  { name: "Moyale", icon: "#i-camel" },
-];
+import { useSearchParams } from "next/navigation";
+import { useState, useEffect, useRef } from "react";
+import { CATEGORIES, categoryHref } from "../lib/data";
 
 export default function Header() {
   const [isCompact, setIsCompact] = useState(false);
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const params = useSearchParams();
+  const activeCategory =
+    CATEGORIES.find((c) => c.kind === "sub" && c.value === params.get("sub"))?.name ??
+    CATEGORIES.find((c) => c.kind === "type" && c.value === params.get("type"))?.name ??
+    "All";
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) setMenuOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -47,21 +54,53 @@ export default function Header() {
 
         <nav className="hidden md:flex items-center gap-1">
           <Link href="/" className="px-4 py-2.5 rounded-full text-sm font-medium hover:bg-gray-100 transition">Stays</Link>
-          <button className="px-4 py-2.5 rounded-full text-sm font-medium text-gray-500 hover:bg-gray-100 transition">Our Impact</button>
+          <Link href="/impact" className="px-4 py-2.5 rounded-full text-sm font-medium text-gray-500 hover:bg-gray-100 transition">Our Impact</Link>
         </nav>
 
         <div className="flex items-center gap-2">
-          <button className="hidden md:block text-sm font-medium px-3 py-2.5 rounded-full hover:bg-gray-100 transition">List your property</button>
+          <Link href="/list-your-property" className="hidden md:block text-sm font-medium px-3 py-2.5 rounded-full hover:bg-gray-100 transition">List your property</Link>
           <button className="w-10 h-10 rounded-full hover:bg-gray-100 flex items-center justify-center">
             <svg width="20" height="20" viewBox="0 0 24 24" className="text-gray-900"><use href="#i-globe"/></svg>
           </button>
-          <button className="text-sm font-semibold px-3 py-2.5 rounded-full hover:bg-gray-100 transition">Sign in</button>
-          <button className="flex items-center gap-2 border border-gray-300 rounded-full p-1 pl-3 hover:shadow-md transition">
-            <svg width="16" height="16" viewBox="0 0 24 24" className="text-gray-900"><use href="#i-menu"/></svg>
-            <div className="w-8 h-8 bg-gray-500 rounded-full flex items-center justify-center text-white">
-              <svg width="18" height="18" viewBox="0 0 24 24"><use href="#i-user"/></svg>
-            </div>
-          </button>
+          <Link href="/signin" className="text-sm font-semibold px-3 py-2.5 rounded-full hover:bg-gray-100 transition">Sign in</Link>
+          <div className="relative" ref={menuRef}>
+            <button
+              onClick={() => setMenuOpen((o) => !o)}
+              aria-haspopup="menu"
+              aria-expanded={menuOpen}
+              aria-label="Main menu"
+              className="flex items-center gap-2 border border-gray-300 rounded-full p-1 pl-3 hover:shadow-md transition"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" className="text-gray-900"><use href="#i-menu"/></svg>
+              <div className="w-8 h-8 bg-gray-500 rounded-full flex items-center justify-center text-white">
+                <svg width="18" height="18" viewBox="0 0 24 24"><use href="#i-user"/></svg>
+              </div>
+            </button>
+            {menuOpen && (
+              <div role="menu" className="absolute right-0 top-[calc(100%+8px)] w-64 bg-white border border-gray-200 rounded-2xl shadow-xl py-2 text-sm z-50">
+                {[
+                  { href: "/signin", label: "Sign in", bold: true },
+                  { href: "/", label: "Stays" },
+                  { href: "/marsabit", label: "Marsabit County" },
+                  { href: "/impact", label: "Our Impact" },
+                  { href: "/list-your-property", label: "List your property" },
+                ].map((item, i) => (
+                  <div key={item.href}>
+                    {i === 1 && <div className="my-2 border-t border-gray-200" />}
+                    {i === 4 && <div className="my-2 border-t border-gray-200" />}
+                    <Link
+                      href={item.href}
+                      role="menuitem"
+                      onClick={() => setMenuOpen(false)}
+                      className={`block px-4 py-2.5 hover:bg-gray-100 ${item.bold ? "font-semibold" : ""}`}
+                    >
+                      {item.label}
+                    </Link>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
@@ -111,10 +150,11 @@ export default function Header() {
       {/* Category Pills Strip */}
       <div className="border-b border-gray-200 bg-white">
         <div className="max-w-[1280px] mx-auto px-6 flex gap-8 overflow-x-auto no-scrollbar pt-4 pb-2">
-          {categories.map((cat) => (
-            <button
+          {CATEGORIES.map((cat) => (
+            <Link
               key={cat.name}
-              onClick={() => setActiveCategory(cat.name)}
+              href={categoryHref(cat)}
+              aria-current={activeCategory === cat.name ? "true" : undefined}
               className={`flex flex-col items-center gap-2 pb-2 border-b-2 transition-colors shrink-0 ${
                 activeCategory === cat.name 
                   ? "border-gray-900 text-gray-900 font-semibold" 
@@ -125,7 +165,7 @@ export default function Header() {
                 <use href={cat.icon} />
               </svg>
               <span className="text-[12px] whitespace-nowrap">{cat.name}</span>
-            </button>
+            </Link>
           ))}
         </div>
       </div>

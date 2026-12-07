@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
@@ -46,7 +47,9 @@ export default function RootLayout({
           <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2" fill="none" stroke="currentColor" strokeWidth="1.7"/><path d="M3 19c.5-3 3-4.7 6-4.7s5.5 1.7 6 4.7M16 6.2a3 3 0 0 1 0 5.6M17.5 14.6c2 .5 3.3 2 3.7 4.4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></symbol>
         </svg>
 
-        <Header />
+        <Suspense fallback={<div className="h-[200px] border-b border-gray-200" />}>
+          <Header />
+        </Suspense>
         <main className="flex-grow">
           {children}
         </main>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CurrentYear from "./CurrentYear";
 
 export default function Footer() {
   return (
@@ -18,7 +19,7 @@ export default function Footer() {
             <div className="flex flex-col gap-1.5 text-[13.5px] text-gray-500">
               <Link href="/" className="hover:underline hover:text-gray-900">Stays</Link>
               <Link href="/marsabit" className="hover:underline hover:text-gray-900">Marsabit</Link>
-              <Link href="/list" className="hover:underline hover:text-gray-900">Saku</Link>
+              <Link href="/list?sub=Saku" className="hover:underline hover:text-gray-900">Saku</Link>
               <Link href="/invoice" className="hover:underline hover:text-gray-900">Booking confirmation</Link>
             </div>
           </div>
@@ -26,8 +27,8 @@ export default function Footer() {
           <div>
             <h5 className="font-semibold text-[13px] text-gray-900 mb-3">Chalbi</h5>
             <div className="flex flex-col gap-1.5 text-[13.5px] text-gray-500">
-              <button className="text-left hover:underline hover:text-gray-900">Our Impact</button>
-              <button className="text-left hover:underline hover:text-gray-900">List your property</button>
+              <Link href="/impact" className="hover:underline hover:text-gray-900">Our Impact</Link>
+              <Link href="/list-your-property" className="hover:underline hover:text-gray-900">List your property</Link>
               <button className="text-left hover:underline hover:text-gray-900">Contact</button>
             </div>
           </div>
@@ -43,7 +44,7 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 py-6 border-t border-gray-200 text-[13px] text-gray-500">
-          <span>© {new Date().getFullYear()} Chalbi · Design mockup — placeholder data only.</span>
+          <span>© <CurrentYear /> Chalbi · Design mockup — placeholder data only.</span>
           <span>Travel that delivers care.</span>
         </div>
       </div>
