@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
-import { CATEGORIES, SUB_COUNTIES, categoryHref } from "../lib/data";
+import { CATEGORIES, categoryHref } from "../lib/data";
+import SearchBar from "./SearchBar";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 function shortDate(iso: string) {
@@ -17,7 +18,6 @@ export default function Header() {
   const [langOpen, setLangOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const langRef = useRef<HTMLDivElement>(null);
-  const router = useRouter();
   const params = useSearchParams();
   const activeCategory =
     CATEGORIES.find((c) => c.kind === "sub" && c.value === params.get("sub"))?.name ??
@@ -51,25 +51,6 @@ export default function Header() {
       document.removeEventListener("keydown", onKey);
     };
   }, [menuOpen, langOpen]);
-
-  function onSearch(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const next = new URLSearchParams();
-    const sub = String(f.get("sub") ?? "");
-    const checkIn = String(f.get("in") ?? "");
-    let checkOut = String(f.get("out") ?? "");
-    const guests = String(f.get("guests") ?? "");
-    const type = params.get("type");
-    if (sub) next.set("sub", sub);
-    if (type) next.set("type", type);
-    if (checkIn) next.set("in", checkIn);
-    if (checkOut && checkIn && checkOut <= checkIn) checkOut = ""; // check-out must be after check-in
-    if (checkOut) next.set("out", checkOut);
-    if (guests) next.set("guests", guests);
-    const qs = next.toString();
-    router.push(qs ? `/list?${qs}` : "/list");
-  }
 
   useEffect(() => {
     const handleScroll = () => {
@@ -183,40 +164,7 @@ export default function Header() {
             </span>
           </button>
         ) : (
-          <form
-            key={params.toString()}
-            onSubmit={onSearch}
-            role="search"
-            className="flex items-center bg-white border border-gray-300 rounded-full shadow-sm hover:shadow-md transition-all duration-300 w-full max-w-[860px] h-[66px] pl-2"
-          >
-            <label className="flex-1 border-r border-gray-200 px-6 py-2 flex flex-col justify-center min-w-0">
-              <span className="text-xs font-semibold text-gray-900">Where</span>
-              <select name="sub" defaultValue={qSub} className="bg-transparent text-sm text-gray-500 outline-none w-full truncate cursor-pointer">
-                <option value="">Anywhere in Marsabit</option>
-                {SUB_COUNTIES.map((sc) => <option key={sc} value={sc}>{sc}</option>)}
-              </select>
-            </label>
-            <label className="flex-1 border-r border-gray-200 px-6 py-2 hidden sm:flex flex-col justify-center min-w-0">
-              <span className="text-xs font-semibold text-gray-900">Check in</span>
-              <input type="date" name="in" defaultValue={qIn} className="bg-transparent text-sm text-gray-500 outline-none w-full" />
-            </label>
-            <label className="flex-1 border-r border-gray-200 px-6 py-2 hidden sm:flex flex-col justify-center min-w-0">
-              <span className="text-xs font-semibold text-gray-900">Check out</span>
-              <input type="date" name="out" defaultValue={qOut} min={qIn || undefined} className="bg-transparent text-sm text-gray-500 outline-none w-full" />
-            </label>
-            <div className="flex-[1.2] flex justify-between items-center px-6 py-2 min-w-0">
-              <label className="hidden sm:flex flex-col min-w-0">
-                <span className="text-xs font-semibold text-gray-900">Who</span>
-                <select name="guests" defaultValue={qGuests} className="bg-transparent text-sm text-gray-500 outline-none cursor-pointer">
-                  <option value="">Add guests</option>
-                  {[1, 2, 3, 4, 5, 6, 8, 10].map((n) => <option key={n} value={n}>{n} guest{n === 1 ? "" : "s"}</option>)}
-                </select>
-              </label>
-              <button type="submit" aria-label="Search" className="w-12 h-12 bg-[#ff385c] rounded-full flex items-center justify-center text-white shrink-0 ml-auto sm:ml-0 hover:brightness-110 transition">
-                <svg width="20" height="20" viewBox="0 0 24 24"><use href="#i-search"/></svg>
-              </button>
-            </div>
-          </form>
+          <SearchBar key={params.toString()} />
         )}
       </div>
 
