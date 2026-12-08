@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import PhotoUploader, { MIN_PHOTOS, type UploadPhoto } from "../../components/PhotoUploader";
-import { AMENITY_OPTIONS, PHOTO_CATEGORIES, PROPERTY_TYPE_OPTIONS, SUB_COUNTIES } from "../../lib/data";
+import { AMENITY_OPTIONS, PHOTO_CATEGORIES, PROPERTY_TYPE_OPTIONS, REQUIRED_PHOTO_CATEGORIES, SUB_COUNTIES } from "../../lib/data";
 
 const input = "w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-gray-900 aria-[invalid=true]:border-[#c13515]";
 
@@ -41,6 +41,10 @@ function validate(v: Values, photos: UploadPhoto[]) {
   if (v.amenities.length === 0) e.amenities = "Choose at least one amenity.";
   if (photos.length < MIN_PHOTOS) e.photos = `Add at least ${MIN_PHOTOS} photos (you have ${photos.length}).`;
   else if (photos.some((p) => !p.category)) e.photos = "Choose a category for every photo.";
+  else {
+    const missing = REQUIRED_PHOTO_CATEGORIES.filter((c) => !photos.some((p) => p.category === c));
+    if (missing.length) e.photos = `Add at least one ${missing.map((c) => c.toLowerCase()).join(" photo and one ")} photo so guests know what they are booking.`;
+  }
   if (!v.contact.trim()) e.contact = "Enter the contact person's name.";
   if (!v.phone.trim()) e.phone = "Enter a phone number.";
   else if (!isKenyanPhone(v.phone)) e.phone = "Enter a valid Kenyan number, e.g. 0712 345 678.";

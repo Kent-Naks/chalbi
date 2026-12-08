@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { PHOTO_CATEGORIES } from "../lib/data";
+import { PHOTO_CATEGORIES, REQUIRED_PHOTO_CATEGORIES } from "../lib/data";
 
 export type UploadPhoto = { id: string; file: File; url: string; category: string };
 
@@ -68,6 +68,20 @@ export default function PhotoUploader({ photos, onChange, error }: {
         <button type="button" onClick={() => inputRef.current?.click()} className="mt-3 border border-gray-900 rounded-lg px-5 py-2.5 text-sm font-semibold hover:bg-gray-50">Choose photos</button>
         <input ref={inputRef} type="file" accept="image/*" multiple className="sr-only" aria-label="Upload photos" onChange={(e) => { if (e.target.files) add(e.target.files); e.target.value = ""; }} />
         <p className="text-xs text-gray-500 mt-4">At least {MIN_PHOTOS} photos, up to {MAX_PHOTOS}. JPG or PNG, {MAX_MB} MB each. Label every photo so guests can find what they need.</p>
+      </div>
+
+      <div className="mt-4 rounded-xl bg-gray-50 border border-gray-200 px-4 py-3 text-sm">
+        <p className="font-semibold text-gray-900">Guests must be able to see exactly what they are booking. Your photos need:</p>
+        <ul className="mt-2 flex flex-wrap gap-2">
+          {REQUIRED_PHOTO_CATEGORIES.map((c) => {
+            const has = photos.some((p) => p.category === c);
+            return (
+              <li key={c} className={`px-3 py-1 rounded-full text-[13px] font-semibold border ${has ? "bg-[#ecf8f0] border-[#b7e3c6] text-[#1d6b3a]" : "bg-white border-gray-300 text-gray-700"}`}>
+                {has ? "✓" : "○"} At least one {c.toLowerCase()} photo
+              </li>
+            );
+          })}
+        </ul>
       </div>
 
       {notice && <p role="status" className="text-sm text-[#c13515] mt-3">{notice}</p>}

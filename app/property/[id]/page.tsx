@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import PropertyGallery from "../../../components/PropertyGallery";
 import ReserveCard from "../../../components/ReserveCard";
 import MessageHost from "../../../components/MessageHost";
+import FavoriteButton from "../../../components/FavoriteButton";
 import { PROPERTIES, getProperty } from "../../../lib/data";
 
 export function generateStaticParams() {
@@ -45,7 +46,10 @@ async function PropertyContent({ params }: { params: Promise<{ id: string }> }) 
         <span className="text-gray-900">{p.name}</span>
       </nav>
 
-      <h1 className="text-[26px] font-semibold tracking-tight text-gray-900">{p.name}</h1>
+      <div className="flex items-start justify-between gap-4">
+        <h1 className="text-[26px] font-semibold tracking-tight text-gray-900">{p.name}</h1>
+        <FavoriteButton id={p.id} name={p.name} variant="inline" />
+      </div>
       <p className="text-sm text-gray-700 mt-1 mb-5 flex flex-wrap items-center gap-x-2">
         <span className="inline-flex items-center gap-1 font-semibold"><svg width="13" height="13" viewBox="0 0 24 24"><use href="#i-star"/></svg>{p.rating}</span>·
         <span className="underline">{p.reviews} reviews</span>·

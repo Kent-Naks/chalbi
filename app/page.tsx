@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { GUIDES } from "../lib/guides";
+import { TOTAL_PROPERTIES } from "../lib/data";
 
 export default function Home() {
   return (
@@ -45,31 +47,19 @@ export default function Home() {
               <span className="absolute top-3 left-3 bg-[#ff385c] text-white text-xs font-semibold px-2.5 py-1 rounded-md">Trending</span>
             </div>
             <h3 className="font-semibold text-[15px] text-gray-900">Marsabit</h3>
-            <p className="text-sm text-gray-500">45 properties</p>
+            <p className="text-sm text-gray-500">{TOTAL_PROPERTIES} properties</p>
           </Link>
 
-          {/* Placeholders */}
-          <div className="opacity-50">
-            <div className="relative aspect-square rounded-xl overflow-hidden bg-gray-200 mb-3 grayscale">
-              <Image src="/images/lake-sunset.jpg" alt="Lake Turkana" fill className="object-cover" />
-            </div>
-            <h3 className="font-semibold text-[15px] text-gray-900">Lake Turkana</h3>
-            <p className="text-sm text-gray-500">Coming soon</p>
-          </div>
-          <div className="opacity-50">
-            <div className="relative aspect-square rounded-xl overflow-hidden bg-gray-200 mb-3 grayscale">
-              <Image src="/images/maasai-circle.jpg" alt="Culture" fill className="object-cover" />
-            </div>
-            <h3 className="font-semibold text-[15px] text-gray-900">Marsabit Culture</h3>
-            <p className="text-sm text-gray-500">Coming soon</p>
-          </div>
-          <div className="opacity-50">
-            <div className="relative aspect-square rounded-xl overflow-hidden bg-gray-200 mb-3 grayscale">
-              <Image src="/images/dune-sitting.jpg" alt="Dunes" fill className="object-cover" />
-            </div>
-            <h3 className="font-semibold text-[15px] text-gray-900">Chalbi Dunes</h3>
-            <p className="text-sm text-gray-500">Coming soon</p>
-          </div>
+          {/* Destination guides */}
+          {GUIDES.map((g) => (
+            <Link key={g.slug} href={`/explore/${g.slug}`} className="group">
+              <div className="relative aspect-square rounded-xl overflow-hidden bg-gray-200 mb-3 shadow-sm group-hover:shadow-md transition">
+                <Image src={g.hero} alt={g.title} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover" />
+              </div>
+              <h3 className="font-semibold text-[15px] text-gray-900">{g.title}</h3>
+              <p className="text-sm text-gray-500">{g.cardBlurb}</p>
+            </Link>
+          ))}
         </div>
       </section>
 

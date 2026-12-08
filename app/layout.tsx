@@ -25,6 +25,7 @@ export default function RootLayout({
         <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
           <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="1.7"/><path d="m20 20-3.6-3.6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></symbol>
           <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.3S4.8 15.8 4.8 10.2A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.2 2.8c0 5.6-7.2 10.1-7.2 10.1Z" fill="none" stroke="currentColor" strokeWidth="1.7"/></symbol>
+          <symbol id="i-heart-fill" viewBox="0 0 24 24"><path d="M12 20.3S4.8 15.8 4.8 10.2A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.2 2.8c0 5.6-7.2 10.1-7.2 10.1Z" fill="currentColor" stroke="currentColor" strokeWidth="1.7"/></symbol>
           <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9Z" fill="currentColor"/></symbol>
           <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.7"/><path d="M3 12h18" fill="none" stroke="currentColor" strokeWidth="1.7"/><path d="M12 3c2.5 2.4 3.8 5.5 3.8 9S14.5 18.6 12 21c-2.5-2.4-3.8-5.5-3.8-9S9.5 5.4 12 3Z" fill="none" stroke="currentColor" strokeWidth="1.7"/></symbol>
           <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></symbol>

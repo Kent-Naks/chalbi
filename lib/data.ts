@@ -199,6 +199,9 @@ export const PHOTO_CATEGORIES = [
 ] as const;
 export type PhotoCategory = (typeof PHOTO_CATEGORIES)[number];
 
+// Every listing must show these, so guests know exactly what they are booking.
+export const REQUIRED_PHOTO_CATEGORIES: PhotoCategory[] = ["Exterior", "Bedroom"];
+
 export const PROPERTY_TYPE_OPTIONS = ["Lodge", "Guesthouse", "Banda", "Homestay", "Desert stay"] as const;
 
 export const AMENITY_OPTIONS = [

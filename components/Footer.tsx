@@ -29,16 +29,16 @@ export default function Footer() {
             <div className="flex flex-col gap-1.5 text-[13.5px] text-gray-500">
               <Link href="/impact" className="hover:underline hover:text-gray-900">Our Impact</Link>
               <Link href="/list-your-property" className="hover:underline hover:text-gray-900">List your property</Link>
-              <button className="text-left hover:underline hover:text-gray-900">Contact</button>
+              <Link href="/contact" className="hover:underline hover:text-gray-900">Contact</Link>
             </div>
           </div>
 
           <div>
             <h5 className="font-semibold text-[13px] text-gray-900 mb-3">Support</h5>
             <div className="flex flex-col gap-1.5 text-[13.5px] text-gray-500">
-              <button className="text-left hover:underline hover:text-gray-900">Help centre</button>
-              <button className="text-left hover:underline hover:text-gray-900">Cancellation options</button>
-              <button className="text-left hover:underline hover:text-gray-900">Safety information</button>
+              <Link href="/help" className="hover:underline hover:text-gray-900">Help centre</Link>
+              <Link href="/cancellation" className="hover:underline hover:text-gray-900">Cancellation options</Link>
+              <Link href="/safety" className="hover:underline hover:text-gray-900">Safety information</Link>
             </div>
           </div>
         </div>

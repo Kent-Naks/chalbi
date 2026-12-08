@@ -121,14 +121,14 @@ export default function Header() {
               <div role="menu" className="absolute right-0 top-[calc(100%+8px)] w-64 bg-white border border-gray-200 rounded-2xl shadow-xl py-2 text-sm z-50">
                 {[
                   { href: "/signin", label: "Sign in", bold: true },
+                  { href: "/favorites", label: "Saved stays", divider: true },
                   { href: "/", label: "Stays" },
                   { href: "/marsabit", label: "Marsabit County" },
-                  { href: "/impact", label: "Our Impact" },
+                  { href: "/impact", label: "Our Impact", divider: true },
                   { href: "/list-your-property", label: "List your property" },
-                ].map((item, i) => (
+                ].map((item, i, all) => (
                   <div key={item.href}>
-                    {i === 1 && <div className="my-2 border-t border-gray-200" />}
-                    {i === 4 && <div className="my-2 border-t border-gray-200" />}
+                    {i > 0 && all[i - 1].divider && <div className="my-2 border-t border-gray-200" />}
                     <Link
                       href={item.href}
                       role="menuitem"
