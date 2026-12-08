@@ -185,3 +185,24 @@ export function priceBreakdown(pricePerNight: number, nights: number) {
 }
 
 export const kes = (n: number) => `KES ${n.toLocaleString("en-KE")}`;
+
+// Host application: photo categories, property types and amenities.
+export const PHOTO_CATEGORIES = [
+  "Exterior",
+  "Bedroom",
+  "Bathroom",
+  "Living area",
+  "Dining & kitchen",
+  "Views & surroundings",
+  "Facilities",
+  "Other",
+] as const;
+export type PhotoCategory = (typeof PHOTO_CATEGORIES)[number];
+
+export const PROPERTY_TYPE_OPTIONS = ["Lodge", "Guesthouse", "Banda", "Homestay", "Desert stay"] as const;
+
+export const AMENITY_OPTIONS = [
+  "Wi-Fi", "Hot water", "Parking", "Restaurant or meals", "Breakfast included", "Mosquito nets",
+  "Solar or backup power", "Fans or air conditioning", "Bed linen and towels", "Guided tours",
+  "Campfire area", "Transport pickup",
+] as const;
