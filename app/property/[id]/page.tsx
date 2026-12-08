@@ -6,7 +6,7 @@ import PropertyGallery from "../../../components/PropertyGallery";
 import ReserveCard from "../../../components/ReserveCard";
 import MessageHost from "../../../components/MessageHost";
 import FavoriteButton from "../../../components/FavoriteButton";
-import { PROPERTIES, getProperty } from "../../../lib/data";
+import { PROPERTIES, SUB_COUNTY_META, getProperty } from "../../../lib/data";
 
 export function generateStaticParams() {
   return PROPERTIES.map((p) => ({ id: String(p.id) }));
@@ -34,7 +34,7 @@ async function PropertyContent({ params }: { params: Promise<{ id: string }> }) 
   const highlights = [
     { icon: "#i-heart", title: "Your stay supports maternal health", body: "A share of every booking funds the Kalacha maternal waiting shelters and obstetric fistula surgeries." },
     { icon: "#i-users", title: `Sleeps up to ${p.maxGuests}`, body: `${p.beds} bed${p.beds === 1 ? "" : "s"} · ${p.baths} bathroom${p.baths === 1 ? "" : "s"}.` },
-    { icon: "#i-mountain", title: `Set in ${p.subCounty}`, body: "One of 45 properties across Marsabit County, listed in one place." },
+    { icon: "#i-mountain", title: `Set in ${p.locationName}, ${p.subCounty}`, body: "One of 45 properties across Marsabit County, listed in one place." },
   ];
 
   return (
@@ -42,7 +42,8 @@ async function PropertyContent({ params }: { params: Promise<{ id: string }> }) 
       <nav className="flex items-center gap-2 text-[13px] text-gray-500 mb-4">
         <Link href="/" className="hover:underline">Chalbi</Link><span>/</span>
         <Link href="/marsabit" className="hover:underline">Marsabit</Link><span>/</span>
-        <Link href={`/list?sub=${encodeURIComponent(p.subCounty)}`} className="hover:underline">{p.subCounty}</Link><span>/</span>
+        <Link href={`/marsabit/${SUB_COUNTY_META[p.subCounty].slug}`} className="hover:underline">{p.subCounty}</Link><span>/</span>
+        <Link href={`/list?sub=${encodeURIComponent(p.subCounty)}&loc=${p.location}`} className="hover:underline">{p.locationName}</Link><span>/</span>
         <span className="text-gray-900">{p.name}</span>
       </nav>
 
@@ -53,7 +54,7 @@ async function PropertyContent({ params }: { params: Promise<{ id: string }> }) 
       <p className="text-sm text-gray-700 mt-1 mb-5 flex flex-wrap items-center gap-x-2">
         <span className="inline-flex items-center gap-1 font-semibold"><svg width="13" height="13" viewBox="0 0 24 24"><use href="#i-star"/></svg>{p.rating}</span>·
         <span className="underline">{p.reviews} reviews</span>·
-        <span>{p.subCounty}, Marsabit County, Kenya</span>
+        <span>{p.locationName}, {p.subCounty}, Marsabit County</span>
       </p>
 
       <PropertyGallery images={p.images} name={p.name} />
@@ -62,7 +63,7 @@ async function PropertyContent({ params }: { params: Promise<{ id: string }> }) 
         <div>
           <div className="flex items-center justify-between gap-4 pb-6 border-b border-gray-200">
             <div>
-              <h2 className="text-[22px] font-semibold">{p.type} in {p.subCounty}</h2>
+              <h2 className="text-[22px] font-semibold">{p.type} in {p.locationName}</h2>
               <p className="text-gray-500 mt-1">Up to {p.maxGuests} guests · {p.beds} bed{p.beds === 1 ? "" : "s"} · {p.baths} bath{p.baths === 1 ? "" : "s"}</p>
             </div>
             <span className="w-14 h-14 rounded-full bg-gray-900 text-white flex items-center justify-center text-xl font-semibold shrink-0" aria-hidden>{p.host.name.charAt(0)}</span>
@@ -113,7 +114,7 @@ async function PropertyContent({ params }: { params: Promise<{ id: string }> }) 
 
           <section className="py-6 border-b border-gray-200">
             <h2 className="text-[22px] font-semibold mb-3">Where you&apos;ll be</h2>
-            <p className="text-gray-700">{p.subCounty}, Marsabit County</p>
+            <p className="text-gray-700">{p.locationName}, {p.subCounty}, Marsabit County</p>
             <div className="mt-4 h-48 rounded-2xl bg-gray-100 border border-gray-200 flex items-center justify-center text-sm text-gray-500">Map arrives with the live listings</div>
           </section>
 

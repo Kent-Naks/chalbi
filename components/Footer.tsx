@@ -19,7 +19,7 @@ export default function Footer() {
             <div className="flex flex-col gap-1.5 text-[13.5px] text-gray-500">
               <Link href="/" className="hover:underline hover:text-gray-900">Stays</Link>
               <Link href="/marsabit" className="hover:underline hover:text-gray-900">Marsabit</Link>
-              <Link href="/list?sub=Saku" className="hover:underline hover:text-gray-900">Saku</Link>
+              <Link href="/marsabit/saku" className="hover:underline hover:text-gray-900">Saku</Link>
               <Link href="/invoice" className="hover:underline hover:text-gray-900">Booking confirmation</Link>
             </div>
           </div>

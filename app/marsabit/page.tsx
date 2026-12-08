@@ -35,7 +35,7 @@ export default function MarsabitPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5 mb-10">
         
         {/* Saku */}
-        <Link href="/list?sub=Saku" className="group border border-gray-200 rounded-2xl overflow-hidden hover:shadow-lg transition bg-white flex flex-col">
+        <Link href="/marsabit/saku" className="group border border-gray-200 rounded-2xl overflow-hidden hover:shadow-lg transition bg-white flex flex-col">
           <div className="relative aspect-[16/10] w-full bg-gray-200">
             <Image src="/images/maasai-horn.jpg" alt="Saku" fill className="object-cover" />
             <div className="absolute left-3 bottom-3 w-9 h-9 bg-white rounded-lg flex items-center justify-center shadow-sm text-gray-900 z-10">
@@ -45,12 +45,12 @@ export default function MarsabitPage() {
           <div className="p-4 flex flex-col">
             <h3 className="font-semibold text-[16px] text-gray-900">Saku</h3>
             <p className="text-[13.5px] text-gray-500 mt-0.5">{SUB_COUNTY_COUNTS.Saku} properties</p>
-            <span className="mt-3 border border-gray-900 rounded-lg px-3 py-1.5 text-[13px] font-semibold self-start group-hover:bg-gray-50 transition">View properties</span>
+            <span className="mt-3 border border-gray-900 rounded-lg px-3 py-1.5 text-[13px] font-semibold self-start group-hover:bg-gray-50 transition">View locations</span>
           </div>
         </Link>
 
         {/* North Horr */}
-        <Link href="/list?sub=North%20Horr" className="group border border-gray-200 rounded-2xl overflow-hidden hover:shadow-lg transition bg-white flex flex-col">
+        <Link href="/marsabit/north-horr" className="group border border-gray-200 rounded-2xl overflow-hidden hover:shadow-lg transition bg-white flex flex-col">
           <div className="relative aspect-[16/10] w-full bg-gray-200">
             <Image src="/images/safari-sunset.jpg" alt="North Horr" fill className="object-cover" />
             <div className="absolute left-3 bottom-3 w-9 h-9 bg-white rounded-lg flex items-center justify-center shadow-sm text-gray-900 z-10">
@@ -60,12 +60,12 @@ export default function MarsabitPage() {
           <div className="p-4 flex flex-col">
             <h3 className="font-semibold text-[16px] text-gray-900">North Horr</h3>
             <p className="text-[13.5px] text-gray-500 mt-0.5">{SUB_COUNTY_COUNTS["North Horr"]} properties</p>
-            <span className="mt-3 border border-gray-900 rounded-lg px-3 py-1.5 text-[13px] font-semibold self-start group-hover:bg-gray-50 transition">View properties</span>
+            <span className="mt-3 border border-gray-900 rounded-lg px-3 py-1.5 text-[13px] font-semibold self-start group-hover:bg-gray-50 transition">View locations</span>
           </div>
         </Link>
 
         {/* Laisamis */}
-        <Link href="/list?sub=Laisamis" className="group border border-gray-200 rounded-2xl overflow-hidden hover:shadow-lg transition bg-white flex flex-col">
+        <Link href="/marsabit/laisamis" className="group border border-gray-200 rounded-2xl overflow-hidden hover:shadow-lg transition bg-white flex flex-col">
           <div className="relative aspect-[16/10] w-full bg-gray-200">
             <Image src="/images/salt-pan-group.jpg" alt="Laisamis" fill className="object-cover" />
             <div className="absolute left-3 bottom-3 w-9 h-9 bg-white rounded-lg flex items-center justify-center shadow-sm text-gray-900 z-10">
@@ -75,12 +75,12 @@ export default function MarsabitPage() {
           <div className="p-4 flex flex-col">
             <h3 className="font-semibold text-[16px] text-gray-900">Laisamis</h3>
             <p className="text-[13.5px] text-gray-500 mt-0.5">{SUB_COUNTY_COUNTS.Laisamis} properties</p>
-            <span className="mt-3 border border-gray-900 rounded-lg px-3 py-1.5 text-[13px] font-semibold self-start group-hover:bg-gray-50 transition">View properties</span>
+            <span className="mt-3 border border-gray-900 rounded-lg px-3 py-1.5 text-[13px] font-semibold self-start group-hover:bg-gray-50 transition">View locations</span>
           </div>
         </Link>
 
         {/* Moyale */}
-        <Link href="/list?sub=Moyale" className="group border border-gray-200 rounded-2xl overflow-hidden hover:shadow-lg transition bg-white flex flex-col">
+        <Link href="/marsabit/moyale" className="group border border-gray-200 rounded-2xl overflow-hidden hover:shadow-lg transition bg-white flex flex-col">
           <div className="relative aspect-[16/10] w-full bg-gray-200">
             <Image src="/images/safari-roof.jpg" alt="Moyale" fill className="object-cover" />
             <div className="absolute left-3 bottom-3 w-9 h-9 bg-white rounded-lg flex items-center justify-center shadow-sm text-gray-900 z-10">
@@ -90,7 +90,7 @@ export default function MarsabitPage() {
           <div className="p-4 flex flex-col">
             <h3 className="font-semibold text-[16px] text-gray-900">Moyale</h3>
             <p className="text-[13.5px] text-gray-500 mt-0.5">{SUB_COUNTY_COUNTS.Moyale} properties</p>
-            <span className="mt-3 border border-gray-900 rounded-lg px-3 py-1.5 text-[13px] font-semibold self-start group-hover:bg-gray-50 transition">View properties</span>
+            <span className="mt-3 border border-gray-900 rounded-lg px-3 py-1.5 text-[13px] font-semibold self-start group-hover:bg-gray-50 transition">View locations</span>
           </div>
         </Link>
 

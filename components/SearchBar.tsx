@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { CATEGORIES, SUB_COUNTIES, SUB_COUNTY_COUNTS, TOTAL_PROPERTIES } from "../lib/data";
+import { LOCATIONS, SUB_COUNTIES, SUB_COUNTY_COUNTS, SUB_COUNTY_META, TOTAL_PROPERTIES, getLocation } from "../lib/data";
 
 type Segment = "where" | "when" | "who" | null;
 
@@ -16,20 +16,13 @@ function shortDate(s: string) {
   return m && d ? `${d} ${MONTHS[m - 1]}` : "";
 }
 
-const SUB_BLURB: Record<string, string> = {
-  Saku: "Marsabit town and the mountain forest",
-  "North Horr": "Dunes and the Chalbi Desert",
-  Laisamis: "Gateway to the south of the county",
-  Moyale: "On the Ethiopian border",
-};
-
 export default function SearchBar() {
   const router = useRouter();
   const params = useSearchParams();
   const wrapRef = useRef<HTMLDivElement>(null);
 
   const [active, setActive] = useState<Segment>(null);
-  const [query, setQuery] = useState(params.get("sub") ?? "");
+  const [query, setQuery] = useState(getLocation(params.get("loc"))?.name ?? params.get("sub") ?? "");
   const [checkIn, setCheckIn] = useState(params.get("in") ?? "");
   const [checkOut, setCheckOut] = useState(params.get("out") ?? "");
   const [adults, setAdults] = useState(Number(params.get("guests")) || 0);
@@ -82,10 +75,12 @@ export default function SearchBar() {
   function submit(e?: React.FormEvent) {
     e?.preventDefault();
     const q = query.trim().toLowerCase();
-    const sub = SUB_COUNTIES.find((s) => s.toLowerCase() === q) ?? SUB_COUNTIES.find((s) => q && s.toLowerCase().startsWith(q)) ?? "";
+    const loc = LOCATIONS.find((l) => l.name.toLowerCase() === q) ?? (q ? LOCATIONS.find((l) => l.name.toLowerCase().startsWith(q)) : undefined);
+    const sub = loc?.subCounty ?? SUB_COUNTIES.find((s) => s.toLowerCase() === q) ?? SUB_COUNTIES.find((s) => q && s.toLowerCase().startsWith(q)) ?? "";
     const next = new URLSearchParams();
     const type = params.get("type");
     if (sub) next.set("sub", sub);
+    if (loc) next.set("loc", loc.slug);
     if (type) next.set("type", type);
     if (checkIn) next.set("in", checkIn);
     if (checkOut) next.set("out", checkOut);
@@ -95,7 +90,10 @@ export default function SearchBar() {
     router.push(qs ? `/list?${qs}` : "/list");
   }
 
-  const matches = SUB_COUNTIES.filter((s) => !query.trim() || s.toLowerCase().includes(query.trim().toLowerCase()));
+  const term = query.trim().toLowerCase();
+  const subMatches = SUB_COUNTIES.filter((s) => !term || s.toLowerCase().includes(term));
+  // Locations only appear once the visitor starts typing, so the default list stays the four sub-counties.
+  const locMatches = term ? LOCATIONS.filter((l) => l.count > 0 && l.name.toLowerCase().includes(term)).slice(0, 6) : [];
   const datesLabel = checkIn ? `${shortDate(checkIn)}${checkOut ? ` – ${shortDate(checkOut)}` : ""}` : "Add dates";
   const guestsLabel = guests
     ? `${guests} guest${guests === 1 ? "" : "s"}${infants ? `, ${infants} infant${infants === 1 ? "" : "s"}` : ""}`
@@ -159,20 +157,33 @@ export default function SearchBar() {
                 </span>
               </button>
             </li>
-            {matches.map((sc) => (
+            {subMatches.map((sc) => (
               <li key={sc}>
                 <button type="button" onClick={() => { setQuery(sc); open("when"); }} className="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-gray-100 text-left">
                   <span className="w-12 h-12 rounded-xl bg-[#fff1f3] flex items-center justify-center text-[#ff385c]">
-                    <svg width="24" height="24" viewBox="0 0 24 24"><use href={CATEGORIES.find((c) => c.value === sc)?.icon ?? "#i-house"}/></svg>
+                    <svg width="24" height="24" viewBox="0 0 24 24"><use href={SUB_COUNTY_META[sc].icon}/></svg>
                   </span>
                   <span>
                     <span className="block text-sm font-semibold text-gray-900">{sc}</span>
-                    <span className="block text-[13px] text-gray-500">{SUB_COUNTY_COUNTS[sc]} properties · {SUB_BLURB[sc]}</span>
+                    <span className="block text-[13px] text-gray-500">{SUB_COUNTY_COUNTS[sc]} properties · {SUB_COUNTY_META[sc].blurb}</span>
                   </span>
                 </button>
               </li>
             ))}
-            {matches.length === 0 && <li className="px-3 py-4 text-sm text-gray-500">No sub-county matches “{query}”.</li>}
+            {locMatches.map((l) => (
+              <li key={l.slug}>
+                <button type="button" onClick={() => { setQuery(l.name); open("when"); }} className="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-gray-100 text-left">
+                  <span className="w-12 h-12 rounded-xl bg-gray-100 flex items-center justify-center text-gray-900">
+                    <svg width="24" height="24" viewBox="0 0 24 24"><use href="#i-house"/></svg>
+                  </span>
+                  <span>
+                    <span className="block text-sm font-semibold text-gray-900">{l.name}</span>
+                    <span className="block text-[13px] text-gray-500">{l.subCounty} · {l.count} {l.count === 1 ? "property" : "properties"}</span>
+                  </span>
+                </button>
+              </li>
+            ))}
+            {subMatches.length + locMatches.length === 0 && <li className="px-3 py-4 text-sm text-gray-500">No place matches “{query}”.</li>}
           </ul>
         </div>
       )}

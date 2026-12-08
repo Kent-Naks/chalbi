@@ -3,22 +3,22 @@
 import Link from "next/link";
 import { useState } from "react";
 import PhotoUploader, { MIN_PHOTOS, type UploadPhoto } from "../../components/PhotoUploader";
-import { AMENITY_OPTIONS, PHOTO_CATEGORIES, PROPERTY_TYPE_OPTIONS, REQUIRED_PHOTO_CATEGORIES, SUB_COUNTIES } from "../../lib/data";
+import { AMENITY_OPTIONS, PHOTO_CATEGORIES, REQUIRED_PHOTO_CATEGORIES, SUB_COUNTIES, TYPE_LABEL, getLocation, locationsOf, type SubCounty } from "../../lib/data";
 
 const input = "w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-gray-900 aria-[invalid=true]:border-[#c13515]";
 
 type Values = {
-  name: string; subCounty: string; type: string; description: string;
+  name: string; subCounty: string; location: string; type: string; description: string;
   bedrooms: string; bathrooms: string; maxGuests: string; price: string;
-  town: string; directions: string;
+  directions: string;
   amenities: string[];
   contact: string; phone: string; email: string;
   agree: boolean;
 };
 
 const EMPTY: Values = {
-  name: "", subCounty: "", type: "", description: "", bedrooms: "", bathrooms: "", maxGuests: "", price: "",
-  town: "", directions: "", amenities: [], contact: "", phone: "", email: "", agree: false,
+  name: "", subCounty: "", location: "", type: "", description: "", bedrooms: "", bathrooms: "", maxGuests: "", price: "",
+  directions: "", amenities: [], contact: "", phone: "", email: "", agree: false,
 };
 
 const MIN_DESCRIPTION = 50;
@@ -30,13 +30,13 @@ function validate(v: Values, photos: UploadPhoto[]) {
   const e: Record<string, string> = {};
   if (!v.name.trim()) e.name = "Enter your property's name.";
   if (!v.subCounty) e.subCounty = "Choose the sub-county.";
+  if (!v.location) e.location = "Choose the location.";
   if (!v.type) e.type = "Choose the property type.";
   if (v.description.trim().length < MIN_DESCRIPTION) e.description = `Describe your property in at least ${MIN_DESCRIPTION} characters (${v.description.trim().length} so far).`;
   if (!positive(v.bedrooms)) e.bedrooms = "Enter the number of bedrooms.";
   if (!positive(v.bathrooms)) e.bathrooms = "Enter the number of bathrooms.";
   if (!positive(v.maxGuests)) e.maxGuests = "Enter how many guests it sleeps.";
   if (!positive(v.price)) e.price = "Enter the price per night in KES.";
-  if (!v.town.trim()) e.town = "Enter the nearest town or village.";
   if (!v.directions.trim()) e.directions = "Tell guests how to find you.";
   if (v.amenities.length === 0) e.amenities = "Choose at least one amenity.";
   if (photos.length < MIN_PHOTOS) e.photos = `Add at least ${MIN_PHOTOS} photos (you have ${photos.length}).`;
@@ -135,6 +135,7 @@ export default function ListYourPropertyPage() {
   }
 
   const err = (k: string) => errors[k];
+  const chosenLocation = getLocation(v.location);
   const a = (k: string) => ({ id: k, "aria-invalid": err(k) ? true : undefined, "aria-describedby": err(k) ? `${k}-error` : undefined });
 
   return (
@@ -174,18 +175,24 @@ export default function ListYourPropertyPage() {
               </Field>
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field id="subCounty" label="Sub-county" error={err("subCounty")}>
-                  <select {...a("subCounty")} value={v.subCounty} onChange={(e) => set("subCounty", e.target.value)} className={input}>
+                  <select {...a("subCounty")} value={v.subCounty} onChange={(e) => setV((cur) => ({ ...cur, subCounty: e.target.value, location: "", type: "" }))} className={input}>
                     <option value="">Choose…</option>
-                    {SUB_COUNTIES.map((s) => <option key={s}>{s}</option>)}
+                    {SUB_COUNTIES.map((sc) => <option key={sc}>{sc}</option>)}
                   </select>
                 </Field>
-                <Field id="type" label="Property type" error={err("type")}>
-                  <select {...a("type")} value={v.type} onChange={(e) => set("type", e.target.value)} className={input}>
-                    <option value="">Choose…</option>
-                    {PROPERTY_TYPE_OPTIONS.map((t) => <option key={t}>{t}</option>)}
+                <Field id="location" label="Location" error={err("location")}>
+                  <select {...a("location")} value={v.location} disabled={!v.subCounty} onChange={(e) => setV((cur) => ({ ...cur, location: e.target.value, type: "" }))} className={input}>
+                    <option value="">{v.subCounty ? "Choose…" : "Choose a sub-county first"}</option>
+                    {v.subCounty && locationsOf(v.subCounty as SubCounty).map((l) => <option key={l.slug} value={l.slug}>{l.name}</option>)}
                   </select>
                 </Field>
               </div>
+              <Field id="type" label="Property type" error={err("type")} hint={chosenLocation && !chosenLocation.types.includes("banda") ? "Bandas are only available in Sibiloi and Marsabit National Park." : undefined}>
+                <select {...a("type")} value={v.type} disabled={!chosenLocation} onChange={(e) => set("type", e.target.value)} className={input}>
+                  <option value="">{chosenLocation ? "Choose…" : "Choose a location first"}</option>
+                  {chosenLocation?.types.map((t) => <option key={t} value={t}>{TYPE_LABEL[t]}</option>)}
+                </select>
+              </Field>
               <Field id="description" label="Description" error={err("description")} hint={`${v.description.trim().length} / ${MIN_DESCRIPTION} characters minimum. Describe the setting, the rooms and what makes a stay special.`}>
                 <textarea {...a("description")} rows={5} value={v.description} onChange={(e) => set("description", e.target.value)} className={input} />
               </Field>
@@ -198,9 +205,6 @@ export default function ListYourPropertyPage() {
             </Section>
 
             <Section n={2} title="Where to find you">
-              <Field id="town" label="Nearest town or village" error={err("town")}>
-                <input {...a("town")} value={v.town} onChange={(e) => set("town", e.target.value)} className={input} placeholder="e.g. Kalacha" />
-              </Field>
               <Field id="directions" label="Directions" error={err("directions")} hint="Landmarks and how to get there, including from the nearest main road.">
                 <textarea {...a("directions")} rows={3} value={v.directions} onChange={(e) => set("directions", e.target.value)} className={input} />
               </Field>

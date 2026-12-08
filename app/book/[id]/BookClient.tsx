@@ -114,7 +114,7 @@ export default function BookClient({ property: p }: { property: Property }) {
           <div className="flex gap-4 pb-5 border-b border-gray-200">
             <div className="relative w-28 h-24 rounded-xl overflow-hidden bg-gray-200 shrink-0"><Image src={p.images[0]} alt={p.name} fill sizes="112px" className="object-cover" /></div>
             <div className="min-w-0">
-              <p className="text-xs text-gray-500">{p.type} in {p.subCounty}</p>
+              <p className="text-xs text-gray-500">{p.type} in {p.locationName}, {p.subCounty}</p>
               <p className="font-semibold truncate">{p.name}</p>
               <p className="text-xs mt-1 flex items-center gap-1"><svg width="11" height="11" viewBox="0 0 24 24"><use href="#i-star"/></svg>{p.rating} ({p.reviews})</p>
             </div>

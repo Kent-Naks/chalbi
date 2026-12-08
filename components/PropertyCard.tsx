@@ -22,7 +22,7 @@ export default function PropertyCard({ prop, qs = "" }: { prop: Property; qs?: s
           <h3 className="font-semibold text-[15px] text-gray-900 truncate">{prop.name}</h3>
           <span className="text-[13px] flex items-center gap-1 shrink-0"><svg width="12" height="12" viewBox="0 0 24 24" className="text-gray-900"><use href="#i-star"/></svg>{prop.rating}</span>
         </div>
-        <p className="text-sm text-gray-500">{prop.type} · {prop.subCounty}, Marsabit</p>
+        <p className="text-sm text-gray-500">{prop.type} · {prop.locationName}, {prop.subCounty}</p>
         <p className="text-sm text-gray-500">{prop.beds} beds · {prop.baths} bath · {prop.reviews} reviews</p>
         <span className="inline-flex items-center gap-1 bg-gray-100 text-gray-600 text-[11.5px] font-semibold px-2.5 py-1 rounded-full mt-2 self-start">
           <svg width="12" height="12" viewBox="0 0 24 24" className="text-[#ff385c]"><use href="#i-heart"/></svg>

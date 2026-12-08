@@ -1,58 +1,87 @@
-// Single source of truth for counts, the booking split and sample listings,
-// so every page reads the same numbers.
-export const SUB_COUNTY_COUNTS = {
-  Saku: 18,
-  "North Horr": 9,
-  Laisamis: 7,
-  Moyale: 11,
-} as const;
+// Single source of truth for sub-counties, locations, property counts, the
+// booking split and the sample listings, so every page reads the same numbers.
+//
+// TO EDIT: change a location's `count`, `types`, `image` or `knownFor` below.
+// Sub-county totals, the 45 total and the sample listings all follow from it.
 
-export type SubCounty = keyof typeof SUB_COUNTY_COUNTS;
-export const SUB_COUNTIES = Object.keys(SUB_COUNTY_COUNTS) as SubCounty[];
+export const SUB_COUNTIES = ["Saku", "North Horr", "Laisamis", "Moyale"] as const;
+export type SubCounty = (typeof SUB_COUNTIES)[number];
 
-export const TOTAL_PROPERTIES = Object.values(SUB_COUNTY_COUNTS).reduce(
-  (sum, n) => sum + n,
-  0
-); // 45
+export type PropertyType = "lodge" | "guesthouse" | "banda" | "homestay";
+
+export const TYPE_LABEL: Record<PropertyType, string> = {
+  lodge: "Lodge", guesthouse: "Guesthouse", banda: "Banda", homestay: "Homestay",
+};
+// Plural labels for the filter chips inside each location.
+export const TYPE_FILTERS: { value: PropertyType | "family"; name: string }[] = [
+  { value: "lodge", name: "Lodges" },
+  { value: "guesthouse", name: "Guesthouses" },
+  { value: "banda", name: "Bandas" },
+  { value: "homestay", name: "Homestays" },
+  { value: "family", name: "Family" },
+];
+
+export const SUB_COUNTY_META: Record<SubCounty, { slug: string; icon: string; blurb: string; image: string }> = {
+  Saku: { slug: "saku", icon: "#i-mountain", blurb: "Marsabit town and the mountain forest", image: "/images/maasai-horn.jpg" },
+  "North Horr": { slug: "north-horr", icon: "#i-dune", blurb: "Dunes and the Chalbi Desert", image: "/images/safari-sunset.jpg" },
+  Laisamis: { slug: "laisamis", icon: "#i-palm", blurb: "Gateway to the south, and Lake Turkana", image: "/images/salt-pan-group.jpg" },
+  Moyale: { slug: "moyale", icon: "#i-camel", blurb: "On the Ethiopian border", image: "/images/safari-roof.jpg" },
+};
+export const subCountyFromSlug = (slug: string) => SUB_COUNTIES.find((s) => SUB_COUNTY_META[s].slug === slug);
+
+export type Location = {
+  slug: string;
+  name: string;
+  subCounty: SubCounty;
+  region?: string; // shown as a badge
+  count: number; // PLACEHOLDER counts: replace with the real number of properties
+  types: PropertyType[]; // which property types exist here (bandas: Sibiloi + Marsabit National Park only)
+  image: string; // PLACEHOLDER photo
+  knownFor: string; // "" shows a "to be added" note
+};
+
+export const LOCATIONS: Location[] = [
+  // Saku
+  { slug: "saku-town", name: "Saku town", subCounty: "Saku", count: 10, types: ["lodge", "guesthouse", "homestay"], image: "/images/coffee-sheep.jpg", knownFor: "The county's main town, on the slopes of Mount Marsabit" },
+  { slug: "marsabit-national-park", name: "Marsabit National Park", subCounty: "Saku", count: 5, types: ["banda", "lodge"], image: "/images/safari-jeep.jpg", knownFor: "Forested mountain, crater lakes and big elephants" },
+  { slug: "karare", name: "Karare", subCounty: "Saku", count: 3, types: ["guesthouse", "homestay"], image: "/images/goat-selfie.jpg", knownFor: "" },
+  // North Horr
+  { slug: "maikona", name: "Maikona", subCounty: "North Horr", count: 1, types: ["guesthouse", "homestay"], image: "/images/dune-sitting.jpg", knownFor: "A Gabra community town in the Chalbi Desert" },
+  { slug: "kalacha", name: "Kalacha", subCounty: "North Horr", count: 2, types: ["lodge", "guesthouse", "homestay"], image: "/images/salt-pan-group.jpg", knownFor: "An oasis on the edge of the Chalbi Desert, and the home of the maternal waiting shelters" },
+  { slug: "el-gade", name: "El-Gade", subCounty: "North Horr", count: 1, types: ["homestay"], image: "/images/quad-bike.jpg", knownFor: "" },
+  { slug: "north-horr", name: "North Horr", subCounty: "North Horr", count: 2, types: ["lodge", "guesthouse"], image: "/images/camel-ride.jpg", knownFor: "The sub-county town, on the edge of the Chalbi Desert" },
+  { slug: "sibiloi", name: "Sibiloi", subCounty: "North Horr", count: 2, types: ["banda", "lodge"], image: "/images/lake-sunset.jpg", knownFor: "Sibiloi National Park, a UNESCO World Heritage site on Lake Turkana known for its fossils" },
+  { slug: "illeret", name: "Illeret", subCounty: "North Horr", count: 1, types: ["homestay", "guesthouse"], image: "/images/fisherman.jpg", knownFor: "Lake Turkana's far north-eastern shore, near the Ethiopian border" },
+  // Laisamis
+  { slug: "laisamis", name: "Laisamis", subCounty: "Laisamis", count: 1, types: ["guesthouse", "lodge"], image: "/images/maasai-circle.jpg", knownFor: "A Rendille town on the road from Isiolo to Marsabit" },
+  { slug: "loqoloqo", name: "Loqoloqo", subCounty: "Laisamis", count: 0, types: ["guesthouse"], image: "/images/safari-truck-dust.jpg", knownFor: "" },
+  { slug: "kargi", name: "Kargi", subCounty: "Laisamis", count: 1, types: ["homestay"], image: "/images/maasai-horn.jpg", knownFor: "" },
+  { slug: "korr", name: "Korr", subCounty: "Laisamis", count: 1, types: ["homestay", "guesthouse"], image: "/images/goat-selfie.jpg", knownFor: "" },
+  { slug: "ngurunit", name: "Ngurunit", subCounty: "Laisamis", count: 1, types: ["homestay"], image: "/images/safari-lounge.jpg", knownFor: "" },
+  { slug: "south-horr", name: "South Horr", subCounty: "Laisamis", count: 1, types: ["lodge", "guesthouse"], image: "/images/safari-sunset.jpg", knownFor: "" },
+  { slug: "mount-kulal", name: "Mount Kulal", subCounty: "Laisamis", count: 0, types: ["lodge"], image: "/images/desert-heart.jpg", knownFor: "A volcanic mountain rising above the desert near Lake Turkana" },
+  { slug: "loiyangalani", name: "Loiyangalani", subCounty: "Laisamis", region: "Lake Turkana Region", count: 2, types: ["lodge", "guesthouse", "homestay"], image: "/images/wooden-boat.jpg", knownFor: "A town on the eastern shore of Lake Turkana, the Jade Sea" },
+  // Moyale
+  { slug: "bubisa", name: "Bubisa", subCounty: "Moyale", count: 1, types: ["guesthouse"], image: "/images/food-cooking.jpg", knownFor: "" },
+  { slug: "turbi", name: "Turbi", subCounty: "Moyale", count: 2, types: ["guesthouse"], image: "/images/safari-mud.jpg", knownFor: "" },
+  { slug: "sololo", name: "Sololo", subCounty: "Moyale", count: 3, types: ["guesthouse", "homestay"], image: "/images/food-pot.jpg", knownFor: "" },
+  { slug: "moyale-town", name: "Moyale Town", subCounty: "Moyale", count: 5, types: ["lodge", "guesthouse", "homestay"], image: "/images/lake-children.jpg", knownFor: "A border town shared with Ethiopia" },
+];
+
+export const locationsOf = (sub: SubCounty) => LOCATIONS.filter((l) => l.subCounty === sub);
+export const getLocation = (slug: string | null | undefined) => LOCATIONS.find((l) => l.slug === slug);
+
+export const SUB_COUNTY_COUNTS = Object.fromEntries(
+  SUB_COUNTIES.map((s) => [s, locationsOf(s).reduce((n, l) => n + l.count, 0)])
+) as Record<SubCounty, number>; // Saku 18, North Horr 9, Laisamis 7, Moyale 11
+
+export const TOTAL_PROPERTIES = LOCATIONS.reduce((sum, l) => sum + l.count, 0); // 45
 
 // How each booking is shared (from the Chalbi project report).
 export const BOOKING_SPLIT = { host: 0.9, chalbi: 0.05, shelters: 0.05 } as const;
 
 // Share of each booking that goes to maternal health (5%).
 export const IMPACT_SHARE = BOOKING_SPLIT.shelters;
-
-export type PropertyType =
-  | "trending" | "lodge" | "guesthouse" | "banda" | "homestay" | "desert" | "family";
-
-export type Category = {
-  name: string;
-  icon: string;
-  kind: "all" | "type" | "sub";
-  value?: string;
-};
-
-// Category strip in the header. "type" pills filter by property type,
-// "sub" pills filter by sub-county.
-export const CATEGORIES: Category[] = [
-  { name: "All", icon: "#i-house", kind: "all" },
-  { name: "Trending", icon: "#i-flame", kind: "type", value: "trending" },
-  { name: "Lodges", icon: "#i-bed", kind: "type", value: "lodge" },
-  { name: "Guesthouses", icon: "#i-building", kind: "type", value: "guesthouse" },
-  { name: "Bandas", icon: "#i-cabin", kind: "type", value: "banda" },
-  { name: "Homestays", icon: "#i-house", kind: "type", value: "homestay" },
-  { name: "Desert stays", icon: "#i-sun", kind: "type", value: "desert" },
-  { name: "Family", icon: "#i-users", kind: "type", value: "family" },
-  { name: "Saku", icon: "#i-mountain", kind: "sub", value: "Saku" },
-  { name: "North Horr", icon: "#i-dune", kind: "sub", value: "North Horr" },
-  { name: "Laisamis", icon: "#i-palm", kind: "sub", value: "Laisamis" },
-  { name: "Moyale", icon: "#i-camel", kind: "sub", value: "Moyale" },
-];
-
-export function categoryHref(c: Category) {
-  if (c.kind === "all") return "/list";
-  if (c.kind === "sub") return `/list?sub=${encodeURIComponent(c.value!)}`;
-  return `/list?type=${c.value}`;
-}
 
 export type Host = {
   name: string;
@@ -66,84 +95,79 @@ export type Property = {
   id: number;
   name: string;
   subCounty: SubCounty;
+  location: string; // location slug
+  locationName: string;
+  kind: PropertyType;
+  type: string; // display label, e.g. "Lodge"
+  family: boolean;
   price: number;
   priceCategory: "under4000" | "mid" | "over8000";
   rating: number;
   beds: number;
   baths: number;
   reviews: number;
-  types: PropertyType[];
+  maxGuests: number;
   images: string[];
-  type: string; // display label, e.g. "Lodge"
   description: string;
   amenities: string[];
-  maxGuests: number;
   host: Host;
 };
 
-// Placeholder listings until real property data is loaded.
-type BaseProperty = Omit<Property, "type" | "description" | "amenities" | "maxGuests" | "host">;
+const PHOTO_POOL = [
+  "safari-mud", "safari-jeep", "safari-camp-tents", "safari-sunset", "food-pot", "safari-tent-red", "safari-dining",
+  "safari-lounge", "food-cooking", "safari-camp-chairs", "wooden-boat", "safari-roof", "coffee-sheep", "dune-sitting",
+  "camel-ride", "salt-pan-group", "quad-bike", "maasai-circle", "goat-selfie", "lake-children", "fisherman",
+  "lake-sunset", "maasai-horn", "desert-heart", "safari-truck-dust",
+].map((n) => `/images/${n}.jpg`);
 
-const BASE_PROPERTIES: BaseProperty[] = [
-  { id: 1, name: "Property Name 1", subCounty: "Saku", price: 4500, priceCategory: "mid", rating: 4.92, beds: 2, baths: 1, reviews: 124, types: ["lodge", "trending"], images: ["/images/safari-mud.jpg", "/images/safari-jeep.jpg", "/images/safari-camp-tents.jpg"] },
-  { id: 2, name: "Property Name 2", subCounty: "Saku", price: 6200, priceCategory: "mid", rating: 4.85, beds: 3, baths: 2, reviews: 88, types: ["guesthouse", "family"], images: ["/images/safari-tent-red.jpg", "/images/safari-dining.jpg", "/images/food-pot.jpg"] },
-  { id: 3, name: "Property Name 3", subCounty: "Saku", price: 3800, priceCategory: "under4000", rating: 4.78, beds: 1, baths: 1, reviews: 61, types: ["banda"], images: ["/images/safari-truck-dust.jpg", "/images/safari-lounge.jpg", "/images/food-cooking.jpg"] },
-  { id: 4, name: "Property Name 4", subCounty: "Saku", price: 9400, priceCategory: "over8000", rating: 4.95, beds: 2, baths: 2, reviews: 142, types: ["desert", "lodge", "trending"], images: ["/images/safari-camp-chairs.jpg", "/images/wooden-boat.jpg", "/images/safari-roof.jpg"] },
-  { id: 5, name: "Property Name 5", subCounty: "Saku", price: 5100, priceCategory: "mid", rating: 4.62, beds: 2, baths: 1, reviews: 47, types: ["homestay"], images: ["/images/coffee-sheep.jpg", "/images/safari-lounge.jpg", "/images/food-cooking.jpg"] },
-  { id: 6, name: "Property Name 6", subCounty: "North Horr", price: 7100, priceCategory: "mid", rating: 4.81, beds: 2, baths: 1, reviews: 39, types: ["desert"], images: ["/images/dune-sitting.jpg", "/images/camel-ride.jpg", "/images/safari-sunset.jpg"] },
-  { id: 7, name: "Property Name 7", subCounty: "North Horr", price: 3500, priceCategory: "under4000", rating: 4.55, beds: 1, baths: 1, reviews: 22, types: ["banda", "desert"], images: ["/images/salt-pan-group.jpg", "/images/quad-bike.jpg", "/images/safari-camp-tents.jpg"] },
-  { id: 8, name: "Property Name 8", subCounty: "Laisamis", price: 4200, priceCategory: "mid", rating: 4.74, beds: 2, baths: 1, reviews: 31, types: ["homestay", "family"], images: ["/images/maasai-circle.jpg", "/images/goat-selfie.jpg", "/images/food-pot.jpg"] },
-  { id: 9, name: "Property Name 9", subCounty: "Laisamis", price: 8600, priceCategory: "over8000", rating: 4.9, beds: 3, baths: 2, reviews: 76, types: ["lodge", "trending"], images: ["/images/safari-dining.jpg", "/images/safari-lounge.jpg", "/images/safari-jeep.jpg"] },
-  { id: 10, name: "Property Name 10", subCounty: "Moyale", price: 5400, priceCategory: "mid", rating: 4.68, beds: 3, baths: 2, reviews: 54, types: ["guesthouse", "family"], images: ["/images/lake-children.jpg", "/images/fisherman.jpg", "/images/lake-sunset.jpg"] },
-  { id: 11, name: "Property Name 11", subCounty: "Moyale", price: 6900, priceCategory: "mid", rating: 4.9, beds: 2, baths: 2, reviews: 93, types: ["lodge", "trending"], images: ["/images/wooden-boat.jpg", "/images/lake-sunset.jpg", "/images/safari-tent-red.jpg"] },
-];
+const PRICES = [4500, 6200, 3800, 9400, 5100, 7100, 3500, 4200, 8600, 5400, 6900];
 
-// Five photos per property for the detail-page gallery.
-const GALLERY: Record<number, string[]> = {
-  1: ["/images/safari-mud.jpg", "/images/safari-jeep.jpg", "/images/safari-camp-tents.jpg", "/images/safari-sunset.jpg", "/images/food-pot.jpg"],
-  2: ["/images/safari-tent-red.jpg", "/images/safari-dining.jpg", "/images/food-pot.jpg", "/images/safari-lounge.jpg", "/images/maasai-circle.jpg"],
-  3: ["/images/safari-truck-dust.jpg", "/images/safari-lounge.jpg", "/images/food-cooking.jpg", "/images/safari-camp-chairs.jpg", "/images/desert-heart.jpg"],
-  4: ["/images/safari-camp-chairs.jpg", "/images/wooden-boat.jpg", "/images/safari-roof.jpg", "/images/dune-sitting.jpg", "/images/safari-sunset.jpg"],
-  5: ["/images/coffee-sheep.jpg", "/images/safari-lounge.jpg", "/images/food-cooking.jpg", "/images/goat-selfie.jpg", "/images/maasai-horn.jpg"],
-  6: ["/images/dune-sitting.jpg", "/images/camel-ride.jpg", "/images/safari-sunset.jpg", "/images/quad-bike.jpg", "/images/safari-camp-tents.jpg"],
-  7: ["/images/salt-pan-group.jpg", "/images/quad-bike.jpg", "/images/safari-camp-tents.jpg", "/images/desert-heart.jpg", "/images/food-pot.jpg"],
-  8: ["/images/maasai-circle.jpg", "/images/goat-selfie.jpg", "/images/food-pot.jpg", "/images/coffee-sheep.jpg", "/images/safari-dining.jpg"],
-  9: ["/images/safari-dining.jpg", "/images/safari-lounge.jpg", "/images/safari-jeep.jpg", "/images/safari-tent-red.jpg", "/images/safari-roof.jpg"],
-  10: ["/images/lake-children.jpg", "/images/fisherman.jpg", "/images/lake-sunset.jpg", "/images/wooden-boat.jpg", "/images/food-cooking.jpg"],
-  11: ["/images/wooden-boat.jpg", "/images/lake-sunset.jpg", "/images/safari-tent-red.jpg", "/images/fisherman.jpg", "/images/safari-lounge.jpg"],
-};
-
-const TYPE_LABEL: Record<string, string> = {
-  lodge: "Lodge", guesthouse: "Guesthouse", banda: "Banda", homestay: "Homestay", desert: "Desert stay",
-};
-const TYPE_AMENITIES: Record<string, string[]> = {
+const TYPE_AMENITIES: Record<PropertyType, string[]> = {
   lodge: ["Restaurant on site", "Hot water", "Secure parking", "Wi-Fi"],
   guesthouse: ["Breakfast included", "Hot water", "Secure parking", "Wi-Fi"],
   banda: ["Mosquito nets", "Shared bathroom", "Campfire area", "Parking"],
   homestay: ["Home-cooked meals", "Hot water", "Meet the family", "Parking"],
-  desert: ["Guided dune walks", "Star-gazing", "Mosquito nets", "Parking"],
 };
 
-// Placeholder host and description data until real listings are loaded.
-export const PROPERTIES: Property[] = BASE_PROPERTIES.map((p) => {
-  const kind = p.types.find((t) => TYPE_LABEL[t]) ?? "lodge";
-  const label = TYPE_LABEL[kind];
-  return {
-    ...p,
-    images: GALLERY[p.id] ?? p.images,
-    type: label,
-    maxGuests: p.beds * 2,
-    description: `A ${label.toLowerCase()} in ${p.subCounty}, Marsabit County. [Property description goes here: the setting, the rooms, and what makes a stay special.]`,
-    amenities: [...TYPE_AMENITIES[kind], "Bed linen and towels", "Local guide on request"],
-    host: {
-      name: `Host Name ${p.id}`,
-      since: p.id % 2 ? "2024" : "2023",
-      responseTime: "Usually replies within a few hours",
-      languages: ["English", "Kiswahili"],
-      verified: true,
-    },
-  };
-});
+// Placeholder listings: one per property counted in LOCATIONS, so every count on
+// the site matches what you can actually click through to.
+let nextId = 1;
+export const PROPERTIES: Property[] = LOCATIONS.flatMap((loc) =>
+  Array.from({ length: loc.count }, (_, i) => {
+    const id = nextId++;
+    const kind = loc.types[i % loc.types.length];
+    const price = PRICES[id % PRICES.length];
+    const beds = (id % 3) + 1;
+    const rotate = [1, 2, 3, 4].map((k) => PHOTO_POOL[(id * 3 + k * 5) % PHOTO_POOL.length]);
+    return {
+      id,
+      name: `Property Name ${id}`,
+      subCounty: loc.subCounty,
+      location: loc.slug,
+      locationName: loc.name,
+      kind,
+      type: TYPE_LABEL[kind],
+      family: kind !== "banda" && id % 3 === 0,
+      price,
+      priceCategory: price < 4000 ? "under4000" : price > 8000 ? "over8000" : "mid",
+      rating: Math.round((4.5 + ((id * 7) % 50) / 100) * 100) / 100,
+      beds,
+      baths: beds > 2 ? 2 : 1,
+      reviews: 20 + ((id * 13) % 130),
+      maxGuests: beds * 2,
+      images: [loc.image, ...rotate.filter((x) => x !== loc.image)].slice(0, 5),
+      description: `A ${TYPE_LABEL[kind].toLowerCase()} in ${loc.name}, ${loc.subCounty}. [Property description goes here: the setting, the rooms, and what makes a stay special.]`,
+      amenities: [...TYPE_AMENITIES[kind], "Bed linen and towels", "Local guide on request"],
+      host: {
+        name: `Host Name ${id}`,
+        since: id % 2 ? "2024" : "2023",
+        responseTime: "Usually replies within a few hours",
+        languages: ["English", "Kiswahili"],
+        verified: true,
+      },
+    } satisfies Property;
+  })
+);
 
 export function getProperty(id: number) {
   return PROPERTIES.find((p) => p.id === id);
@@ -201,8 +225,6 @@ export type PhotoCategory = (typeof PHOTO_CATEGORIES)[number];
 
 // Every listing must show these, so guests know exactly what they are booking.
 export const REQUIRED_PHOTO_CATEGORIES: PhotoCategory[] = ["Exterior", "Bedroom"];
-
-export const PROPERTY_TYPE_OPTIONS = ["Lodge", "Guesthouse", "Banda", "Homestay", "Desert stay"] as const;
 
 export const AMENITY_OPTIONS = [
   "Wi-Fi", "Hot water", "Parking", "Restaurant or meals", "Breakfast included", "Mosquito nets",

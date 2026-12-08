@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
-import { CATEGORIES, categoryHref } from "../lib/data";
+import { SUB_COUNTIES, SUB_COUNTY_META, getLocation, subCountyFromSlug } from "../lib/data";
 import SearchBar from "./SearchBar";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -19,13 +19,14 @@ export default function Header() {
   const menuRef = useRef<HTMLDivElement>(null);
   const langRef = useRef<HTMLDivElement>(null);
   const params = useSearchParams();
-  const activeCategory =
-    CATEGORIES.find((c) => c.kind === "sub" && c.value === params.get("sub"))?.name ??
-    CATEGORIES.find((c) => c.kind === "type" && c.value === params.get("type"))?.name ??
-    "All";
+  const pathname = usePathname();
+  // Highlight the sub-county being viewed, either its location page or a list inside it.
+  const activeSub =
+    (pathname.startsWith("/marsabit/") ? subCountyFromSlug(pathname.split("/")[2]) : undefined) ??
+    (pathname.startsWith("/list") ? (SUB_COUNTIES.find((x) => x === params.get("sub")) ?? getLocation(params.get("loc"))?.subCounty) : undefined);
 
   // Current search, so the bar reflects what the list page is showing.
-  const qSub = params.get("sub") ?? "";
+  const qSub = getLocation(params.get("loc"))?.name ?? params.get("sub") ?? "";
   const qIn = params.get("in") ?? "";
   const qOut = params.get("out") ?? "";
   const qGuests = params.get("guests") ?? "";
@@ -168,29 +169,29 @@ export default function Header() {
         )}
       </div>
 
-      {/* Category Pills Strip */}
+      {/* Sub-county strip */}
       <div className="border-b border-gray-200 bg-white">
-        <div className="max-w-[1280px] mx-auto px-6 flex gap-8 overflow-x-auto no-scrollbar pt-4 pb-2">
-          {CATEGORIES.map((cat) => (
-            <Link
-              key={cat.name}
-              href={categoryHref(cat)}
-              aria-current={activeCategory === cat.name ? "true" : undefined}
-              className={`flex flex-col items-center gap-2 pb-2 border-b-2 transition-colors shrink-0 ${
-                activeCategory === cat.name 
-                  ? "border-gray-900 text-gray-900 font-semibold" 
-                  : "border-transparent text-gray-500 hover:text-gray-800 font-medium"
-              }`}
-            >
-              <svg width="24" height="24" viewBox="0 0 24 24" className={activeCategory === cat.name ? "opacity-100" : "opacity-70"}>
-                <use href={cat.icon} />
-              </svg>
-              <span className="text-[12px] whitespace-nowrap">{cat.name}</span>
-            </Link>
-          ))}
+        <div className="max-w-[1280px] mx-auto px-6 flex justify-start sm:justify-center gap-10 overflow-x-auto no-scrollbar pt-4 pb-2">
+          {SUB_COUNTIES.map((name) => {
+            const meta = SUB_COUNTY_META[name];
+            const active = activeSub === name;
+            return (
+              <Link
+                key={name}
+                href={`/marsabit/${meta.slug}`}
+                aria-current={active ? "true" : undefined}
+                className={`flex flex-col items-center gap-2 pb-2 border-b-2 transition-colors shrink-0 ${
+                  active ? "border-gray-900 text-gray-900 font-semibold" : "border-transparent text-gray-500 hover:text-gray-800 font-medium"
+                }`}
+              >
+                <svg width="24" height="24" viewBox="0 0 24 24" className={active ? "opacity-100" : "opacity-70"}><use href={meta.icon} /></svg>
+                <span className="text-[12px] whitespace-nowrap">{name}</span>
+              </Link>
+            );
+          })}
         </div>
       </div>
-      
+
     </header>
   );
 }

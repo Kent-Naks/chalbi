@@ -47,7 +47,7 @@ export default function InvoiceClient() {
               { label: "Invoice no.", value: invoiceNo },
               { label: "Guest name", value: guestName },
               { label: "Property", value: property.name },
-              { label: "Sub-county", value: `${property.subCounty}, Marsabit` },
+              { label: "Sub-county", value: `${property.locationName}, ${property.subCounty}` },
               { label: "Dates", value: formatRange(checkIn, checkOut) },
               { label: "Nights", value: String(nights) },
               { label: "Guests", value: hasBooking ? String(Math.max(Number(params.get("guests")) || 1, 1)) : "2" },
