@@ -19,7 +19,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} font-sans antialiased bg-white text-[#222222] min-h-screen flex flex-col`}>
+      <body suppressHydrationWarning className={`${inter.variable} font-sans antialiased bg-white text-[#222222] min-h-screen flex flex-col`}>
         
         {/* GLOBAL SVG ICON SPRITE */}
         <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
