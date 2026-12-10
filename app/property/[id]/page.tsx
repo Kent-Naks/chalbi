@@ -6,7 +6,7 @@ import PropertyGallery from "../../../components/PropertyGallery";
 import ReserveCard from "../../../components/ReserveCard";
 import MessageHost from "../../../components/MessageHost";
 import FavoriteButton from "../../../components/FavoriteButton";
-import { PROPERTIES, SUB_COUNTY_META, getProperty } from "../../../lib/data";
+import { PROPERTIES, SUB_COUNTY_META, TOTAL_PROPERTIES, getProperty, kes } from "../../../lib/data";
 
 export function generateStaticParams() {
   return PROPERTIES.map((p) => ({ id: String(p.id) }));
@@ -33,8 +33,8 @@ async function PropertyContent({ params }: { params: Promise<{ id: string }> }) 
 
   const highlights = [
     { icon: "#i-heart", title: "Your stay supports maternal health", body: "A share of every booking funds the Kalacha maternal waiting shelters and obstetric fistula surgeries." },
-    { icon: "#i-users", title: `Sleeps up to ${p.maxGuests}`, body: `${p.beds} bed${p.beds === 1 ? "" : "s"} · ${p.baths} bathroom${p.baths === 1 ? "" : "s"}.` },
-    { icon: "#i-mountain", title: `Set in ${p.locationName}, ${p.subCounty}`, body: "One of 45 properties across Marsabit County, listed in one place." },
+    { icon: "#i-users", title: `Sleeps up to ${p.maxGuests}`, body: `${p.rooms} room${p.rooms === 1 ? "" : "s"}${p.beds ? ` · ${p.beds} beds` : ""} · ${p.roomTypes.join(", ")}.` },
+    { icon: "#i-mountain", title: `Set in ${p.locationName}, ${p.subCounty}`, body: `${p.address}. One of ${TOTAL_PROPERTIES} stays listed so far across Marsabit County.` },
   ];
 
   return (
@@ -52,19 +52,19 @@ async function PropertyContent({ params }: { params: Promise<{ id: string }> }) 
         <FavoriteButton id={p.id} name={p.name} variant="inline" />
       </div>
       <p className="text-sm text-gray-700 mt-1 mb-5 flex flex-wrap items-center gap-x-2">
-        <span className="inline-flex items-center gap-1 font-semibold"><svg width="13" height="13" viewBox="0 0 24 24"><use href="#i-star"/></svg>{p.rating}</span>·
-        <span className="underline">{p.reviews} reviews</span>·
+        <span className="font-semibold">{p.type}</span>·
         <span>{p.locationName}, {p.subCounty}, Marsabit County</span>
       </p>
 
       <PropertyGallery images={p.images} name={p.name} />
+      {p.photosArePlaceholder && <p className="text-xs text-gray-500 mt-2">Sample photos. {p.name}&apos;s own photos will replace these once the host&apos;s listing is approved.</p>}
 
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-12 mt-8 items-start">
         <div>
           <div className="flex items-center justify-between gap-4 pb-6 border-b border-gray-200">
             <div>
               <h2 className="text-[22px] font-semibold">{p.type} in {p.locationName}</h2>
-              <p className="text-gray-500 mt-1">Up to {p.maxGuests} guests · {p.beds} bed{p.beds === 1 ? "" : "s"} · {p.baths} bath{p.baths === 1 ? "" : "s"}</p>
+              <p className="text-gray-500 mt-1">Up to {p.maxGuests} guests · {p.rooms} room{p.rooms === 1 ? "" : "s"}{p.beds ? ` · ${p.beds} beds` : ""}</p>
             </div>
             <span className="w-14 h-14 rounded-full bg-gray-900 text-white flex items-center justify-center text-xl font-semibold shrink-0" aria-hidden>{p.host.name.charAt(0)}</span>
           </div>
@@ -84,6 +84,18 @@ async function PropertyContent({ params }: { params: Promise<{ id: string }> }) 
           </section>
 
           <section className="py-6 border-b border-gray-200">
+            <h2 className="text-[22px] font-semibold mb-1">Rooms and rates</h2>
+            <p className="text-sm text-gray-500 mb-4">Price per night in KES, as supplied by the host.</p>
+            <ul className="divide-y divide-gray-100 border border-gray-200 rounded-2xl">
+              {p.rates.map((r) => (
+                <li key={r.label} className="flex justify-between gap-4 px-4 py-3 text-[15px]"><span>{r.label}</span><span className="font-semibold shrink-0">{kes(r.price)}</span></li>
+              ))}
+            </ul>
+            {p.rateNote && <p className="text-sm text-gray-600 mt-3">{p.rateNote}</p>}
+            {p.groupRates && <p className="text-sm text-gray-600 mt-2"><span className="font-semibold">Groups:</span> {p.groupRates}</p>}
+          </section>
+
+          <section className="py-6 border-b border-gray-200">
             <h2 className="text-[22px] font-semibold mb-4">What this place offers</h2>
             <ul className="grid sm:grid-cols-2 gap-3">
               {p.amenities.map((a) => (
@@ -92,19 +104,39 @@ async function PropertyContent({ params }: { params: Promise<{ id: string }> }) 
             </ul>
           </section>
 
+          {p.conference && (
+            <section className="py-6 border-b border-gray-200">
+              <h2 className="text-[22px] font-semibold mb-3">Meetings and events</h2>
+              <p className="text-gray-700">Conference space for up to {p.conference.capacity} people{p.conference.rate ? `. Package rate as supplied by the host: ${p.conference.rate}.` : "."}</p>
+              {p.conference.note && <p className="text-sm text-gray-600 mt-2">{p.conference.note}</p>}
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {p.conference.facilities.map((f) => <li key={f} className="text-sm bg-gray-100 text-gray-700 rounded-full px-3 py-1">{f}</li>)}
+              </ul>
+            </section>
+          )}
+
+          {p.attractions.length > 0 && (
+            <section className="py-6 border-b border-gray-200">
+              <h2 className="text-[22px] font-semibold mb-4">Nearby experiences</h2>
+              <ul className="grid sm:grid-cols-2 gap-3">
+                {p.attractions.map((a) => (
+                  <li key={a} className="flex items-start gap-3 text-[15px]"><svg width="20" height="20" viewBox="0 0 24 24" className="text-[#ff385c] shrink-0"><use href="#i-mountain"/></svg>{a}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           <section className="py-6 border-b border-gray-200">
             <h2 className="text-[22px] font-semibold mb-4">Meet your host</h2>
             <div className="border border-gray-200 rounded-2xl p-6 flex flex-col sm:flex-row gap-6 shadow-sm">
               <div className="flex flex-col items-center text-center sm:w-44 shrink-0">
                 <span className="w-24 h-24 rounded-full bg-gray-900 text-white flex items-center justify-center text-4xl font-semibold">{p.host.name.charAt(0)}</span>
                 <p className="mt-3 text-xl font-semibold">{p.host.name}</p>
-                {p.host.verified && <p className="text-sm text-gray-500 mt-1">✓ Identity verified</p>}
               </div>
               <div className="flex-1 text-[15px] text-gray-700">
                 <ul className="grid gap-1.5 mb-5">
-                  <li>Hosting on Chalbi since {p.host.since}</li>
-                  <li>Speaks {p.host.languages.join(" and ")}</li>
-                  <li>{p.host.responseTime}</li>
+                  <li>Details on this page were supplied by the host through the Chalbi onboarding form.</li>
+                  <li>Ask about rooms, meals, check-in times or group rates by message.</li>
                 </ul>
                 <MessageHost propertyId={p.id} hostName={p.host.name} propertyName={p.name} />
                 <p className="text-xs text-gray-500 mt-4">To protect your payment, always pay and message through Chalbi.</p>
@@ -114,15 +146,15 @@ async function PropertyContent({ params }: { params: Promise<{ id: string }> }) 
 
           <section className="py-6 border-b border-gray-200">
             <h2 className="text-[22px] font-semibold mb-3">Where you&apos;ll be</h2>
-            <p className="text-gray-700">{p.locationName}, {p.subCounty}, Marsabit County</p>
+            <p className="text-gray-700">{p.address}, {p.locationName}, {p.subCounty}, Marsabit County</p>
             <div className="mt-4 h-48 rounded-2xl bg-gray-100 border border-gray-200 flex items-center justify-center text-sm text-gray-500">Map arrives with the live listings</div>
           </section>
 
           <section className="py-6">
             <h2 className="text-[22px] font-semibold mb-4">Things to know</h2>
             <div className="grid sm:grid-cols-3 gap-6 text-sm text-gray-700">
-              <div><p className="font-semibold mb-2">House rules</p><p>Check-in after 2:00 pm</p><p>Checkout before 10:00 am</p><p>No parties or events</p></div>
-              <div><p className="font-semibold mb-2">Safety</p><p>Mosquito nets provided</p><p>Host reachable by message</p></div>
+              <div><p className="font-semibold mb-2">House rules</p><p>Check-in and checkout times: ask the host.</p></div>
+              <div><p className="font-semibold mb-2">Safety</p><p>Host reachable by message through Chalbi.</p></div>
               <div><p className="font-semibold mb-2">Cancellation</p><p>Free cancellation up to 7 days before check-in.</p><p className="text-xs text-gray-500 mt-1">Placeholder policy, to be confirmed.</p></div>
             </div>
           </section>
@@ -130,7 +162,7 @@ async function PropertyContent({ params }: { params: Promise<{ id: string }> }) 
 
         <aside className="lg:sticky lg:top-[260px]">
           <Suspense fallback={<div className="h-[360px] rounded-2xl border border-gray-200" />}>
-            <ReserveCard id={p.id} price={p.price} maxGuests={p.maxGuests} rating={p.rating} reviews={p.reviews} />
+            <ReserveCard id={p.id} rates={p.rates} defaultRate={p.defaultRate} maxGuests={p.maxGuests} />
           </Suspense>
         </aside>
       </div>

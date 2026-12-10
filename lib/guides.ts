@@ -9,8 +9,10 @@ export type Guide = {
   photos: string[];
   intro: string[];
   highlights: string[];
-  // Sub-county whose stays are shown as "stays nearby"; null = top-rated stays county-wide.
+  // Which stays to show. `locations` = stays in those places; `sub` = a whole sub-county;
+  // neither = stays whose hosts list a cultural experience nearby.
   sub: SubCounty | null;
+  locations?: string[];
 };
 
 export const GUIDES: Guide[] = [
@@ -26,7 +28,8 @@ export const GUIDES: Guide[] = [
       "Life here follows the water: fishing at dawn, boats on the lake, and long sunsets over the shore.",
     ],
     highlights: ["Sunsets over the lake", "Fishing communities on the shore", "Boat trips on the water"],
-    sub: "Laisamis",
+    sub: null,
+    locations: ["loiyangalani", "sibiloi", "illeret"],
   },
   {
     slug: "marsabit-culture",

@@ -9,7 +9,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
   title: "Chalbi — Travel that delivers care",
-  description: "All 45 properties across Marsabit County, listed in one place.",
+  description: "Stays across Marsabit County, listed in one place.",
 };
 
 export default function RootLayout({

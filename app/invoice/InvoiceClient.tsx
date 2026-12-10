@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { formatRange, getProperty, kes, nightsBetween, priceBreakdown } from "../../lib/data";
+import { formatRange, getProperty, getRate, kes, nightsBetween, priceBreakdown } from "../../lib/data";
 
 // Sample booking, shown when the page is opened without a real booking.
 const SAMPLE = { id: 1, in: "2026-12-11", out: "2026-12-14" };
@@ -15,7 +15,8 @@ export default function InvoiceClient() {
   const checkOut = hasBooking ? params.get("out")! : SAMPLE.out;
   const nights = nightsBetween(checkIn, checkOut) || nightsBetween(SAMPLE.in, SAMPLE.out);
   const guestName = (hasBooking && params.get("name")) || "Guest Name";
-  const b = priceBreakdown(property.price, nights);
+  const rate = getRate(property, hasBooking ? params.get("room") : null);
+  const b = priceBreakdown(rate.price, nights);
 
   // Reference derived from the booking so the same booking always shows the same number.
   const year = checkIn.slice(0, 4);
@@ -47,7 +48,8 @@ export default function InvoiceClient() {
               { label: "Invoice no.", value: invoiceNo },
               { label: "Guest name", value: guestName },
               { label: "Property", value: property.name },
-              { label: "Sub-county", value: `${property.locationName}, ${property.subCounty}` },
+              { label: "Location", value: `${property.locationName}, ${property.subCounty}` },
+              { label: "Room and rate", value: `${rate.label} · ${kes(rate.price)} a night` },
               { label: "Dates", value: formatRange(checkIn, checkOut) },
               { label: "Nights", value: String(nights) },
               { label: "Guests", value: hasBooking ? String(Math.max(Number(params.get("guests")) || 1, 1)) : "2" },

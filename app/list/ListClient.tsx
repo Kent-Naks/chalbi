@@ -39,29 +39,27 @@ export default function ListClient() {
     return str ? `/list?${str}` : "/list";
   };
 
-  // Price and rating boxes start unticked so every category shows its listings.
+  // Price and facility boxes start unticked so every category shows its listings.
   const [filterMid, setFilterMid] = useState(false);
   const [filterUnder, setFilterUnder] = useState(false);
   const [filterOver, setFilterOver] = useState(false);
-  const [rating47, setRating47] = useState(false);
-  const [rating45, setRating45] = useState(false);
+  const [wantConference, setWantConference] = useState(false);
+  const [wantPool, setWantPool] = useState(false);
 
   const anyPriceFilter = filterUnder || filterMid || filterOver;
-  // Ticked rating boxes combine like the price boxes: the lowest ticked
-  // threshold applies. Nothing ticked means no rating filter.
-  const minRating = rating45 ? 4.5 : rating47 ? 4.7 : 0;
 
   const filteredProperties = PROPERTIES.filter(p => {
     if (!inScope(p)) return false;
-    // Sleeps roughly two guests per bed.
-    if (guests && p.beds * 2 < guests) return false;
+    if (guests && p.maxGuests < guests) return false;
+    if (wantConference && !p.conference) return false;
+    if (wantPool && !p.amenities.includes("Swimming pool")) return false;
     if (!matchesType(p, typeFilter?.value)) return false;
     const priceOk =
       !anyPriceFilter ||
       (p.priceCategory === "mid" && filterMid) ||
       (p.priceCategory === "under4000" && filterUnder) ||
       (p.priceCategory === "over8000" && filterOver);
-    return priceOk && p.rating >= minRating;
+    return priceOk;
   });
 
   return (
@@ -128,9 +126,9 @@ export default function ListClient() {
           </div>
           
           <div className="border-b border-gray-200 pb-5 mb-5">
-            <h4 className="font-semibold text-sm mb-3">Rating</h4>
-            <label className="flex items-center gap-3 py-1.5 text-sm cursor-pointer"><input type="checkbox" className="w-4 h-4 accent-[#ff385c]" checked={rating47} onChange={(e) => setRating47(e.target.checked)} /> <span>4.7 and above</span></label>
-            <label className="flex items-center gap-3 py-1.5 text-sm cursor-pointer"><input type="checkbox" className="w-4 h-4 accent-[#ff385c]" checked={rating45} onChange={(e) => setRating45(e.target.checked)} /> <span>4.5 and above</span></label>
+            <h4 className="font-semibold text-sm mb-3">Facilities</h4>
+            <label className="flex items-center gap-3 py-1.5 text-sm cursor-pointer"><input type="checkbox" className="w-4 h-4 accent-[#ff385c]" checked={wantConference} onChange={(e) => setWantConference(e.target.checked)} /> <span>Conference space</span></label>
+            <label className="flex items-center gap-3 py-1.5 text-sm cursor-pointer"><input type="checkbox" className="w-4 h-4 accent-[#ff385c]" checked={wantPool} onChange={(e) => setWantPool(e.target.checked)} /> <span>Swimming pool</span></label>
           </div>
         </div>
 

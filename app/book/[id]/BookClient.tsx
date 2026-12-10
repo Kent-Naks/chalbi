@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { formatRange, kes, nightsBetween, priceBreakdown, type Property } from "../../../lib/data";
+import { formatRange, getRate, kes, nightsBetween, priceBreakdown, type Property } from "../../../lib/data";
 
 const field = "w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-gray-900";
 
@@ -22,7 +22,10 @@ export default function BookClient({ property: p }: { property: Property }) {
   const checkOut = params.get("out") ?? "";
   const guests = Math.min(Math.max(Number(params.get("guests")) || 1, 1), p.maxGuests);
   const nights = nightsBetween(checkIn, checkOut);
-  const b = priceBreakdown(p.price, nights);
+  const roomParam = params.get("room");
+  const rate = getRate(p, roomParam);
+  const roomIndex = p.rates.indexOf(rate);
+  const b = priceBreakdown(rate.price, nights);
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -30,7 +33,7 @@ export default function BookClient({ property: p }: { property: Property }) {
   const [error, setError] = useState("");
   const [paying, setPaying] = useState(false);
 
-  const back = `/property/${p.id}?${new URLSearchParams({ in: checkIn, out: checkOut, guests: String(guests) }).toString()}`;
+  const back = `/property/${p.id}?${new URLSearchParams({ in: checkIn, out: checkOut, guests: String(guests), room: String(roomIndex) }).toString()}`;
 
   if (!nights) {
     return (
@@ -53,7 +56,7 @@ export default function BookClient({ property: p }: { property: Property }) {
     setPaying(true);
     // Demo only: the real M-Pesa STK Push (Safaricom Daraja) is wired in later.
     setTimeout(() => {
-      const q = new URLSearchParams({ id: String(p.id), in: checkIn, out: checkOut, guests: String(guests), name: name.trim() });
+      const q = new URLSearchParams({ id: String(p.id), in: checkIn, out: checkOut, guests: String(guests), room: String(roomIndex), name: name.trim() });
       router.push(`/invoice?${q.toString()}`);
     }, 2200);
   }
@@ -74,6 +77,7 @@ export default function BookClient({ property: p }: { property: Property }) {
           <section>
             <h2 className="text-[22px] font-semibold mb-3">Your trip</h2>
             <div className="flex justify-between py-3 border-b border-gray-100"><span className="font-semibold">Dates</span><span>{formatRange(checkIn, checkOut)}</span></div>
+            <div className="flex justify-between py-3 border-b border-gray-100"><span className="font-semibold">Room and rate</span><span className="text-right">{rate.label}</span></div>
             <div className="flex justify-between py-3 border-b border-gray-100"><span className="font-semibold">Guests</span><span>{guests} guest{guests === 1 ? "" : "s"}</span></div>
             <Link href={back} className="inline-block mt-3 text-sm font-semibold underline">Change</Link>
           </section>
@@ -116,11 +120,11 @@ export default function BookClient({ property: p }: { property: Property }) {
             <div className="min-w-0">
               <p className="text-xs text-gray-500">{p.type} in {p.locationName}, {p.subCounty}</p>
               <p className="font-semibold truncate">{p.name}</p>
-              <p className="text-xs mt-1 flex items-center gap-1"><svg width="11" height="11" viewBox="0 0 24 24"><use href="#i-star"/></svg>{p.rating} ({p.reviews})</p>
+              <p className="text-xs mt-1 text-gray-500">{rate.label}</p>
             </div>
           </div>
           <h2 className="text-[20px] font-semibold mt-5 mb-3">Price details</h2>
-          <div className="flex justify-between py-1"><span>{kes(p.price)} × {nights} night{nights === 1 ? "" : "s"}</span><span>{kes(b.subtotal)}</span></div>
+          <div className="flex justify-between py-1"><span>{kes(rate.price)} × {nights} night{nights === 1 ? "" : "s"}</span><span>{kes(b.subtotal)}</span></div>
           <div className="flex justify-between pt-4 mt-3 border-t border-gray-200 font-semibold"><span>Total (KES)</span><span>{kes(b.total)}</span></div>
           <p className="mt-4 flex items-center gap-2 text-[13px] text-gray-600"><svg width="16" height="16" viewBox="0 0 24 24" className="text-[#ff385c] shrink-0"><use href="#i-heart"/></svg>{kes(b.impact)} supports maternal health in Marsabit.</p>
         </aside>

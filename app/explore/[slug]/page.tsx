@@ -30,7 +30,13 @@ async function Guide({ params }: { params: Promise<{ slug: string }> }) {
   const g = getGuide(slug);
   if (!g) notFound();
 
-  const stays = (g.sub ? PROPERTIES.filter((p) => p.subCounty === g.sub) : [...PROPERTIES].sort((a, b) => b.rating - a.rating).slice(0, 4));
+  const cultural = /cultur|gabra|manyatta|dance/i;
+  const stays = g.locations
+    ? PROPERTIES.filter((p) => g.locations!.includes(p.location))
+    : g.sub
+      ? PROPERTIES.filter((p) => p.subCounty === g.sub)
+      : PROPERTIES.filter((p) => cultural.test(`${p.attractions.join(" ")} ${p.roomTypes.join(" ")}`));
+  const seeAll = g.locations ? `/list?loc=${g.locations[0]}` : g.sub ? `/list?sub=${encodeURIComponent(g.sub)}` : "/list";
   const others = GUIDES.filter((x) => x.slug !== g.slug);
 
   return (
@@ -74,8 +80,8 @@ async function Guide({ params }: { params: Promise<{ slug: string }> }) {
       </div>
 
       <div className="flex items-end justify-between mb-6">
-        <h2 className="text-2xl font-semibold tracking-tight">{g.sub ? `Stays near ${g.title}` : "Top-rated stays in Marsabit"}</h2>
-        <Link href={g.sub ? `/list?sub=${encodeURIComponent(g.sub)}` : "/list"} className="text-sm font-semibold text-[#ff385c] hover:underline">See all</Link>
+        <h2 className="text-2xl font-semibold tracking-tight">{g.sub || g.locations ? `Stays near ${g.title}` : "Stays with cultural experiences nearby"}</h2>
+        <Link href={seeAll} className="text-sm font-semibold text-[#ff385c] hover:underline">See all</Link>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-8 mb-14">
         {stays.map((p) => <PropertyCard key={p.id} prop={p} />)}

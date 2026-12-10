@@ -2,18 +2,23 @@
 
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { kes, nightsBetween, priceBreakdown } from "../lib/data";
+import { kes, nightsBetween, priceBreakdown, type Rate } from "../lib/data";
 
 const field = "w-full bg-transparent text-sm outline-none";
 
-export default function ReserveCard({ id, price, maxGuests, rating, reviews }: {
-  id: number; price: number; maxGuests: number; rating: number; reviews: number;
+const GUEST_CAP = 20; // the guest picker stops here; larger groups message the host
+
+export default function ReserveCard({ id, rates, defaultRate, maxGuests }: {
+  id: number; rates: Rate[]; defaultRate: number; maxGuests: number;
 }) {
   const router = useRouter();
   const params = useSearchParams();
   const [checkIn, setCheckIn] = useState(params.get("in") ?? "");
   const [checkOut, setCheckOut] = useState(params.get("out") ?? "");
-  const [guests, setGuests] = useState(Math.min(Number(params.get("guests")) || 1, maxGuests));
+  const [guests, setGuests] = useState(Math.min(Number(params.get("guests")) || 1, maxGuests, GUEST_CAP));
+  const roomParam = Number(params.get("room"));
+  const [room, setRoom] = useState(Number.isInteger(roomParam) && roomParam >= 0 && roomParam < rates.length && params.has("room") ? roomParam : defaultRate);
+  const price = rates[room].price;
   const [error, setError] = useState("");
 
   const nights = nightsBetween(checkIn, checkOut);
@@ -30,14 +35,13 @@ export default function ReserveCard({ id, price, maxGuests, rating, reviews }: {
       setError("Check-in can't be in the past.");
       return;
     }
-    router.push(`/book/${id}?in=${checkIn}&out=${checkOut}&guests=${guests}`);
+    router.push(`/book/${id}?in=${checkIn}&out=${checkOut}&guests=${guests}&room=${room}`);
   }
 
   return (
     <div className="border border-gray-200 rounded-2xl p-6 shadow-[0_6px_24px_rgba(0,0,0,0.12)] bg-white">
       <div className="flex items-baseline justify-between mb-4">
         <p><span className="text-[22px] font-semibold">{kes(price)}</span> <span className="text-gray-500 text-sm">night</span></p>
-        <span className="text-[13px] flex items-center gap-1"><svg width="12" height="12" viewBox="0 0 24 24"><use href="#i-star"/></svg>{rating} · {reviews} reviews</span>
       </div>
 
       <div className="border border-gray-400 rounded-xl overflow-hidden">
@@ -52,15 +56,24 @@ export default function ReserveCard({ id, price, maxGuests, rating, reviews }: {
           </label>
         </div>
         <label className="block p-3 border-t border-gray-400">
+          <span className="block text-[10px] font-bold uppercase tracking-wide">Room and rate</span>
+          <select value={room} onChange={(e) => setRoom(Number(e.target.value))} className={field}>
+            {rates.map((r, i) => (
+              <option key={r.label} value={i}>{r.label} · {kes(r.price)}</option>
+            ))}
+          </select>
+        </label>
+        <label className="block p-3 border-t border-gray-400">
           <span className="block text-[10px] font-bold uppercase tracking-wide">Guests</span>
           <select value={guests} onChange={(e) => setGuests(Number(e.target.value))} className={field}>
-            {Array.from({ length: maxGuests }, (_, i) => i + 1).map((n) => (
+            {Array.from({ length: Math.min(maxGuests, GUEST_CAP) }, (_, i) => i + 1).map((n) => (
               <option key={n} value={n}>{n} guest{n === 1 ? "" : "s"}</option>
             ))}
           </select>
         </label>
       </div>
 
+      {maxGuests > GUEST_CAP && <p className="text-xs text-gray-500 mt-2">Sleeps up to {maxGuests}. For groups of more than {GUEST_CAP}, message the host.</p>}
       {error && <p role="alert" className="text-sm text-[#c13515] mt-3">{error}</p>}
 
       <button type="button" onClick={reserve} className="mt-4 w-full bg-gradient-to-r from-[#E61E4D] to-[#D70466] text-white py-3.5 rounded-lg font-semibold hover:brightness-110 transition">

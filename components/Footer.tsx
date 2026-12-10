@@ -10,7 +10,7 @@ export default function Footer() {
             <span className="text-[19px] font-bold text-[#ff385c]">Chalbi</span>
             <p className="text-sm font-semibold text-[#ff385c] mt-1.5">Travel that delivers care.</p>
             <p className="text-[13.5px] text-gray-500 mt-3 max-w-sm leading-relaxed">
-              A social enterprise listing all 45 properties in Marsabit County in one place. A share of every booking supports maternal waiting shelters in Kalacha and obstetric fistula surgeries.
+              A social enterprise listing stays across Marsabit County in one place. A share of every booking supports maternal waiting shelters in Kalacha and obstetric fistula surgeries.
             </p>
           </div>
           

@@ -23,7 +23,7 @@ export default function Home() {
             <span className="text-xs font-semibold tracking-widest uppercase opacity-90">Marsabit County · Kenya</span>
             <h1 className="text-4xl md:text-6xl font-bold mt-3 mb-4 tracking-tight leading-tight">Travel that delivers care.</h1>
             <p className="text-base md:text-lg opacity-95 mb-6 max-w-xl">
-              All 45 properties across Marsabit County, listed in one place. A share of every booking supports maternal waiting shelters in Kalacha and obstetric fistula surgeries.
+              Stays across Marsabit County, listed in one place. A share of every booking supports maternal waiting shelters in Kalacha and obstetric fistula surgeries.
             </p>
             <Link href="/marsabit" className="inline-block bg-white text-gray-900 font-semibold px-6 py-3.5 rounded-lg hover:scale-105 transition transform">
               Explore Marsabit
