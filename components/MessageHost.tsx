@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useUser } from "@/lib/prefs";
 
 type Msg = { id: number; text: string; at: string };
 
@@ -29,8 +31,14 @@ export default function MessageHost({ propertyId, hostName, propertyName }: { pr
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [text, setText] = useState("");
   const endRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
+  const [user] = useUser();
 
   function openChat() {
+    if (!user) {
+      router.push(`/signin?why=message&next=${encodeURIComponent(`/property/${propertyId}`)}`);
+      return;
+    }
     setMsgs(load(propertyId));
     setOpen(true);
   }
@@ -66,7 +74,7 @@ export default function MessageHost({ propertyId, hostName, propertyName }: { pr
         <div className="fixed inset-0 z-[100] bg-black/40 flex items-end md:items-center justify-center p-0 md:p-6" onMouseDown={(e) => e.target === e.currentTarget && setOpen(false)}>
           <div role="dialog" aria-modal="true" aria-label={`Message ${hostName}`} className="bg-white w-full md:max-w-[480px] h-[85vh] md:h-[600px] rounded-t-3xl md:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
             <div className="flex items-center gap-3 px-5 py-4 border-b border-gray-200">
-              <span className="w-10 h-10 rounded-full bg-gray-900 text-white flex items-center justify-center font-semibold">{hostName.charAt(0)}</span>
+              <span className="w-10 h-10 rounded-full bg-deep text-white flex items-center justify-center font-semibold">{hostName.charAt(0)}</span>
               <div className="flex-1 min-w-0">
                 <p className="font-semibold text-sm truncate">{hostName}</p>
                 <p className="text-xs text-gray-500 truncate">{propertyName}</p>
@@ -80,7 +88,7 @@ export default function MessageHost({ propertyId, hostName, propertyName }: { pr
               </p>
               {msgs.length === 0 && <p className="text-sm text-gray-500 text-center mt-6">Ask about rooms, meals, transport or your dates.</p>}
               {msgs.map((m) => (
-                <div key={m.id} className="self-end max-w-[80%] bg-gray-900 text-white rounded-2xl rounded-br-md px-4 py-2.5 text-sm whitespace-pre-wrap break-words">
+                <div key={m.id} className="self-end max-w-[80%] bg-deep text-white rounded-2xl rounded-br-md px-4 py-2.5 text-sm whitespace-pre-wrap break-words">
                   {m.text}
                   <span className="block text-[10px] opacity-60 mt-1 text-right">{new Date(m.at).toLocaleTimeString("en-KE", { hour: "2-digit", minute: "2-digit" })}</span>
                 </div>
@@ -89,8 +97,8 @@ export default function MessageHost({ propertyId, hostName, propertyName }: { pr
             </div>
 
             <form onSubmit={send} className="flex gap-2 p-4 border-t border-gray-200">
-              <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Write a message…" aria-label="Message" className="flex-1 border border-gray-300 rounded-full px-4 py-2.5 text-sm outline-none focus:border-gray-900" />
-              <button type="submit" disabled={!text.trim()} className="bg-gradient-to-r from-[#E61E4D] to-[#D70466] text-white rounded-full px-5 text-sm font-semibold disabled:opacity-40">Send</button>
+              <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Write a message…" aria-label="Message" className="flex-1 border border-gray-300 rounded-full px-4 py-2.5 text-sm outline-none focus:border-brand" />
+              <button type="submit" disabled={!text.trim()} className="bg-brand text-white rounded-full px-5 text-sm font-semibold disabled:opacity-40">Send</button>
             </form>
           </div>
         </div>

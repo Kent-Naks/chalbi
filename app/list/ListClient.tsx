@@ -90,7 +90,7 @@ export default function ListClient() {
 
       {/* Type filters: only the types that exist in this location */}
       <div className="flex flex-wrap gap-2 mb-8" role="group" aria-label="Property type">
-        <Link href={chipHref()} aria-current={!typeFilter ? "true" : undefined} className={`px-4 py-2 rounded-full text-sm font-semibold border transition ${!typeFilter ? "bg-gray-900 text-white border-gray-900" : "border-gray-300 hover:border-gray-900"}`}>
+        <Link href={chipHref()} aria-current={!typeFilter ? "true" : undefined} className={`px-4 py-2 rounded-full text-sm font-semibold border transition ${!typeFilter ? "bg-deep text-white border-gray-900" : "border-gray-300 hover:border-gray-900"}`}>
           All <span className="opacity-70 font-normal">{scoped.length}</span>
         </Link>
         {TYPE_FILTERS.map((t) => {
@@ -98,7 +98,7 @@ export default function ListClient() {
           if (n === 0) return null;
           const on = typeFilter?.value === t.value;
           return (
-            <Link key={t.value} href={chipHref(t.value)} aria-current={on ? "true" : undefined} className={`px-4 py-2 rounded-full text-sm font-semibold border transition ${on ? "bg-gray-900 text-white border-gray-900" : "border-gray-300 hover:border-gray-900"}`}>
+            <Link key={t.value} href={chipHref(t.value)} aria-current={on ? "true" : undefined} className={`px-4 py-2 rounded-full text-sm font-semibold border transition ${on ? "bg-deep text-white border-gray-900" : "border-gray-300 hover:border-gray-900"}`}>
               {t.name} <span className="opacity-70 font-normal">{n}</span>
             </Link>
           );
@@ -112,23 +112,23 @@ export default function ListClient() {
           <div className="border-b border-gray-200 pb-5 mb-5">
             <h4 className="font-semibold text-sm mb-3">Price per night</h4>
             <label className="flex items-center gap-3 py-1.5 text-sm cursor-pointer">
-              <input type="checkbox" className="w-4 h-4 accent-[#ff385c]" checked={filterUnder} onChange={(e) => setFilterUnder(e.target.checked)} />
+              <input type="checkbox" className="w-4 h-4 accent-brand" checked={filterUnder} onChange={(e) => setFilterUnder(e.target.checked)} />
               <span>Under KES 4,000</span>
             </label>
             <label className="flex items-center gap-3 py-1.5 text-sm cursor-pointer">
-              <input type="checkbox" className="w-4 h-4 accent-[#ff385c]" checked={filterMid} onChange={(e) => setFilterMid(e.target.checked)} />
+              <input type="checkbox" className="w-4 h-4 accent-brand" checked={filterMid} onChange={(e) => setFilterMid(e.target.checked)} />
               <span>KES 4,000 – 8,000</span>
             </label>
             <label className="flex items-center gap-3 py-1.5 text-sm cursor-pointer">
-              <input type="checkbox" className="w-4 h-4 accent-[#ff385c]" checked={filterOver} onChange={(e) => setFilterOver(e.target.checked)} />
+              <input type="checkbox" className="w-4 h-4 accent-brand" checked={filterOver} onChange={(e) => setFilterOver(e.target.checked)} />
               <span>KES 8,000 +</span>
             </label>
           </div>
           
           <div className="border-b border-gray-200 pb-5 mb-5">
             <h4 className="font-semibold text-sm mb-3">Facilities</h4>
-            <label className="flex items-center gap-3 py-1.5 text-sm cursor-pointer"><input type="checkbox" className="w-4 h-4 accent-[#ff385c]" checked={wantConference} onChange={(e) => setWantConference(e.target.checked)} /> <span>Conference space</span></label>
-            <label className="flex items-center gap-3 py-1.5 text-sm cursor-pointer"><input type="checkbox" className="w-4 h-4 accent-[#ff385c]" checked={wantPool} onChange={(e) => setWantPool(e.target.checked)} /> <span>Swimming pool</span></label>
+            <label className="flex items-center gap-3 py-1.5 text-sm cursor-pointer"><input type="checkbox" className="w-4 h-4 accent-brand" checked={wantConference} onChange={(e) => setWantConference(e.target.checked)} /> <span>Conference space</span></label>
+            <label className="flex items-center gap-3 py-1.5 text-sm cursor-pointer"><input type="checkbox" className="w-4 h-4 accent-brand" checked={wantPool} onChange={(e) => setWantPool(e.target.checked)} /> <span>Swimming pool</span></label>
           </div>
         </div>
 

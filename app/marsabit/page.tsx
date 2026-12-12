@@ -97,8 +97,8 @@ export default function MarsabitPage() {
       </div>
 
       {/* Impact Box */}
-      <div className="flex items-start gap-4 bg-[#fff8f9] border border-[#ffd9df] rounded-2xl p-6">
-        <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#ff385c] border border-[#ffd9df] shrink-0">
+      <div className="flex items-start gap-4 bg-soft border border-line rounded-2xl p-6">
+        <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-brand border  shrink-0">
           <svg width="20" height="20" viewBox="0 0 24 24"><use href="#i-heart"/></svg>
         </div>
         <div>

@@ -77,10 +77,12 @@ const LOCATION_BASE: LocationBase[] = [
 export type Rate = { label: string; price: number };
 export type Conference = { capacity: number; facilities: string[]; rate?: string; note?: string };
 
-// How each booking is shared (from the Chalbi project report).
-export const BOOKING_SPLIT = { host: 0.9, chalbi: 0.05, shelters: 0.05 } as const;
+// Twenty percent of every booking supports maternal health in Marsabit (shelters in Kalacha and
+// obstetric fistula surgeries). The split of the remaining 80% between the host and Chalbi has not
+// been confirmed yet, so it is deliberately not shown anywhere.
+export const BOOKING_SPLIT = { shelters: 0.2, rest: 0.8 } as const;
 
-// Share of each booking that goes to maternal health (5%).
+// Share of each booking that goes to maternal health (20%).
 export const IMPACT_SHARE = BOOKING_SPLIT.shelters;
 
 export type Host = {

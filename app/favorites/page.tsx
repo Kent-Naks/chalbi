@@ -24,7 +24,7 @@ export default function FavoritesPage() {
           <svg width="36" height="36" viewBox="0 0 24 24" className="mx-auto text-gray-400"><use href="#i-heart"/></svg>
           <p className="font-semibold mt-3">No saved stays yet</p>
           <p className="text-sm text-gray-500 mt-1">Tap the heart on any stay to keep it here.</p>
-          <Link href="/list" className="inline-block mt-5 bg-gray-900 text-white rounded-lg px-5 py-3 text-sm font-semibold">Browse stays</Link>
+          <Link href="/list" className="inline-block mt-5 bg-deep text-white rounded-lg px-5 py-3 text-sm font-semibold">Browse stays</Link>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-5 gap-y-8">

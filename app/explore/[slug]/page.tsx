@@ -65,7 +65,7 @@ async function Guide({ params }: { params: Promise<{ slug: string }> }) {
           <h2 className="text-lg font-semibold mb-3">Don&apos;t miss</h2>
           <ul className="grid gap-2.5">
             {g.highlights.map((h) => (
-              <li key={h} className="flex items-center gap-3 text-[15px]"><svg width="20" height="20" viewBox="0 0 24 24" className="text-[#ff385c] shrink-0"><use href="#i-check"/></svg>{h}</li>
+              <li key={h} className="flex items-center gap-3 text-[15px]"><svg width="20" height="20" viewBox="0 0 24 24" className="text-brand shrink-0"><use href="#i-check"/></svg>{h}</li>
             ))}
           </ul>
         </div>
@@ -81,7 +81,7 @@ async function Guide({ params }: { params: Promise<{ slug: string }> }) {
 
       <div className="flex items-end justify-between mb-6">
         <h2 className="text-2xl font-semibold tracking-tight">{g.sub || g.locations ? `Stays near ${g.title}` : "Stays with cultural experiences nearby"}</h2>
-        <Link href={seeAll} className="text-sm font-semibold text-[#ff385c] hover:underline">See all</Link>
+        <Link href={seeAll} className="text-sm font-semibold text-brand hover:underline">See all</Link>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-8 mb-14">
         {stays.map((p) => <PropertyCard key={p.id} prop={p} />)}

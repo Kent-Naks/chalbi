@@ -9,7 +9,7 @@ export default function InfoPage({ title, lede, draft, children }: { title: stri
       <h1 className="text-3xl font-bold tracking-tight">{title}</h1>
       <p className="text-gray-600 mt-2 leading-relaxed">{lede}</p>
       {draft && (
-        <p className="mt-5 text-[13px] bg-[#fff8f9] border border-[#ffd9df] rounded-xl px-4 py-3 text-gray-700">
+        <p className="mt-5 text-[13px] bg-soft border border-line rounded-xl px-4 py-3 text-gray-700">
           <strong>Draft:</strong> this page is a working draft for the Chalbi team to review before launch.
         </p>
       )}

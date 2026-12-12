@@ -52,7 +52,7 @@ async function SubCounty({ params }: { params: Promise<{ sub: string }> }) {
 
       <div className="flex items-end justify-between mb-6">
         <h2 className="text-2xl font-semibold tracking-tight">Choose a location</h2>
-        <Link href={`/list?sub=${encodeURIComponent(sub)}`} className="text-sm font-semibold text-[#ff385c] hover:underline">See all {SUB_COUNTY_COUNTS[sub]} stays in {sub}</Link>
+        <Link href={`/list?sub=${encodeURIComponent(sub)}`} className="text-sm font-semibold text-brand hover:underline">See all {SUB_COUNTY_COUNTS[sub]} stays in {sub}</Link>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">

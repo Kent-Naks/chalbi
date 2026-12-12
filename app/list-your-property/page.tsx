@@ -5,7 +5,7 @@ import { useState } from "react";
 import PhotoUploader, { MIN_PHOTOS, type UploadPhoto } from "../../components/PhotoUploader";
 import { AMENITY_OPTIONS, PHOTO_CATEGORIES, REQUIRED_PHOTO_CATEGORIES, SUB_COUNTIES, TYPE_LABEL, getLocation, locationsOf, type SubCounty } from "../../lib/data";
 
-const input = "w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-gray-900 aria-[invalid=true]:border-[#c13515]";
+const input = "w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-brand aria-[invalid=true]:border-red-700";
 
 type Values = {
   name: string; subCounty: string; location: string; type: string; description: string;
@@ -57,10 +57,10 @@ function validate(v: Values, photos: UploadPhoto[]) {
 function Field({ id, label, error, hint, children }: { id: string; label: string; error?: string; hint?: string; children: React.ReactNode }) {
   return (
     <div data-field={id} data-error={error ? "true" : undefined} className="grid gap-1.5">
-      <label htmlFor={id} className="text-sm font-semibold">{label} <span className="text-[#c13515]" aria-hidden>*</span></label>
+      <label htmlFor={id} className="text-sm font-semibold">{label} <span className="text-red-700" aria-hidden>*</span></label>
       {children}
       {hint && !error && <p className="text-xs text-gray-500">{hint}</p>}
-      {error && <p id={`${id}-error`} role="alert" className="text-sm text-[#c13515]">{error}</p>}
+      {error && <p id={`${id}-error`} role="alert" className="text-sm text-red-700">{error}</p>}
     </div>
   );
 }
@@ -69,7 +69,7 @@ function Section({ n, title, children }: { n: number; title: string; children: R
   return (
     <section className="grid gap-5">
       <h2 className="text-[20px] font-semibold flex items-center gap-3">
-        <span className="w-8 h-8 rounded-full bg-gray-900 text-white text-sm flex items-center justify-center">{n}</span>{title}
+        <span className="w-8 h-8 rounded-full bg-deep text-white text-sm flex items-center justify-center">{n}</span>{title}
       </h2>
       {children}
     </section>
@@ -147,8 +147,8 @@ export default function ListYourPropertyPage() {
       </nav>
 
       {done ? (
-        <div className="border border-[#ffd9df] bg-[#fff8f9] rounded-2xl p-8">
-          <div className="w-14 h-14 bg-gradient-to-r from-[#E61E4D] to-[#D70466] rounded-full flex items-center justify-center text-white mb-5"><svg width="26" height="26" viewBox="0 0 24 24"><use href="#i-check"/></svg></div>
+        <div className="border border-line bg-soft rounded-2xl p-8">
+          <div className="w-14 h-14 bg-brand rounded-full flex items-center justify-center text-white mb-5"><svg width="26" height="26" viewBox="0 0 24 24"><use href="#i-check"/></svg></div>
           <h1 className="text-2xl font-bold tracking-tight">Thank you, {done.first}. Your property is submitted for approval.</h1>
           <p className="text-gray-700 mt-3 leading-relaxed">Our agents will reach out to you shortly, using the phone number and email you gave us ({done.email}). Once they have reviewed your details and photos and approved your listing, it goes live on Chalbi.</p>
           <dl className="mt-6 grid gap-2 text-sm bg-white border border-gray-200 rounded-xl p-5">
@@ -158,7 +158,7 @@ export default function ListYourPropertyPage() {
           </dl>
           <p className="text-xs text-gray-500 mt-4">Demo: this submission is not saved or sent yet. It reaches the agents&apos; approval queue once the database backend is connected.</p>
           <div className="mt-6 flex gap-3">
-            <Link href="/" className="bg-gray-900 text-white rounded-lg px-5 py-3 text-sm font-semibold">Back to Chalbi</Link>
+            <Link href="/" className="bg-deep text-white rounded-lg px-5 py-3 text-sm font-semibold">Back to Chalbi</Link>
             <button type="button" onClick={reset} className="border border-gray-900 rounded-lg px-5 py-3 text-sm font-semibold hover:bg-white">List another property</button>
           </div>
         </div>
@@ -166,7 +166,7 @@ export default function ListYourPropertyPage() {
         <>
           <h1 className="text-3xl font-bold tracking-tight">List your property</h1>
           <p className="text-sm text-gray-500 mt-2">Join the stays across Marsabit County. Every section is required. Our agents review each listing before it goes live, and a share of every booking supports maternal health.</p>
-          <p className="text-xs text-gray-500 mt-1 mb-8"><span className="text-[#c13515]">*</span> Required</p>
+          <p className="text-xs text-gray-500 mt-1 mb-8"><span className="text-red-700">*</span> Required</p>
 
           <form onSubmit={submit} noValidate className="grid gap-12">
             <Section n={1} title="About your property">
@@ -212,22 +212,22 @@ export default function ListYourPropertyPage() {
 
             <Section n={3} title="What you offer">
               <div data-field="amenities" data-error={err("amenities") ? "true" : undefined}>
-                <p className="text-sm font-semibold mb-3">Amenities <span className="text-[#c13515]" aria-hidden>*</span></p>
+                <p className="text-sm font-semibold mb-3">Amenities <span className="text-red-700" aria-hidden>*</span></p>
                 <div className="grid sm:grid-cols-2 gap-x-6 gap-y-2" role="group" aria-label="Amenities">
                   {AMENITY_OPTIONS.map((am) => (
                     <label key={am} className="flex items-center gap-3 py-1.5 text-sm cursor-pointer">
-                      <input type="checkbox" checked={v.amenities.includes(am)} onChange={() => toggleAmenity(am)} className="w-4 h-4 accent-[#ff385c]" />{am}
+                      <input type="checkbox" checked={v.amenities.includes(am)} onChange={() => toggleAmenity(am)} className="w-4 h-4 accent-brand" />{am}
                     </label>
                   ))}
                 </div>
-                {err("amenities") && <p role="alert" className="text-sm text-[#c13515] mt-2">{err("amenities")}</p>}
+                {err("amenities") && <p role="alert" className="text-sm text-red-700 mt-2">{err("amenities")}</p>}
               </div>
             </Section>
 
             <Section n={4} title="Photos">
               <div data-field="photos" data-error={err("photos") ? "true" : undefined}>
                 <PhotoUploader photos={photos} onChange={changePhotos} error={err("photos")} />
-                {err("photos") && <p role="alert" className="text-sm text-[#c13515] mt-3">{err("photos")}</p>}
+                {err("photos") && <p role="alert" className="text-sm text-red-700 mt-3">{err("photos")}</p>}
               </div>
             </Section>
 
@@ -248,18 +248,18 @@ export default function ListYourPropertyPage() {
             <Section n={6} title="Agreement">
               <div data-field="agree" data-error={err("agree") ? "true" : undefined}>
                 <label className="flex items-start gap-3 text-sm cursor-pointer">
-                  <input id="agree" type="checkbox" checked={v.agree} onChange={(e) => set("agree", e.target.checked)} aria-invalid={err("agree") ? true : undefined} className="w-4 h-4 mt-0.5 accent-[#ff385c]" />
-                  <span>I confirm the details and photos are accurate and that I am allowed to list this property. I understand that 5% of each booking supports maternal health in Marsabit County, and that Chalbi&apos;s agents review every listing before it goes live. <span className="text-[#c13515]" aria-hidden>*</span></span>
+                  <input id="agree" type="checkbox" checked={v.agree} onChange={(e) => set("agree", e.target.checked)} aria-invalid={err("agree") ? true : undefined} className="w-4 h-4 mt-0.5 accent-brand" />
+                  <span>I confirm the details and photos are accurate and that I am allowed to list this property. I understand that 20% of each booking supports maternal health in Marsabit County, and that Chalbi&apos;s agents review every listing before it goes live. <span className="text-red-700" aria-hidden>*</span></span>
                 </label>
-                {err("agree") && <p role="alert" className="text-sm text-[#c13515] mt-2">{err("agree")}</p>}
+                {err("agree") && <p role="alert" className="text-sm text-red-700 mt-2">{err("agree")}</p>}
               </div>
             </Section>
 
             {attempted && Object.keys(errors).length > 0 && (
-              <p role="alert" className="text-sm text-[#c13515] bg-[#fff1ef] border border-[#f5c6bd] rounded-xl px-4 py-3">Please fix {Object.keys(errors).length} item{Object.keys(errors).length === 1 ? "" : "s"} above to submit.</p>
+              <p role="alert" className="text-sm text-red-700 bg-[#fff1ef] border border-[#f5c6bd] rounded-xl px-4 py-3">Please fix {Object.keys(errors).length} item{Object.keys(errors).length === 1 ? "" : "s"} above to submit.</p>
             )}
 
-            <button type="submit" className="bg-gradient-to-r from-[#E61E4D] to-[#D70466] text-white py-4 rounded-lg font-semibold hover:brightness-110 transition">Submit for approval</button>
+            <button type="submit" className="bg-brand text-white py-4 rounded-lg font-semibold hover:bg-deep transition">Submit for approval</button>
           </form>
         </>
       )}

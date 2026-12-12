@@ -61,7 +61,7 @@ export default function PhotoUploader({ photos, onChange, error }: {
         onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
         onDragLeave={() => setDrag(false)}
         onDrop={(e) => { e.preventDefault(); setDrag(false); add(e.dataTransfer.files); }}
-        className={`border-2 border-dashed rounded-2xl p-8 text-center transition ${drag ? "border-[#ff385c] bg-[#fff8f9]" : error ? "border-[#c13515]" : "border-gray-300"}`}
+        className={`border-2 border-dashed rounded-2xl p-8 text-center transition ${drag ? "border-brand bg-soft" : error ? "border-red-700" : "border-gray-300"}`}
       >
         <p className="font-semibold text-gray-900">Drag photos here</p>
         <p className="text-sm text-gray-500 mt-1">or</p>
@@ -84,7 +84,7 @@ export default function PhotoUploader({ photos, onChange, error }: {
         </ul>
       </div>
 
-      {notice && <p role="status" className="text-sm text-[#c13515] mt-3">{notice}</p>}
+      {notice && <p role="status" className="text-sm text-red-700 mt-3">{notice}</p>}
 
       {photos.length > 0 && (
         <>
@@ -108,7 +108,7 @@ export default function PhotoUploader({ photos, onChange, error }: {
                     onChange={(e) => setCategory(p.id, e.target.value)}
                     aria-label={`Category for ${p.file.name}`}
                     aria-invalid={!p.category}
-                    className={`w-full border rounded-lg px-2 py-2 text-sm ${p.category ? "border-gray-300" : "border-[#c13515]"}`}
+                    className={`w-full border rounded-lg px-2 py-2 text-sm ${p.category ? "border-gray-300" : "border-red-700"}`}
                   >
                     <option value="">Choose category…</option>
                     {PHOTO_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}

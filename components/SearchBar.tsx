@@ -100,8 +100,8 @@ export default function SearchBar() {
     : "Add guests";
 
   const seg = (name: Exclude<Segment, null>) =>
-    `text-left rounded-full px-6 py-2.5 transition min-w-0 ${
-      active === name ? "bg-white shadow-[0_6px_20px_rgba(0,0,0,0.18)]" : active ? "hover:bg-gray-200/70" : "hover:bg-gray-100"
+    `text-left rounded-full px-6 py-[calc(10px-3px*var(--k,0))] transition min-w-0 ${
+      active === name ? "bg-white shadow-[0_6px_20px_rgba(0,0,0,0.18)]" : active ? "hover:bg-soft" : "hover:bg-surface"
     }`;
 
   return (
@@ -109,12 +109,13 @@ export default function SearchBar() {
       <form
         onSubmit={submit}
         role="search"
-        className={`flex items-center rounded-full border h-[66px] pr-2 transition ${
-          active ? "bg-gray-100 border-gray-200" : "bg-white border-gray-300 shadow-sm hover:shadow-md"
+        style={{ height: "calc(66px - 18px * var(--k, 0))" }}
+        className={`flex items-center rounded-full border pr-2 transition ${
+          active ? "bg-surface border-line" : "bg-white border-line shadow-sm hover:shadow-md"
         }`}
       >
         <button type="button" onClick={() => open("where")} className={`${seg("where")} flex-[1.3]`} aria-expanded={active === "where"}>
-          <span className="block text-xs font-semibold text-gray-900">Where</span>
+          <span className="block text-xs font-semibold text-deep overflow-hidden" style={{ height: "calc(16px * (1 - var(--k, 0)))", opacity: "calc(1 - var(--k, 0) * 1.7)" }}>Where</span>
           <input
             value={query}
             onChange={(e) => { setQuery(e.target.value); setActive("where"); }}
@@ -126,18 +127,18 @@ export default function SearchBar() {
         </button>
         <span className={`h-8 w-px bg-gray-300 ${active ? "opacity-0" : ""}`} />
         <button type="button" onClick={() => open("when")} className={`${seg("when")} flex-1 hidden sm:block`} aria-expanded={active === "when"}>
-          <span className="block text-xs font-semibold text-gray-900">When</span>
+          <span className="block text-xs font-semibold text-deep overflow-hidden" style={{ height: "calc(16px * (1 - var(--k, 0)))", opacity: "calc(1 - var(--k, 0) * 1.7)" }}>When</span>
           <span className={`block text-sm truncate ${checkIn ? "text-gray-900" : "text-gray-500"}`}>{datesLabel}</span>
         </button>
         <span className={`h-8 w-px bg-gray-300 hidden sm:block ${active ? "opacity-0" : ""}`} />
         <button type="button" onClick={() => open("who")} className={`${seg("who")} flex-1 hidden sm:block`} aria-expanded={active === "who"}>
-          <span className="block text-xs font-semibold text-gray-900">Who</span>
+          <span className="block text-xs font-semibold text-deep overflow-hidden" style={{ height: "calc(16px * (1 - var(--k, 0)))", opacity: "calc(1 - var(--k, 0) * 1.7)" }}>Who</span>
           <span className={`block text-sm truncate ${guests ? "text-gray-900" : "text-gray-500"}`}>{guestsLabel}</span>
         </button>
         <button
           type="submit"
           aria-label="Search"
-          className="ml-2 h-12 bg-gradient-to-r from-[#E61E4D] to-[#D70466] text-white rounded-full flex items-center justify-center gap-2 px-4 font-semibold hover:brightness-110 transition shrink-0"
+          className="ml-2 h-12 bg-brand text-white rounded-full flex items-center justify-center gap-2 px-4 font-semibold hover:bg-deep transition shrink-0"
         >
           <svg width="20" height="20" viewBox="0 0 24 24"><use href="#i-search"/></svg>
           {active && <span className="pr-1">Search</span>}
@@ -145,7 +146,7 @@ export default function SearchBar() {
       </form>
 
       {active === "where" && (
-        <div className="absolute left-0 top-[74px] w-[420px] max-w-full bg-white rounded-3xl shadow-[0_8px_40px_rgba(0,0,0,0.2)] p-4 z-50">
+        <div className="absolute left-0 top-[calc(100%+8px)] w-[420px] max-w-full bg-white rounded-3xl shadow-[0_8px_40px_rgba(0,0,0,0.2)] p-4 z-50">
           <p className="px-3 pt-2 pb-2 text-xs font-semibold text-gray-900">Suggested destinations</p>
           <ul>
             <li>
@@ -160,7 +161,7 @@ export default function SearchBar() {
             {subMatches.map((sc) => (
               <li key={sc}>
                 <button type="button" onClick={() => { setQuery(sc); open("when"); }} className="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-gray-100 text-left">
-                  <span className="w-12 h-12 rounded-xl bg-[#fff1f3] flex items-center justify-center text-[#ff385c]">
+                  <span className="w-12 h-12 rounded-xl bg-soft flex items-center justify-center text-brand">
                     <svg width="24" height="24" viewBox="0 0 24 24"><use href={SUB_COUNTY_META[sc].icon}/></svg>
                   </span>
                   <span>
@@ -189,7 +190,7 @@ export default function SearchBar() {
       )}
 
       {active === "when" && (
-        <div className="absolute left-0 right-0 top-[74px] bg-white rounded-3xl shadow-[0_8px_40px_rgba(0,0,0,0.2)] p-8 z-50">
+        <div className="absolute left-0 right-0 top-[calc(100%+8px)] bg-white rounded-3xl shadow-[0_8px_40px_rgba(0,0,0,0.2)] p-8 z-50">
           <div className="grid md:grid-cols-2 gap-10 relative">
             <button type="button" aria-label="Previous month" onClick={() => setView(({ y, m }) => (m === 0 ? { y: y - 1, m: 11 } : { y, m: m - 1 }))} className="absolute -left-2 top-0 w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center"><svg width="16" height="16" viewBox="0 0 24 24"><use href="#i-chev-left"/></svg></button>
             <button type="button" aria-label="Next month" onClick={() => setView(({ y, m }) => (m === 11 ? { y: y + 1, m: 0 } : { y, m: m + 1 }))} className="absolute -right-2 top-0 w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center"><svg width="16" height="16" viewBox="0 0 24 24"><use href="#i-chev-right"/></svg></button>
@@ -223,7 +224,7 @@ export default function SearchBar() {
                             aria-label={day}
                             aria-pressed={isStart || isEnd}
                             className={`w-11 h-11 rounded-full text-sm flex items-center justify-center ${
-                              isStart || isEnd ? "bg-gray-900 text-white font-semibold" : past ? "text-gray-300 line-through cursor-not-allowed" : "text-gray-900 font-medium hover:border hover:border-gray-900"
+                              isStart || isEnd ? "bg-brand text-white font-semibold" : past ? "text-gray-300 line-through cursor-not-allowed" : "text-gray-900 font-medium hover:border hover:border-gray-900"
                             }`}
                           >
                             {d}
@@ -244,7 +245,7 @@ export default function SearchBar() {
       )}
 
       {active === "who" && (
-        <div className="absolute right-0 top-[74px] w-[400px] max-w-full bg-white rounded-3xl shadow-[0_8px_40px_rgba(0,0,0,0.2)] p-6 z-50">
+        <div className="absolute right-0 top-[calc(100%+8px)] w-[400px] max-w-full bg-white rounded-3xl shadow-[0_8px_40px_rgba(0,0,0,0.2)] p-6 z-50">
           {[
             { label: "Adults", sub: "Ages 13 or above", value: adults, set: setAdults, max: 10 },
             { label: "Children", sub: "Ages 2 – 12", value: children, set: setChildren, max: 8 },

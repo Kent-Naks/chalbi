@@ -25,22 +25,22 @@ export default function InvoiceClient() {
   return (
     <div className="max-w-[1040px] mx-auto px-6 py-12">
       <div className="text-center mb-10">
-        <div className="w-16 h-16 bg-gradient-to-r from-[#E61E4D] to-[#D70466] rounded-full flex items-center justify-center text-white mx-auto mb-5 shadow-lg">
+        <div className="w-16 h-16 bg-brand rounded-full flex items-center justify-center text-white mx-auto mb-5 shadow-lg">
           <svg width="30" height="30" viewBox="0 0 24 24"><use href="#i-check"/></svg>
         </div>
-        <h1 className="text-3xl font-bold tracking-tight text-gray-900">Booking confirmed</h1>
+        <h1 className="text-4xl">Booking confirmed</h1>
         <p className="text-sm text-gray-500 mt-2">Invoice No. {invoiceNo} has been issued to {guestName}.</p>
         {!hasBooking && <p className="text-xs text-gray-400 mt-1">Sample invoice. Book a stay to see your own.</p>}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-[1.3fr_1fr] gap-6 items-start">
-        <div className="border border-gray-200 rounded-2xl overflow-hidden bg-white shadow-sm">
-          <div className="flex justify-between items-center p-6 bg-gray-50 border-b border-gray-200">
+        <div className="border border-line rounded-2xl overflow-hidden bg-white shadow-sm">
+          <div className="flex justify-between items-center p-6 bg-surface border-b border-line">
             <div>
               <h3 className="font-semibold text-base">Invoice</h3>
               <span className="block text-[12.5px] text-gray-500 mt-0.5">Issued by Chalbi · Marsabit County</span>
             </div>
-            <span className="text-[12.5px] font-semibold text-[#ff385c] tracking-wider uppercase">{invoiceNo}</span>
+            <span className="text-[12.5px] font-semibold text-brand tracking-wider uppercase">{invoiceNo}</span>
           </div>
 
           <dl className="px-6 py-2">
@@ -52,6 +52,7 @@ export default function InvoiceClient() {
               { label: "Room and rate", value: `${rate.label} · ${kes(rate.price)} a night` },
               { label: "Dates", value: formatRange(checkIn, checkOut) },
               { label: "Nights", value: String(nights) },
+              ...(hasBooking ? [{ label: "Paid with", value: params.get("method") === "card" ? "Card" : "M-Pesa" }] : []),
               { label: "Guests", value: hasBooking ? String(Math.max(Number(params.get("guests")) || 1, 1)) : "2" },
             ].map((row) => (
               <div key={row.label} className="flex justify-between py-3.5 border-b border-gray-100 last:border-0">
@@ -61,13 +62,13 @@ export default function InvoiceClient() {
             ))}
           </dl>
 
-          <div className="flex justify-between items-baseline mx-6 py-4 border-t border-gray-200">
+          <div className="flex justify-between items-baseline mx-6 py-4 border-t border-line">
             <span className="font-semibold text-[15px]">Total</span>
             <span className="font-bold text-2xl tracking-tight">{kes(b.total)}</span>
           </div>
 
           <div className="px-6 pb-6 print:hidden">
-            <button type="button" onClick={() => window.print()} className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-[#E61E4D] to-[#D70466] text-white py-3.5 rounded-lg font-semibold hover:brightness-110 transition">
+            <button type="button" onClick={() => window.print()} className="w-full flex items-center justify-center gap-2 bg-brand text-white py-3.5 rounded-lg font-semibold hover:bg-deep transition">
               <svg width="18" height="18" viewBox="0 0 24 24"><use href="#i-download"/></svg>
               Download invoice
             </button>
@@ -76,22 +77,22 @@ export default function InvoiceClient() {
         </div>
 
         <div className="flex flex-col gap-4 print:hidden">
-          <div className="bg-gray-50 rounded-2xl p-6">
+          <div className="bg-surface rounded-2xl p-6">
             <div className="flex gap-2 mb-4">
-              <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center text-[#ff385c] shadow-sm"><svg width="20" height="20" viewBox="0 0 24 24"><use href="#i-palm"/></svg></div>
-              <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center text-[#ff385c] shadow-sm"><svg width="18" height="18" viewBox="0 0 24 24"><use href="#i-drop"/></svg></div>
+              <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center text-brand shadow-sm"><svg width="20" height="20" viewBox="0 0 24 24"><use href="#i-palm"/></svg></div>
+              <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center text-brand shadow-sm"><svg width="18" height="18" viewBox="0 0 24 24"><use href="#i-drop"/></svg></div>
             </div>
             <h3 className="font-semibold text-base text-gray-900">Thank you for booking with Chalbi</h3>
             <p className="text-sm text-gray-500 mt-2 leading-relaxed">Your stay directly supports the maternal waiting shelters in Kalacha and obstetric fistula surgeries across Marsabit County.</p>
-            <span className="inline-block mt-4 text-[#ff385c] font-semibold text-[15px]">Karibu tena.</span>
+            <span className="inline-block mt-4 text-brand font-semibold text-[15px]">Karibu tena.</span>
           </div>
 
-          <div className="flex items-center gap-3 bg-[#fff8f9] border border-[#ffd9df] rounded-xl p-4 text-[13.5px] font-semibold text-gray-900">
-            <svg width="20" height="20" viewBox="0 0 24 24" className="text-[#ff385c]"><use href="#i-heart"/></svg>
-            <span>{kes(b.impact)} from your booking goes to maternal health.</span>
+          <div className="flex items-center gap-3 bg-soft border border-line rounded-xl p-4 text-[13.5px] font-semibold text-gray-900">
+            <svg width="20" height="20" viewBox="0 0 24 24" className="text-brand"><use href="#i-heart"/></svg>
+            <span>{kes(b.impact)} (20%) from your booking goes to maternal health.</span>
           </div>
 
-          <Link href={`/property/${property.id}`} className="w-full text-center border border-gray-900 rounded-lg py-3 font-semibold hover:bg-gray-50 transition">View property &amp; message host</Link>
+          <Link href={`/property/${property.id}`} className="w-full text-center border border-brand text-deep rounded-lg py-3 font-semibold hover:bg-soft transition">View property &amp; message host</Link>
           <Link href="/" className="w-full text-center text-sm font-semibold underline">Back to Chalbi</Link>
         </div>
       </div>
