@@ -61,22 +61,22 @@ export default function PhotoUploader({ photos, onChange, error }: {
         onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
         onDragLeave={() => setDrag(false)}
         onDrop={(e) => { e.preventDefault(); setDrag(false); add(e.dataTransfer.files); }}
-        className={`border-2 border-dashed rounded-2xl p-8 text-center transition ${drag ? "border-brand bg-soft" : error ? "border-red-700" : "border-gray-300"}`}
+        className={`border-2 border-dashed rounded-2xl p-8 text-center transition ${drag ? "border-brand bg-soft" : error ? "border-red-700" : "border-line"}`}
       >
-        <p className="font-semibold text-gray-900">Drag photos here</p>
-        <p className="text-sm text-gray-500 mt-1">or</p>
-        <button type="button" onClick={() => inputRef.current?.click()} className="mt-3 border border-gray-900 rounded-lg px-5 py-2.5 text-sm font-semibold hover:bg-gray-50">Choose photos</button>
+        <p className="font-semibold text-ink">Drag photos here</p>
+        <p className="text-sm text-muted mt-1">or</p>
+        <button type="button" onClick={() => inputRef.current?.click()} className="mt-3 border border-ink rounded-lg px-5 py-2.5 text-sm font-semibold hover:bg-surface">Choose photos</button>
         <input ref={inputRef} type="file" accept="image/*" multiple className="sr-only" aria-label="Upload photos" onChange={(e) => { if (e.target.files) add(e.target.files); e.target.value = ""; }} />
-        <p className="text-xs text-gray-500 mt-4">At least {MIN_PHOTOS} photos, up to {MAX_PHOTOS}. JPG or PNG, {MAX_MB} MB each. Label every photo so guests can find what they need.</p>
+        <p className="text-xs text-muted mt-4">At least {MIN_PHOTOS} photos, up to {MAX_PHOTOS}. JPG or PNG, {MAX_MB} MB each. Label every photo so guests can find what they need.</p>
       </div>
 
-      <div className="mt-4 rounded-xl bg-gray-50 border border-gray-200 px-4 py-3 text-sm">
-        <p className="font-semibold text-gray-900">Guests must be able to see exactly what they are booking. Your photos need:</p>
+      <div className="mt-4 rounded-xl bg-surface border border-line px-4 py-3 text-sm">
+        <p className="font-semibold text-ink">Guests must be able to see exactly what they are booking. Your photos need:</p>
         <ul className="mt-2 flex flex-wrap gap-2">
           {REQUIRED_PHOTO_CATEGORIES.map((c) => {
             const has = photos.some((p) => p.category === c);
             return (
-              <li key={c} className={`px-3 py-1 rounded-full text-[13px] font-semibold border ${has ? "bg-[#ecf8f0] border-[#b7e3c6] text-[#1d6b3a]" : "bg-white border-gray-300 text-gray-700"}`}>
+              <li key={c} className={`px-3 py-1 rounded-full text-[13px] font-semibold border ${has ? "bg-[#ecf8f0] border-[#b7e3c6] text-[#1d6b3a]" : "bg-white border-line text-ink"}`}>
                 {has ? "✓" : "○"} At least one {c.toLowerCase()} photo
               </li>
             );
@@ -88,15 +88,15 @@ export default function PhotoUploader({ photos, onChange, error }: {
 
       {photos.length > 0 && (
         <>
-          <p className="text-sm text-gray-600 mt-5 mb-3">
+          <p className="text-sm text-muted mt-5 mb-3">
             {photos.length} photo{photos.length === 1 ? "" : "s"}
             {photos.length < MIN_PHOTOS ? ` · add ${MIN_PHOTOS - photos.length} more` : ""}
             {uncategorised ? ` · ${uncategorised} still need a category` : " · all labelled ✓"}
           </p>
           <ul className="grid grid-cols-2 sm:grid-cols-3 gap-4">
             {photos.map((p, i) => (
-              <li key={p.id} className="border border-gray-200 rounded-xl overflow-hidden bg-white">
-                <div className="relative aspect-[4/3] bg-gray-100">
+              <li key={p.id} className="border border-line rounded-xl overflow-hidden bg-white">
+                <div className="relative aspect-[4/3] bg-surface">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={p.url} alt={p.category ? `${p.category} photo` : "Uploaded photo"} className="absolute inset-0 w-full h-full object-cover" />
                   {i === 0 && <span className="absolute top-2 left-2 bg-white text-[11px] font-semibold px-2 py-1 rounded-full shadow-sm">Cover photo</span>}
@@ -108,12 +108,12 @@ export default function PhotoUploader({ photos, onChange, error }: {
                     onChange={(e) => setCategory(p.id, e.target.value)}
                     aria-label={`Category for ${p.file.name}`}
                     aria-invalid={!p.category}
-                    className={`w-full border rounded-lg px-2 py-2 text-sm ${p.category ? "border-gray-300" : "border-red-700"}`}
+                    className={`w-full border rounded-lg px-2 py-2 text-sm ${p.category ? "border-line" : "border-red-700"}`}
                   >
                     <option value="">Choose category…</option>
                     {PHOTO_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
                   </select>
-                  {i !== 0 && <button type="button" onClick={() => makeCover(p.id)} className="text-xs font-semibold underline text-left text-gray-600">Make cover photo</button>}
+                  {i !== 0 && <button type="button" onClick={() => makeCover(p.id)} className="text-xs font-semibold underline text-left text-muted">Make cover photo</button>}
                 </div>
               </li>
             ))}

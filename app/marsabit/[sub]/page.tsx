@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ sub: stri
 
 export default function SubCountyPage(props: { params: Promise<{ sub: string }> }) {
   return (
-    <Suspense fallback={<div className="max-w-[1280px] mx-auto px-6 py-6"><div className="h-[300px] rounded-3xl bg-gray-100" /></div>}>
+    <Suspense fallback={<div className="max-w-[1500px] mx-auto px-6 py-6"><div className="h-[300px] rounded-3xl bg-surface" /></div>}>
       <SubCounty params={props.params} />
     </Suspense>
   );
@@ -34,14 +34,14 @@ async function SubCounty({ params }: { params: Promise<{ sub: string }> }) {
   const locations = locationsOf(sub);
 
   return (
-    <div className="max-w-[1280px] mx-auto px-6 py-6">
-      <nav className="flex items-center gap-2 text-[13px] text-gray-500 mb-4">
+    <div className="max-w-[1500px] mx-auto px-6 py-6">
+      <nav className="flex items-center gap-2 text-[13px] text-muted mb-4">
         <Link href="/" className="hover:underline">Chalbi</Link><span>/</span>
         <Link href="/marsabit" className="hover:underline">Marsabit</Link><span>/</span>
-        <span className="text-gray-900">{sub}</span>
+        <span className="text-ink">{sub}</span>
       </nav>
 
-      <div className="relative w-full h-[300px] rounded-3xl overflow-hidden bg-gray-200 mb-10 flex items-end">
+      <div className="relative w-full h-[300px] rounded-3xl overflow-hidden bg-line mb-10 flex items-end">
         <Image src={meta.image} alt={sub} fill priority sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
         <div className="relative z-10 p-10 text-white">
@@ -59,32 +59,32 @@ async function SubCounty({ params }: { params: Promise<{ sub: string }> }) {
         {locations.map((loc) => {
           const body = (
             <>
-              <div className="relative aspect-[16/10] w-full bg-gray-200">
+              <div className="relative aspect-[16/10] w-full bg-line">
                 <Image src={loc.image} alt={loc.name} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className={`object-cover ${loc.count ? "group-hover:scale-105" : "grayscale opacity-70"} transition duration-500`} />
-                {loc.region && <span className="absolute top-3 left-3 bg-white text-gray-900 text-xs font-semibold px-2.5 py-1 rounded-full shadow-sm">{loc.region}</span>}
+                {loc.region && <span className="absolute top-3 left-3 bg-white text-ink text-xs font-semibold px-2.5 py-1 rounded-full shadow-sm">{loc.region}</span>}
               </div>
               <div className="p-5 flex flex-col flex-1">
-                <h3 className="font-semibold text-[18px] text-gray-900">{loc.name}</h3>
+                <h3 className="font-semibold text-[18px] text-ink">{loc.name}</h3>
                 {loc.knownFor
-                  ? <p className="text-[14px] text-gray-600 mt-1.5 leading-relaxed">{loc.knownFor}</p>
-                  : <p className="text-[14px] text-gray-400 italic mt-1.5">[What this place is known for goes here]</p>}
+                  ? <p className="text-[14px] text-muted mt-1.5 leading-relaxed">{loc.knownFor}</p>
+                  : <p className="text-[14px] text-muted italic mt-1.5">[What this place is known for goes here]</p>}
                 <div className="mt-auto pt-4 flex items-center justify-between">
-                  <span className="text-sm font-semibold text-gray-900">{loc.count === 0 ? "No stays listed yet" : `${loc.count} ${loc.count === 1 ? "property" : "properties"}`}</span>
-                  {loc.count > 0 && <span className="border border-gray-900 rounded-lg px-3 py-1.5 text-[13px] font-semibold group-hover:bg-gray-50 transition">View properties</span>}
+                  <span className="text-sm font-semibold text-ink">{loc.count === 0 ? "No stays listed yet" : `${loc.count} ${loc.count === 1 ? "property" : "properties"}`}</span>
+                  {loc.count > 0 && <span className="border border-ink rounded-lg px-3 py-1.5 text-[13px] font-semibold group-hover:bg-surface transition">View properties</span>}
                 </div>
               </div>
             </>
           );
           return loc.count > 0 ? (
-            <Link key={loc.slug} href={`/list?sub=${encodeURIComponent(sub)}&loc=${loc.slug}`} className="group border border-gray-200 rounded-2xl overflow-hidden hover:shadow-lg transition bg-white flex flex-col">{body}</Link>
+            <Link key={loc.slug} href={`/list?sub=${encodeURIComponent(sub)}&loc=${loc.slug}`} className="group border border-line rounded-2xl overflow-hidden hover:shadow-lg transition bg-white flex flex-col">{body}</Link>
           ) : (
-            <div key={loc.slug} className="border border-gray-200 rounded-2xl overflow-hidden bg-white flex flex-col" aria-disabled="true">{body}</div>
+            <div key={loc.slug} className="border border-line rounded-2xl overflow-hidden bg-white flex flex-col" aria-disabled="true">{body}</div>
           );
         })}
       </div>
 
       <div className="flex flex-wrap gap-3 text-sm">
-        <span className="text-gray-500">Other sub-counties:</span>
+        <span className="text-muted">Other sub-counties:</span>
         {SUB_COUNTIES.filter((s) => s !== sub).map((s) => (
           <Link key={s} href={`/marsabit/${SUB_COUNTY_META[s].slug}`} className="font-semibold underline">{s}</Link>
         ))}

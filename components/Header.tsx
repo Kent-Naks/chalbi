@@ -130,7 +130,7 @@ export default function Header() {
       <div className="print:hidden" style={{ height: holder }}>
         <div ref={barRef} className="fixed inset-x-0 top-0 z-50 bg-white/95 backdrop-blur border-b border-line [--k:0] shadow-[0_8px_26px_rgba(20,30,28,calc(0.1*var(--k)))]">
           {/* Top bar */}
-          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 flex items-center justify-between gap-3 sm:gap-5" style={{ height: "calc(68px - 16px * var(--k))" }}>
+          <div className="max-w-[1500px] mx-auto px-4 sm:px-6 flex items-center justify-between gap-3 sm:gap-5" style={{ height: "calc(68px - 16px * var(--k))" }}>
             <Link href="/" className="flex items-center gap-3 shrink-0" aria-label="Chalbi home">
               <Image
                 src="/chalbi-logo.jpg"
@@ -145,7 +145,7 @@ export default function Header() {
             </Link>
 
             <nav className="hidden md:flex items-center gap-1" aria-label="Main">
-              <Link href="/" className="px-4 py-2 rounded-full text-sm font-medium hover:bg-soft transition">Stays</Link>
+              <Link href="/stays" className="px-4 py-2 rounded-full text-sm font-medium hover:bg-soft transition">Stays</Link>
               <Link href="/impact" className="px-4 py-2 rounded-full text-sm font-medium hover:bg-soft transition">Our Impact</Link>
               <Link href="/list-your-property" className="px-4 py-2 rounded-full text-sm font-medium hover:bg-soft transition">List your property</Link>
             </nav>
@@ -257,7 +257,7 @@ export default function Header() {
                     <div className="my-2 border-t border-line" />
                     {[
                       { href: "/favorites", label: "Saved stays" },
-                      { href: "/", label: "Stays" },
+                      { href: "/stays", label: "Stays" },
                       { href: "/marsabit", label: "Marsabit County" },
                       { href: "/impact", label: "Our Impact" },
                       { href: "/list-your-property", label: "List your property" },
@@ -281,7 +281,7 @@ export default function Header() {
 
       {/* Sub-county strip, scrolls away with the page */}
       <div className="print:hidden border-b border-line bg-white">
-        <div className="max-w-[1280px] mx-auto px-6 flex justify-start sm:justify-center gap-10 overflow-x-auto no-scrollbar pt-4 pb-2">
+        <div className="max-w-[1500px] mx-auto px-6 flex justify-start sm:justify-center gap-10 overflow-x-auto no-scrollbar pt-4 pb-2">
           {SUB_COUNTIES.map((name) => {
             const meta = SUB_COUNTY_META[name];
             const active = activeSub === name;

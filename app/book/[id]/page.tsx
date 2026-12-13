@@ -9,7 +9,7 @@ export function generateStaticParams() {
 
 export default function BookPage(props: { params: Promise<{ id: string }> }) {
   return (
-    <Suspense fallback={<div className="max-w-[1040px] mx-auto px-6 py-10 text-gray-500">Loading…</div>}>
+    <Suspense fallback={<div className="max-w-[1500px] mx-auto px-6 py-10 text-muted">Loading…</div>}>
       <BookContent params={props.params} />
     </Suspense>
   );
@@ -20,7 +20,7 @@ async function BookContent({ params }: { params: Promise<{ id: string }> }) {
   const p = getProperty(Number(id));
   if (!p) notFound();
   return (
-    <Suspense fallback={<div className="max-w-[1040px] mx-auto px-6 py-10 text-gray-500">Loading…</div>}>
+    <Suspense fallback={<div className="max-w-[1500px] mx-auto px-6 py-10 text-muted">Loading…</div>}>
       <BookClient property={p} />
     </Suspense>
   );

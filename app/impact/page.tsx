@@ -1,66 +1,48 @@
-import Image from "next/image";
 import Link from "next/link";
-import { BOOKING_SPLIT } from "../../lib/data";
+import ImpactBlock from "../../components/ImpactBlock";
+import Reveal from "../../components/Reveal";
+import { SUB_COUNTIES, TOTAL_PROPERTIES } from "../../lib/data";
 
-const EXAMPLE_TOTAL = 13500; // the sample 3-night stay on the invoice page
-const pct = (n: number) => `${Math.round(n * 100)}%`;
-const kes = (n: number) => `KES ${Math.round(n).toLocaleString("en-KE")}`;
-
-const split = [
-  { label: "Your host and the platform", share: BOOKING_SPLIT.rest, note: "Paid to the property that hosts you and to keep Chalbi running. The exact split between the two will be published here.", bar: "bg-deep" },
-  { label: "Maternal waiting shelters, Kalacha", share: BOOKING_SPLIT.shelters, note: "Supports the shelters, and obstetric fistula surgeries.", bar: "bg-accent" },
+const NEEDS = [
+  ["Water", "A dependable water supply for rooms and kitchens."],
+  ["Power", "Steady electricity, or the means to produce it."],
+  ["Financing", "Money to renovate, expand and finish rooms."],
+  ["Staff training", "Skills for hospitality, service and cooking."],
 ];
 
 export default function ImpactPage() {
   return (
-    <div className="max-w-[1040px] mx-auto px-6 py-6">
-      <nav className="flex items-center gap-2 text-[13px] text-gray-500 mb-4">
-        <Link href="/" className="hover:underline">Chalbi</Link>
-        <span>/</span>
-        <span className="text-gray-900">Our Impact</span>
-      </nav>
+    <main className="max-w-[1500px] mx-auto px-4 sm:px-6 pb-16">
+      <div className="pagehead">
+        <Reveal as="p" dir="left" className="eyebrow">Our Impact</Reveal>
+        <Reveal as="h1" dir="left" delay={80}>Every booking is a small act of care.</Reveal>
+        <Reveal as="p" dir="left" delay={160} className="t">Chalbi is a social enterprise. We list stays, and part of every booking pays for safe births in Marsabit County.</Reveal>
+      </div>
 
-      <div className="relative w-full h-[320px] rounded-[48px_10px_48px_10px] overflow-hidden bg-soft mb-10 flex items-end">
-        <Image src="/images/desert-heart.jpg" alt="Marsabit desert" fill className="object-cover" priority />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-        <div className="relative z-10 p-10 text-white">
-          <h1 className="text-4xl md:text-5xl mb-2 text-white">Travel that delivers care.</h1>
-          <p className="text-[15px] opacity-90 max-w-xl">Chalbi is a social enterprise. Twenty percent of every booking supports maternal waiting shelters in Kalacha and obstetric fistula surgeries.</p>
+      <div className="-mt-6">
+        <ImpactBlock stays={TOTAL_PROPERTIES} subs={SUB_COUNTIES.length} cta={false} eyebrow="Where each booking goes" title="20% gives back."
+          body="Twenty percent of every booking pays for maternal waiting shelters and obstetric fistula surgeries. The rest goes to your host and to keeping Chalbi running." />
+      </div>
+
+      <section className="pt-16">
+        <div className="sh"><Reveal dir="left"><p className="eyebrow">The 20%</p><h2>Two things it pays for.</h2></Reveal></div>
+        <div className="big2">
+          <Reveal dir="left" className="st"><div className="no">01</div><h3>Maternal waiting shelters in Kalacha</h3><p>A safe place for expectant mothers to stay close to care in the weeks before they give birth, instead of travelling far at the last minute.</p></Reveal>
+          <Reveal dir="right" className="st"><div className="no">02</div><h3>Obstetric fistula surgeries</h3><p>Funding for surgery that gives women their health and their place in the community back.</p></Reveal>
         </div>
-      </div>
+      </section>
 
-      <h2 className="text-3xl mb-2">Where your booking goes</h2>
-      <p className="text-sm text-gray-500 mb-6">Example: a 3-night stay costing {kes(EXAMPLE_TOTAL)}.</p>
+      <section className="pt-16">
+        <div className="sh">
+          <Reveal dir="left"><p className="eyebrow">Supporting our hosts</p><h2>What hosts told us they need.</h2></Reveal>
+          <Reveal dir="right" as="p" className="sub">Challenges named in our onboarding form. Chalbi is built to bring hosts more guests, and to learn from this list.</Reveal>
+        </div>
+        <div className="needs">
+          {NEEDS.map(([t, d], i) => <Reveal key={t} dir="up" delay={i * 100} className="need"><h3>{t}</h3><p>{d}</p></Reveal>)}
+        </div>
+      </section>
 
-      <div className="flex w-full h-4 rounded-full overflow-hidden mb-6" role="img" aria-label="Booking split">
-        {split.map((s) => (
-          <div key={s.label} className={s.bar} style={{ width: `${s.share * 100}%` }} />
-        ))}
-      </div>
-
-      <div className="grid gap-4 md:grid-cols-2 mb-12">
-        {split.map((s) => (
-          <div key={s.label} className="border border-line rounded-[26px_6px_26px_6px] p-5 bg-white">
-            <div className="flex items-center gap-2 mb-2">
-              <span className={`w-3 h-3 rounded-full ${s.bar}`} />
-              <span className="text-sm font-semibold text-gray-900">{s.label}</span>
-            </div>
-            <p className="text-4xl font-display text-deep">{pct(s.share)}</p>
-            <p className="text-sm text-gray-500 mt-1">{kes(EXAMPLE_TOTAL * s.share)}</p>
-            <p className="text-[13.5px] text-gray-500 mt-3">{s.note}</p>
-          </div>
-        ))}
-      </div>
-
-      <div className="border border-line rounded-[26px_6px_26px_6px] p-7 bg-white mb-12">
-        <span className="block text-xs font-semibold tracking-widest uppercase text-gray-500 mb-3">The story</span>
-        <p className="text-[15px] text-gray-500 italic">[Story of the Kalacha shelters, and impact figures, go here]</p>
-      </div>
-
-      <div className="flex flex-wrap gap-3">
-        <Link href="/marsabit" className="bg-brand text-white px-5 py-3 rounded-lg font-semibold hover:bg-deep transition">Explore Marsabit</Link>
-        <Link href="/list-your-property" className="border border-brand text-deep px-5 py-3 rounded-lg font-semibold hover:bg-soft transition">List your property</Link>
-      </div>
-    </div>
+      <Reveal dir="up" className="text-center mt-10"><Link href="/stays" className="pbtn">Book a stay that gives back</Link></Reveal>
+    </main>
   );
 }

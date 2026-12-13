@@ -10,7 +10,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces" });
 
 // Applies the saved palette before first paint so the page never flashes the default colours.
-const PALETTE_SCRIPT = `try{var p=localStorage.getItem("chalbi.palette");if(p==="desert"||p==="acacia")document.documentElement.setAttribute("data-palette",p)}catch(e){}`;
+const PALETTE_SCRIPT = `try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("anim")}catch(e){}try{var p=localStorage.getItem("chalbi.palette");if(p==="desert"||p==="acacia")document.documentElement.setAttribute("data-palette",p)}catch(e){}`;
 
 export const metadata: Metadata = {
   title: "Chalbi — Travel that delivers care",

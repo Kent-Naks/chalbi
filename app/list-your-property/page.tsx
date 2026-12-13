@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import Reveal from "../../components/Reveal";
 import PhotoUploader, { MIN_PHOTOS, type UploadPhoto } from "../../components/PhotoUploader";
 import { AMENITY_OPTIONS, PHOTO_CATEGORIES, REQUIRED_PHOTO_CATEGORIES, SUB_COUNTIES, TYPE_LABEL, getLocation, locationsOf, type SubCounty } from "../../lib/data";
 
-const input = "w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-brand aria-[invalid=true]:border-red-700";
+const input = "w-full border border-line rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-brand aria-[invalid=true]:border-red-700";
 
 type Values = {
   name: string; subCounty: string; location: string; type: string; description: string;
@@ -59,7 +60,7 @@ function Field({ id, label, error, hint, children }: { id: string; label: string
     <div data-field={id} data-error={error ? "true" : undefined} className="grid gap-1.5">
       <label htmlFor={id} className="text-sm font-semibold">{label} <span className="text-red-700" aria-hidden>*</span></label>
       {children}
-      {hint && !error && <p className="text-xs text-gray-500">{hint}</p>}
+      {hint && !error && <p className="text-xs text-muted">{hint}</p>}
       {error && <p id={`${id}-error`} role="alert" className="text-sm text-red-700">{error}</p>}
     </div>
   );
@@ -68,8 +69,8 @@ function Field({ id, label, error, hint, children }: { id: string; label: string
 function Section({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (
     <section className="grid gap-5">
-      <h2 className="text-[20px] font-semibold flex items-center gap-3">
-        <span className="w-8 h-8 rounded-full bg-deep text-white text-sm flex items-center justify-center">{n}</span>{title}
+      <h2 className="text-[26px] flex items-center gap-3">
+        <span className="w-9 h-9 rounded-full bg-accent text-white text-sm font-bold flex items-center justify-center">{n}</span>{title}
       </h2>
       {children}
     </section>
@@ -139,34 +140,42 @@ export default function ListYourPropertyPage() {
   const a = (k: string) => ({ id: k, "aria-invalid": err(k) ? true : undefined, "aria-describedby": err(k) ? `${k}-error` : undefined });
 
   return (
-    <div className="max-w-[760px] mx-auto px-6 py-10">
-      <nav className="flex items-center gap-2 text-[13px] text-gray-500 mb-6">
-        <Link href="/" className="hover:underline">Chalbi</Link>
-        <span>/</span>
-        <span className="text-gray-900">List your property</span>
-      </nav>
+    <div className="max-w-[1500px] mx-auto px-4 sm:px-6 pb-16">
 
       {done ? (
-        <div className="border border-line bg-soft rounded-2xl p-8">
+        <div className="max-w-[760px] mx-auto mt-10 border border-line bg-soft rounded-[30px_8px_30px_8px] p-8">
           <div className="w-14 h-14 bg-brand rounded-full flex items-center justify-center text-white mb-5"><svg width="26" height="26" viewBox="0 0 24 24"><use href="#i-check"/></svg></div>
           <h1 className="text-2xl font-bold tracking-tight">Thank you, {done.first}. Your property is submitted for approval.</h1>
-          <p className="text-gray-700 mt-3 leading-relaxed">Our agents will reach out to you shortly, using the phone number and email you gave us ({done.email}). Once they have reviewed your details and photos and approved your listing, it goes live on Chalbi.</p>
-          <dl className="mt-6 grid gap-2 text-sm bg-white border border-gray-200 rounded-xl p-5">
-            <div className="flex justify-between"><dt className="text-gray-500">Reference</dt><dd className="font-semibold">{done.ref}</dd></div>
-            <div className="flex justify-between"><dt className="text-gray-500">Status</dt><dd className="font-semibold">Pending approval</dd></div>
-            <div className="flex justify-between gap-4"><dt className="text-gray-500">Photos</dt><dd className="font-semibold text-right">{done.photoCount} ({done.byCategory.map(([c, n]) => `${c} ${n}`).join(", ")})</dd></div>
+          <p className="text-ink mt-3 leading-relaxed">Our agents will reach out to you shortly, using the phone number and email you gave us ({done.email}). Once they have reviewed your details and photos and approved your listing, it goes live on Chalbi.</p>
+          <dl className="mt-6 grid gap-2 text-sm bg-white border border-line rounded-xl p-5">
+            <div className="flex justify-between"><dt className="text-muted">Reference</dt><dd className="font-semibold">{done.ref}</dd></div>
+            <div className="flex justify-between"><dt className="text-muted">Status</dt><dd className="font-semibold">Pending approval</dd></div>
+            <div className="flex justify-between gap-4"><dt className="text-muted">Photos</dt><dd className="font-semibold text-right">{done.photoCount} ({done.byCategory.map(([c, n]) => `${c} ${n}`).join(", ")})</dd></div>
           </dl>
-          <p className="text-xs text-gray-500 mt-4">Demo: this submission is not saved or sent yet. It reaches the agents&apos; approval queue once the database backend is connected.</p>
+          <p className="text-xs text-muted mt-4">Demo: this submission is not saved or sent yet. It reaches the agents&apos; approval queue once the database backend is connected.</p>
           <div className="mt-6 flex gap-3">
             <Link href="/" className="bg-deep text-white rounded-lg px-5 py-3 text-sm font-semibold">Back to Chalbi</Link>
-            <button type="button" onClick={reset} className="border border-gray-900 rounded-lg px-5 py-3 text-sm font-semibold hover:bg-white">List another property</button>
+            <button type="button" onClick={reset} className="border border-ink rounded-lg px-5 py-3 text-sm font-semibold hover:bg-white">List another property</button>
           </div>
         </div>
       ) : (
-        <>
-          <h1 className="text-3xl font-bold tracking-tight">List your property</h1>
-          <p className="text-sm text-gray-500 mt-2">Join the stays across Marsabit County. Every section is required. Our agents review each listing before it goes live, and a share of every booking supports maternal health.</p>
-          <p className="text-xs text-gray-500 mt-1 mb-8"><span className="text-red-700">*</span> Required</p>
+        <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 xl:gap-16 items-start">
+          <div className="lg:sticky lg:top-[calc(var(--hdr)+20px)]">
+            <div className="pagehead">
+              <Reveal as="p" dir="left" className="eyebrow">For hosts</Reveal>
+              <Reveal as="h1" dir="left" delay={80}>List your place with Chalbi.</Reveal>
+              <Reveal as="p" dir="left" delay={160} className="t">Reach guests across Kenya and beyond, and help fund maternal care in your own county. Every section is required, and our agents review each listing before it goes live.</Reveal>
+            </div>
+            <div className="grid gap-4 mt-6">
+              {[["Tell us about your place", "Name, location, rooms and rates, written by you."], ["Add real photos", "An exterior photo and a bedroom photo are required, so guests know what to expect."], ["We check, then it goes live", "Our agents confirm the details before your stay appears."]].map(([t, d], i) => (
+                <Reveal key={t} dir={i === 1 ? "up" : i === 0 ? "left" : "right"} delay={i * 120} className="st !p-5">
+                  <div className="no !text-[34px]">0{i + 1}</div><h3 className="!text-xl">{t}</h3><p>{d}</p>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+          <div className="rounded-[40px_10px_40px_10px] border border-line bg-white shadow-[0_18px_44px_rgba(19,32,30,.08)] p-6 sm:p-10 lg:mt-12">
+          <p className="text-xs text-muted mb-6 font-medium"><span className="text-red-700">*</span> Required</p>
 
           <form onSubmit={submit} noValidate className="grid gap-12">
             <Section n={1} title="About your property">
@@ -261,7 +270,8 @@ export default function ListYourPropertyPage() {
 
             <button type="submit" className="bg-brand text-white py-4 rounded-lg font-semibold hover:bg-deep transition">Submit for approval</button>
           </form>
-        </>
+          </div>
+        </div>
       )}
     </div>
   );

@@ -35,7 +35,7 @@ function SignInForm() {
   }
 
   return (
-    <div className="max-w-[1040px] mx-auto px-6 py-12 grid md:grid-cols-[1fr_340px] gap-12 items-start">
+    <div className="max-w-[1500px] mx-auto px-6 py-12 grid md:grid-cols-[1fr_340px] gap-12 items-start">
       <div className="max-w-[460px]">
         <h1 className="text-4xl">{why ?? "Sign in to Chalbi"}</h1>
         <p className="text-muted mt-3 mb-8">

@@ -122,18 +122,18 @@ export default function SearchBar() {
             onFocus={() => open("where")}
             placeholder="Search destinations"
             aria-label="Where"
-            className="block w-full bg-transparent text-sm text-gray-900 placeholder:text-gray-500 outline-none truncate"
+            className="block w-full bg-transparent text-sm text-ink placeholder:text-muted outline-none truncate"
           />
         </button>
-        <span className={`h-8 w-px bg-gray-300 ${active ? "opacity-0" : ""}`} />
+        <span className={`h-8 w-px bg-line ${active ? "opacity-0" : ""}`} />
         <button type="button" onClick={() => open("when")} className={`${seg("when")} flex-1 hidden sm:block`} aria-expanded={active === "when"}>
           <span className="block text-xs font-semibold text-deep overflow-hidden" style={{ height: "calc(16px * (1 - var(--k, 0)))", opacity: "calc(1 - var(--k, 0) * 1.7)" }}>When</span>
-          <span className={`block text-sm truncate ${checkIn ? "text-gray-900" : "text-gray-500"}`}>{datesLabel}</span>
+          <span className={`block text-sm truncate ${checkIn ? "text-ink" : "text-muted"}`}>{datesLabel}</span>
         </button>
-        <span className={`h-8 w-px bg-gray-300 hidden sm:block ${active ? "opacity-0" : ""}`} />
+        <span className={`h-8 w-px bg-line hidden sm:block ${active ? "opacity-0" : ""}`} />
         <button type="button" onClick={() => open("who")} className={`${seg("who")} flex-1 hidden sm:block`} aria-expanded={active === "who"}>
           <span className="block text-xs font-semibold text-deep overflow-hidden" style={{ height: "calc(16px * (1 - var(--k, 0)))", opacity: "calc(1 - var(--k, 0) * 1.7)" }}>Who</span>
-          <span className={`block text-sm truncate ${guests ? "text-gray-900" : "text-gray-500"}`}>{guestsLabel}</span>
+          <span className={`block text-sm truncate ${guests ? "text-ink" : "text-muted"}`}>{guestsLabel}</span>
         </button>
         <button
           type="submit"
@@ -147,44 +147,44 @@ export default function SearchBar() {
 
       {active === "where" && (
         <div className="absolute left-0 top-[calc(100%+8px)] w-[420px] max-w-full bg-white rounded-3xl shadow-[0_8px_40px_rgba(0,0,0,0.2)] p-4 z-50">
-          <p className="px-3 pt-2 pb-2 text-xs font-semibold text-gray-900">Suggested destinations</p>
+          <p className="px-3 pt-2 pb-2 text-xs font-semibold text-ink">Suggested destinations</p>
           <ul>
             <li>
-              <button type="button" onClick={() => { setQuery(""); open("when"); }} className="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-gray-100 text-left">
-                <span className="w-12 h-12 rounded-xl bg-gray-100 flex items-center justify-center text-gray-900"><svg width="24" height="24" viewBox="0 0 24 24"><use href="#i-house"/></svg></span>
+              <button type="button" onClick={() => { setQuery(""); open("when"); }} className="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-surface text-left">
+                <span className="w-12 h-12 rounded-xl bg-surface flex items-center justify-center text-ink"><svg width="24" height="24" viewBox="0 0 24 24"><use href="#i-house"/></svg></span>
                 <span>
-                  <span className="block text-sm font-semibold text-gray-900">Anywhere in Marsabit</span>
-                  <span className="block text-[13px] text-gray-500">All {TOTAL_PROPERTIES} properties</span>
+                  <span className="block text-sm font-semibold text-ink">Anywhere in Marsabit</span>
+                  <span className="block text-[13px] text-muted">All {TOTAL_PROPERTIES} properties</span>
                 </span>
               </button>
             </li>
             {subMatches.map((sc) => (
               <li key={sc}>
-                <button type="button" onClick={() => { setQuery(sc); open("when"); }} className="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-gray-100 text-left">
+                <button type="button" onClick={() => { setQuery(sc); open("when"); }} className="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-surface text-left">
                   <span className="w-12 h-12 rounded-xl bg-soft flex items-center justify-center text-brand">
                     <svg width="24" height="24" viewBox="0 0 24 24"><use href={SUB_COUNTY_META[sc].icon}/></svg>
                   </span>
                   <span>
-                    <span className="block text-sm font-semibold text-gray-900">{sc}</span>
-                    <span className="block text-[13px] text-gray-500">{SUB_COUNTY_COUNTS[sc]} properties · {SUB_COUNTY_META[sc].blurb}</span>
+                    <span className="block text-sm font-semibold text-ink">{sc}</span>
+                    <span className="block text-[13px] text-muted">{SUB_COUNTY_COUNTS[sc]} properties · {SUB_COUNTY_META[sc].blurb}</span>
                   </span>
                 </button>
               </li>
             ))}
             {locMatches.map((l) => (
               <li key={l.slug}>
-                <button type="button" onClick={() => { setQuery(l.name); open("when"); }} className="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-gray-100 text-left">
-                  <span className="w-12 h-12 rounded-xl bg-gray-100 flex items-center justify-center text-gray-900">
+                <button type="button" onClick={() => { setQuery(l.name); open("when"); }} className="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-surface text-left">
+                  <span className="w-12 h-12 rounded-xl bg-surface flex items-center justify-center text-ink">
                     <svg width="24" height="24" viewBox="0 0 24 24"><use href="#i-house"/></svg>
                   </span>
                   <span>
-                    <span className="block text-sm font-semibold text-gray-900">{l.name}</span>
-                    <span className="block text-[13px] text-gray-500">{l.subCounty} · {l.count} {l.count === 1 ? "property" : "properties"}</span>
+                    <span className="block text-sm font-semibold text-ink">{l.name}</span>
+                    <span className="block text-[13px] text-muted">{l.subCounty} · {l.count} {l.count === 1 ? "property" : "properties"}</span>
                   </span>
                 </button>
               </li>
             ))}
-            {subMatches.length + locMatches.length === 0 && <li className="px-3 py-4 text-sm text-gray-500">No place matches “{query}”.</li>}
+            {subMatches.length + locMatches.length === 0 && <li className="px-3 py-4 text-sm text-muted">No place matches “{query}”.</li>}
           </ul>
         </div>
       )}
@@ -192,8 +192,8 @@ export default function SearchBar() {
       {active === "when" && (
         <div className="absolute left-0 right-0 top-[calc(100%+8px)] bg-white rounded-3xl shadow-[0_8px_40px_rgba(0,0,0,0.2)] p-8 z-50">
           <div className="grid md:grid-cols-2 gap-10 relative">
-            <button type="button" aria-label="Previous month" onClick={() => setView(({ y, m }) => (m === 0 ? { y: y - 1, m: 11 } : { y, m: m - 1 }))} className="absolute -left-2 top-0 w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center"><svg width="16" height="16" viewBox="0 0 24 24"><use href="#i-chev-left"/></svg></button>
-            <button type="button" aria-label="Next month" onClick={() => setView(({ y, m }) => (m === 11 ? { y: y + 1, m: 0 } : { y, m: m + 1 }))} className="absolute -right-2 top-0 w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center"><svg width="16" height="16" viewBox="0 0 24 24"><use href="#i-chev-right"/></svg></button>
+            <button type="button" aria-label="Previous month" onClick={() => setView(({ y, m }) => (m === 0 ? { y: y - 1, m: 11 } : { y, m: m - 1 }))} className="absolute -left-2 top-0 w-8 h-8 rounded-full hover:bg-surface flex items-center justify-center"><svg width="16" height="16" viewBox="0 0 24 24"><use href="#i-chev-left"/></svg></button>
+            <button type="button" aria-label="Next month" onClick={() => setView(({ y, m }) => (m === 11 ? { y: y + 1, m: 0 } : { y, m: m + 1 }))} className="absolute -right-2 top-0 w-8 h-8 rounded-full hover:bg-surface flex items-center justify-center"><svg width="16" height="16" viewBox="0 0 24 24"><use href="#i-chev-right"/></svg></button>
             {[0, 1].map((offset) => {
               const m0 = view.m + offset;
               const y = view.y + Math.floor(m0 / 12);
@@ -202,8 +202,8 @@ export default function SearchBar() {
               const daysIn = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
               return (
                 <div key={offset} className={offset === 1 ? "hidden md:block" : ""}>
-                  <p className="text-center text-sm font-semibold text-gray-900 mb-4">{MONTH_NAMES[m]} {y}</p>
-                  <div className="grid grid-cols-7 text-center text-xs text-gray-500 mb-2">
+                  <p className="text-center text-sm font-semibold text-ink mb-4">{MONTH_NAMES[m]} {y}</p>
+                  <div className="grid grid-cols-7 text-center text-xs text-muted mb-2">
                     {["S", "M", "T", "W", "T", "F", "S"].map((d, i) => <span key={i}>{d}</span>)}
                   </div>
                   <div className="grid grid-cols-7">
@@ -216,7 +216,7 @@ export default function SearchBar() {
                       const isEnd = day === checkOut;
                       const inRange = checkIn && checkOut && day > checkIn && day < checkOut;
                       return (
-                        <span key={day} className={`flex justify-center ${inRange ? "bg-gray-100" : ""} ${isStart && checkOut ? "bg-gradient-to-r from-transparent to-gray-100" : ""} ${isEnd ? "bg-gradient-to-l from-transparent to-gray-100" : ""}`}>
+                        <span key={day} className={`flex justify-center ${inRange ? "bg-surface" : ""} ${isStart && checkOut ? "bg-gradient-to-r from-transparent to-gray-100" : ""} ${isEnd ? "bg-gradient-to-l from-transparent to-gray-100" : ""}`}>
                           <button
                             type="button"
                             disabled={past}
@@ -224,7 +224,7 @@ export default function SearchBar() {
                             aria-label={day}
                             aria-pressed={isStart || isEnd}
                             className={`w-11 h-11 rounded-full text-sm flex items-center justify-center ${
-                              isStart || isEnd ? "bg-brand text-white font-semibold" : past ? "text-gray-300 line-through cursor-not-allowed" : "text-gray-900 font-medium hover:border hover:border-gray-900"
+                              isStart || isEnd ? "bg-brand text-white font-semibold" : past ? "text-ink line-through cursor-not-allowed" : "text-ink font-medium hover:border hover:border-ink"
                             }`}
                           >
                             {d}
@@ -237,9 +237,9 @@ export default function SearchBar() {
               );
             })}
           </div>
-          <div className="flex justify-between items-center mt-4 pt-4 border-t border-gray-100 text-sm">
-            <span className="text-gray-500">{checkIn && !checkOut ? "Now choose a check-out date" : "Choose check-in, then check-out"}</span>
-            <button type="button" onClick={() => { setCheckIn(""); setCheckOut(""); }} className="font-semibold underline text-gray-900">Clear dates</button>
+          <div className="flex justify-between items-center mt-4 pt-4 border-t border-line text-sm">
+            <span className="text-muted">{checkIn && !checkOut ? "Now choose a check-out date" : "Choose check-in, then check-out"}</span>
+            <button type="button" onClick={() => { setCheckIn(""); setCheckOut(""); }} className="font-semibold underline text-ink">Clear dates</button>
           </div>
         </div>
       )}
@@ -251,15 +251,15 @@ export default function SearchBar() {
             { label: "Children", sub: "Ages 2 – 12", value: children, set: setChildren, max: 8 },
             { label: "Infants", sub: "Under 2", value: infants, set: setInfants, max: 5 },
           ].map((row, i) => (
-            <div key={row.label} className={`flex items-center justify-between py-4 ${i ? "border-t border-gray-100" : ""}`}>
+            <div key={row.label} className={`flex items-center justify-between py-4 ${i ? "border-t border-line" : ""}`}>
               <div>
-                <p className="text-sm font-semibold text-gray-900">{row.label}</p>
-                <p className="text-[13px] text-gray-500">{row.sub}</p>
+                <p className="text-sm font-semibold text-ink">{row.label}</p>
+                <p className="text-[13px] text-muted">{row.sub}</p>
               </div>
               <div className="flex items-center gap-4">
-                <button type="button" aria-label={`Fewer ${row.label.toLowerCase()}`} disabled={row.value <= 0} onClick={() => row.set(row.value - 1)} className="w-8 h-8 rounded-full border border-gray-400 text-lg leading-none text-gray-600 disabled:opacity-30 disabled:cursor-not-allowed hover:border-gray-900">−</button>
+                <button type="button" aria-label={`Fewer ${row.label.toLowerCase()}`} disabled={row.value <= 0} onClick={() => row.set(row.value - 1)} className="w-8 h-8 rounded-full border border-ink text-lg leading-none text-muted disabled:opacity-30 disabled:cursor-not-allowed hover:border-ink">−</button>
                 <span className="w-5 text-center text-sm">{row.value}</span>
-                <button type="button" aria-label={`More ${row.label.toLowerCase()}`} disabled={row.value >= row.max} onClick={() => row.set(row.value + 1)} className="w-8 h-8 rounded-full border border-gray-400 text-lg leading-none text-gray-600 disabled:opacity-30 disabled:cursor-not-allowed hover:border-gray-900">+</button>
+                <button type="button" aria-label={`More ${row.label.toLowerCase()}`} disabled={row.value >= row.max} onClick={() => row.set(row.value + 1)} className="w-8 h-8 rounded-full border border-ink text-lg leading-none text-muted disabled:opacity-30 disabled:cursor-not-allowed hover:border-ink">+</button>
               </div>
             </div>
           ))}

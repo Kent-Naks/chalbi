@@ -63,34 +63,34 @@ export default function ListClient() {
   });
 
   return (
-    <div className="max-w-[1280px] mx-auto px-6 py-6">
+    <div className="max-w-[1500px] mx-auto px-6 py-6">
       
       {/* Breadcrumbs */}
-      <nav className="flex flex-wrap items-center gap-2 text-[13px] text-gray-500 mb-6">
+      <nav className="flex flex-wrap items-center gap-2 text-[13px] text-muted mb-6">
         <Link href="/" className="hover:underline">Chalbi</Link>
         <span>/</span>
         <Link href="/marsabit" className="hover:underline">Marsabit</Link>
-        {sub && (<><span>/</span>{location ? <Link href={`/marsabit/${SUB_COUNTY_META[sub].slug}`} className="hover:underline">{sub}</Link> : <span className="text-gray-900">{sub}</span>}</>)}
-        {location && (<><span>/</span><span className="text-gray-900">{location.name}</span></>)}
-        {!sub && <><span>/</span><span className="text-gray-900">All stays</span></>}
+        {sub && (<><span>/</span>{location ? <Link href={`/marsabit/${SUB_COUNTY_META[sub].slug}`} className="hover:underline">{sub}</Link> : <span className="text-ink">{sub}</span>}</>)}
+        {location && (<><span>/</span><span className="text-ink">{location.name}</span></>)}
+        {!sub && <><span>/</span><span className="text-ink">All stays</span></>}
       </nav>
 
       <div className="mb-6">
-        <h1 className="text-[26px] font-semibold tracking-tight text-gray-900">
+        <h1 className="text-[26px] font-semibold tracking-tight text-ink">
           {location
             ? `${location.count} ${location.count === 1 ? "property" : "properties"} in ${location.name}`
             : sub
               ? `${SUB_COUNTY_COUNTS[sub]} properties in ${sub}`
               : `${TOTAL_PROPERTIES} properties in Marsabit County`}
         </h1>
-        {location?.region && <p className="text-sm text-gray-500 mt-1">{location.region}, {location.subCounty}</p>}
-        <p className="text-sm text-gray-500 mt-1">Prices per night{typeFilter ? ` · ${typeFilter.name}` : ""}{checkIn ? ` · ${fmt(checkIn)}${checkOut ? ` – ${fmt(checkOut)}` : ""}` : ""}{guests ? ` · ${guests} guest${guests === 1 ? "" : "s"}` : ""} · Showing {filteredProperties.length} {filteredProperties.length === 1 ? "listing" : "listings"}</p>
-        {checkIn && <p className="text-xs text-gray-400 mt-1">Dates are carried through for now. Live availability arrives with bookings.</p>}
+        {location?.region && <p className="text-sm text-muted mt-1">{location.region}, {location.subCounty}</p>}
+        <p className="text-sm text-muted mt-1">Prices per night{typeFilter ? ` · ${typeFilter.name}` : ""}{checkIn ? ` · ${fmt(checkIn)}${checkOut ? ` – ${fmt(checkOut)}` : ""}` : ""}{guests ? ` · ${guests} guest${guests === 1 ? "" : "s"}` : ""} · Showing {filteredProperties.length} {filteredProperties.length === 1 ? "listing" : "listings"}</p>
+        {checkIn && <p className="text-xs text-muted mt-1">Dates are carried through for now. Live availability arrives with bookings.</p>}
       </div>
 
       {/* Type filters: only the types that exist in this location */}
       <div className="flex flex-wrap gap-2 mb-8" role="group" aria-label="Property type">
-        <Link href={chipHref()} aria-current={!typeFilter ? "true" : undefined} className={`px-4 py-2 rounded-full text-sm font-semibold border transition ${!typeFilter ? "bg-deep text-white border-gray-900" : "border-gray-300 hover:border-gray-900"}`}>
+        <Link href={chipHref()} aria-current={!typeFilter ? "true" : undefined} className={`px-4 py-2 rounded-full text-sm font-semibold border transition ${!typeFilter ? "bg-deep text-white border-ink" : "border-line hover:border-ink"}`}>
           All <span className="opacity-70 font-normal">{scoped.length}</span>
         </Link>
         {TYPE_FILTERS.map((t) => {
@@ -98,7 +98,7 @@ export default function ListClient() {
           if (n === 0) return null;
           const on = typeFilter?.value === t.value;
           return (
-            <Link key={t.value} href={chipHref(t.value)} aria-current={on ? "true" : undefined} className={`px-4 py-2 rounded-full text-sm font-semibold border transition ${on ? "bg-deep text-white border-gray-900" : "border-gray-300 hover:border-gray-900"}`}>
+            <Link key={t.value} href={chipHref(t.value)} aria-current={on ? "true" : undefined} className={`px-4 py-2 rounded-full text-sm font-semibold border transition ${on ? "bg-deep text-white border-ink" : "border-line hover:border-ink"}`}>
               {t.name} <span className="opacity-70 font-normal">{n}</span>
             </Link>
           );
@@ -108,8 +108,8 @@ export default function ListClient() {
       <div className="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-8 items-start">
         
         {/* Filters */}
-        <div className="border border-gray-200 rounded-2xl p-5 bg-white sticky top-32">
-          <div className="border-b border-gray-200 pb-5 mb-5">
+        <div className="border border-line rounded-2xl p-5 bg-white sticky top-32">
+          <div className="border-b border-line pb-5 mb-5">
             <h4 className="font-semibold text-sm mb-3">Price per night</h4>
             <label className="flex items-center gap-3 py-1.5 text-sm cursor-pointer">
               <input type="checkbox" className="w-4 h-4 accent-brand" checked={filterUnder} onChange={(e) => setFilterUnder(e.target.checked)} />
@@ -125,7 +125,7 @@ export default function ListClient() {
             </label>
           </div>
           
-          <div className="border-b border-gray-200 pb-5 mb-5">
+          <div className="border-b border-line pb-5 mb-5">
             <h4 className="font-semibold text-sm mb-3">Facilities</h4>
             <label className="flex items-center gap-3 py-1.5 text-sm cursor-pointer"><input type="checkbox" className="w-4 h-4 accent-brand" checked={wantConference} onChange={(e) => setWantConference(e.target.checked)} /> <span>Conference space</span></label>
             <label className="flex items-center gap-3 py-1.5 text-sm cursor-pointer"><input type="checkbox" className="w-4 h-4 accent-brand" checked={wantPool} onChange={(e) => setWantPool(e.target.checked)} /> <span>Swimming pool</span></label>
@@ -139,9 +139,9 @@ export default function ListClient() {
           ))}
           
           {filteredProperties.length === 0 && (
-            <div className="col-span-2 text-center py-20 text-gray-500">
+            <div className="col-span-2 text-center py-20 text-muted">
               No properties match your selected filters.{" "}
-              <Link href="/list" className="underline text-gray-900">Clear all</Link>
+              <Link href="/list" className="underline text-ink">Clear all</Link>
             </div>
           )}
         </div>

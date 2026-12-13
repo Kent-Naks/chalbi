@@ -93,7 +93,8 @@ export default function PropertyGallery({ images, name, categories }: { images: 
         <button type="button" aria-label="Next photo" onClick={() => go(cur + 1)} className="trio-nav trio-nav-r absolute top-1/2 -translate-y-1/2 z-[6] w-11 h-11 rounded-full bg-white/95 shadow-lg flex items-center justify-center text-deep hover:bg-white">
           <svg width="20" height="20" viewBox="0 0 24 24"><use href="#i-chev-right" /></svg>
         </button>
-        <button type="button" onClick={() => setOpen(cur)} className="trio-all absolute z-[7] bg-white border border-deep text-deep rounded-lg px-4 py-2 text-sm font-semibold shadow-sm hover:bg-soft">
+        <button type="button" onClick={() => setOpen(cur)} className="trio-all absolute z-[7] inline-flex items-center gap-2 bg-white border border-deep text-deep rounded-lg px-4 py-2 text-sm font-semibold shadow-sm hover:bg-soft">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.2" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.2" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.2" /></svg>
           Show all {N} photos
         </button>
       </div>

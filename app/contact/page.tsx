@@ -3,7 +3,7 @@
 import { useState } from "react";
 import InfoPage from "../../components/InfoPage";
 
-const input = "w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-brand aria-[invalid=true]:border-red-700";
+const input = "w-full border border-line rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-brand aria-[invalid=true]:border-red-700";
 const TOPICS = ["Booking help", "Hosting a property", "Payments", "Partnerships and impact", "Something else"];
 const isEmail = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
 
@@ -37,8 +37,8 @@ export default function ContactPage() {
       {sent ? (
         <div className="border border-line bg-soft rounded-2xl p-8">
           <h2 className="text-xl font-bold">Thank you, {sent}.</h2>
-          <p className="text-gray-700 mt-2">We&apos;ve received your message and will reply to {v.email.trim()}.</p>
-          <p className="text-xs text-gray-500 mt-4">Demo: this message is not sent yet. Delivery arrives with the backend.</p>
+          <p className="text-ink mt-2">We&apos;ve received your message and will reply to {v.email.trim()}.</p>
+          <p className="text-xs text-muted mt-4">Demo: this message is not sent yet. Delivery arrives with the backend.</p>
         </div>
       ) : (
         <form onSubmit={submit} noValidate className="grid gap-5">
@@ -51,7 +51,7 @@ export default function ContactPage() {
           <div className="grid gap-1.5"><label htmlFor="message" className="text-sm font-semibold">Message <span className="text-red-700">*</span></label>
             <textarea {...bind("message")} rows={6} className={input} />{err("message")}</div>
           <button type="submit" className="bg-brand text-white py-3.5 rounded-lg font-semibold hover:bg-deep transition">Send message</button>
-          <p className="text-xs text-gray-500">Direct email and phone details will be added here before launch.</p>
+          <p className="text-xs text-muted">Direct email and phone details will be added here before launch.</p>
         </form>
       )}
     </InfoPage>

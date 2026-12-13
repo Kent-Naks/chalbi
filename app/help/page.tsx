@@ -38,19 +38,19 @@ export default function HelpPage() {
       {FAQ.map((g) => (
         <section key={g.group}>
           <h2 className="text-[20px] font-semibold mb-3">{g.group}</h2>
-          <div className="border border-gray-200 rounded-2xl divide-y divide-gray-200 bg-white">
+          <div className="border border-line rounded-2xl divide-y divide-line bg-white">
             {g.items.map((it) => (
               <details key={it.q} className="group px-5 py-4">
                 <summary className="cursor-pointer font-semibold text-[15px] list-none flex justify-between items-center gap-4">
-                  {it.q}<span className="text-gray-400 group-open:rotate-45 transition text-xl leading-none" aria-hidden>+</span>
+                  {it.q}<span className="text-muted group-open:rotate-45 transition text-xl leading-none" aria-hidden>+</span>
                 </summary>
-                <p className="mt-3 text-[15px] text-gray-600 leading-relaxed">{it.a}</p>
+                <p className="mt-3 text-[15px] text-muted leading-relaxed">{it.a}</p>
               </details>
             ))}
           </div>
         </section>
       ))}
-      <p className="text-sm text-gray-600">Still stuck? <Link href="/contact" className="underline font-semibold">Contact us</Link>.</p>
+      <p className="text-sm text-muted">Still stuck? <Link href="/contact" className="underline font-semibold">Contact us</Link>.</p>
     </InfoPage>
   );
 }

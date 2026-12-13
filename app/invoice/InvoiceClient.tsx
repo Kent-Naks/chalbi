@@ -23,14 +23,14 @@ export default function InvoiceClient() {
   const invoiceNo = `CHB-${year}-${String(property.id).padStart(2, "0")}${checkIn.slice(5, 7)}${checkIn.slice(8, 10)}`;
 
   return (
-    <div className="max-w-[1040px] mx-auto px-6 py-12">
+    <div className="max-w-[1500px] mx-auto px-6 py-12">
       <div className="text-center mb-10">
         <div className="w-16 h-16 bg-brand rounded-full flex items-center justify-center text-white mx-auto mb-5 shadow-lg">
           <svg width="30" height="30" viewBox="0 0 24 24"><use href="#i-check"/></svg>
         </div>
         <h1 className="text-4xl">Booking confirmed</h1>
-        <p className="text-sm text-gray-500 mt-2">Invoice No. {invoiceNo} has been issued to {guestName}.</p>
-        {!hasBooking && <p className="text-xs text-gray-400 mt-1">Sample invoice. Book a stay to see your own.</p>}
+        <p className="text-sm text-muted mt-2">Invoice No. {invoiceNo} has been issued to {guestName}.</p>
+        {!hasBooking && <p className="text-xs text-muted mt-1">Sample invoice. Book a stay to see your own.</p>}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-[1.3fr_1fr] gap-6 items-start">
@@ -38,7 +38,7 @@ export default function InvoiceClient() {
           <div className="flex justify-between items-center p-6 bg-surface border-b border-line">
             <div>
               <h3 className="font-semibold text-base">Invoice</h3>
-              <span className="block text-[12.5px] text-gray-500 mt-0.5">Issued by Chalbi · Marsabit County</span>
+              <span className="block text-[12.5px] text-muted mt-0.5">Issued by Chalbi · Marsabit County</span>
             </div>
             <span className="text-[12.5px] font-semibold text-brand tracking-wider uppercase">{invoiceNo}</span>
           </div>
@@ -55,9 +55,9 @@ export default function InvoiceClient() {
               ...(hasBooking ? [{ label: "Paid with", value: params.get("method") === "card" ? "Card" : "M-Pesa" }] : []),
               { label: "Guests", value: hasBooking ? String(Math.max(Number(params.get("guests")) || 1, 1)) : "2" },
             ].map((row) => (
-              <div key={row.label} className="flex justify-between py-3.5 border-b border-gray-100 last:border-0">
-                <dt className="text-sm text-gray-500">{row.label}</dt>
-                <dd className="text-sm font-semibold text-gray-900 text-right">{row.value}</dd>
+              <div key={row.label} className="flex justify-between py-3.5 border-b border-line last:border-0">
+                <dt className="text-sm text-muted">{row.label}</dt>
+                <dd className="text-sm font-semibold text-ink text-right">{row.value}</dd>
               </div>
             ))}
           </dl>
@@ -72,7 +72,7 @@ export default function InvoiceClient() {
               <svg width="18" height="18" viewBox="0 0 24 24"><use href="#i-download"/></svg>
               Download invoice
             </button>
-            <p className="text-xs text-gray-400 text-center mt-2">Opens your browser&apos;s print dialog. Choose &ldquo;Save as PDF&rdquo;.</p>
+            <p className="text-xs text-muted text-center mt-2">Opens your browser&apos;s print dialog. Choose &ldquo;Save as PDF&rdquo;.</p>
           </div>
         </div>
 
@@ -82,12 +82,12 @@ export default function InvoiceClient() {
               <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center text-brand shadow-sm"><svg width="20" height="20" viewBox="0 0 24 24"><use href="#i-palm"/></svg></div>
               <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center text-brand shadow-sm"><svg width="18" height="18" viewBox="0 0 24 24"><use href="#i-drop"/></svg></div>
             </div>
-            <h3 className="font-semibold text-base text-gray-900">Thank you for booking with Chalbi</h3>
-            <p className="text-sm text-gray-500 mt-2 leading-relaxed">Your stay directly supports the maternal waiting shelters in Kalacha and obstetric fistula surgeries across Marsabit County.</p>
+            <h3 className="font-semibold text-base text-ink">Thank you for booking with Chalbi</h3>
+            <p className="text-sm text-muted mt-2 leading-relaxed">Your stay directly supports the maternal waiting shelters in Kalacha and obstetric fistula surgeries across Marsabit County.</p>
             <span className="inline-block mt-4 text-brand font-semibold text-[15px]">Karibu tena.</span>
           </div>
 
-          <div className="flex items-center gap-3 bg-soft border border-line rounded-xl p-4 text-[13.5px] font-semibold text-gray-900">
+          <div className="flex items-center gap-3 bg-soft border border-line rounded-xl p-4 text-[13.5px] font-semibold text-ink">
             <svg width="20" height="20" viewBox="0 0 24 24" className="text-brand"><use href="#i-heart"/></svg>
             <span>{kes(b.impact)} (20%) from your booking goes to maternal health.</span>
           </div>

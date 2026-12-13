@@ -30,12 +30,12 @@ export default function SafetyPage() {
           <h2 className="text-[20px] font-semibold mb-3">{s.title}</h2>
           <ul className="grid gap-2.5">
             {s.items.map((t) => (
-              <li key={t} className="flex gap-3 text-[15px] text-gray-700 leading-relaxed"><svg width="20" height="20" viewBox="0 0 24 24" className="text-brand shrink-0 mt-0.5"><use href="#i-check"/></svg>{t}</li>
+              <li key={t} className="flex gap-3 text-[15px] text-ink leading-relaxed"><svg width="20" height="20" viewBox="0 0 24 24" className="text-brand shrink-0 mt-0.5"><use href="#i-check"/></svg>{t}</li>
             ))}
           </ul>
         </section>
       ))}
-      <p className="text-sm text-gray-600">Questions about a trip? <Link href="/contact" className="underline font-semibold">Contact us</Link>.</p>
+      <p className="text-sm text-muted">Questions about a trip? <Link href="/contact" className="underline font-semibold">Contact us</Link>.</p>
     </InfoPage>
   );
 }

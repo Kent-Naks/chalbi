@@ -67,7 +67,7 @@ export default function BookClient({ property: p }: { property: Property }) {
     return (
       <div className="max-w-[560px] mx-auto px-6 py-16 text-center">
         <h1 className="text-2xl font-bold">Choose your dates first</h1>
-        <p className="text-gray-500 mt-2">We need check-in and check-out dates before you can pay.</p>
+        <p className="text-muted mt-2">We need check-in and check-out dates before you can pay.</p>
         <Link href={`/property/${p.id}`} className="inline-block mt-6 bg-deep text-white rounded-lg px-5 py-3 font-semibold">Back to {p.name}</Link>
       </div>
     );
@@ -95,13 +95,13 @@ export default function BookClient({ property: p }: { property: Property }) {
   }
 
   return (
-    <div className="max-w-[1040px] mx-auto px-6 py-8">
+    <div className="max-w-[1500px] mx-auto px-6 py-8">
       <div className="flex items-center gap-3 mb-6">
-        <Link href={back} aria-label="Back to property" className="w-9 h-9 rounded-full hover:bg-gray-100 flex items-center justify-center"><svg width="16" height="16" viewBox="0 0 24 24"><use href="#i-chev-left"/></svg></Link>
+        <Link href={back} aria-label="Back to property" className="w-9 h-9 rounded-full hover:bg-surface flex items-center justify-center"><svg width="16" height="16" viewBox="0 0 24 24"><use href="#i-chev-left"/></svg></Link>
         <h1 className="text-4xl">Confirm and pay</h1>
       </div>
 
-      <p className="mb-8 text-[13px] bg-soft border border-line rounded-xl px-4 py-3 text-gray-700">
+      <p className="mb-8 text-[13px] bg-soft border border-line rounded-xl px-4 py-3 text-ink">
         <strong>Demo mode:</strong> no money is taken, so please do not type a real card number. Real M-Pesa and card payments are added with the payments backend.
       </p>
 
@@ -109,9 +109,9 @@ export default function BookClient({ property: p }: { property: Property }) {
         <form onSubmit={pay} className="grid gap-8">
           <section>
             <h2 className="text-2xl mb-3">Your trip</h2>
-            <div className="flex justify-between py-3 border-b border-gray-100"><span className="font-semibold">Dates</span><span>{formatRange(checkIn, checkOut)}</span></div>
-            <div className="flex justify-between py-3 border-b border-gray-100"><span className="font-semibold">Room and rate</span><span className="text-right">{rate.label}</span></div>
-            <div className="flex justify-between py-3 border-b border-gray-100"><span className="font-semibold">Guests</span><span>{guests} guest{guests === 1 ? "" : "s"}</span></div>
+            <div className="flex justify-between py-3 border-b border-line"><span className="font-semibold">Dates</span><span>{formatRange(checkIn, checkOut)}</span></div>
+            <div className="flex justify-between py-3 border-b border-line"><span className="font-semibold">Room and rate</span><span className="text-right">{rate.label}</span></div>
+            <div className="flex justify-between py-3 border-b border-line"><span className="font-semibold">Guests</span><span>{guests} guest{guests === 1 ? "" : "s"}</span></div>
             <Link href={back} className="inline-block mt-3 text-sm font-semibold underline">Change</Link>
           </section>
 
@@ -168,23 +168,23 @@ export default function BookClient({ property: p }: { property: Property }) {
           <button type="submit" disabled={paying} className="bg-brand text-white py-4 rounded-lg font-semibold hover:bg-deep transition disabled:opacity-70">
             {paying ? (method === "card" ? "Authorising your card…" : "Waiting for M-Pesa confirmation…") : method === "card" ? `Pay ${kes(b.total)} by card` : `Pay ${kes(b.total)} with M-Pesa`}
           </button>
-          {paying && <p className="text-sm text-gray-500 -mt-4" role="status">Demo: simulating the payment.</p>}
+          {paying && <p className="text-sm text-muted -mt-4" role="status">Demo: simulating the payment.</p>}
         </form>
 
         <aside className="md:sticky md:top-[calc(var(--hdr)+20px)] border border-line rounded-2xl p-6 shadow-sm bg-white">
           <div className="flex gap-4 pb-5 border-b border-line">
-            <div className="relative w-28 h-24 rounded-xl overflow-hidden bg-gray-200 shrink-0"><Image src={p.images[0]} alt={p.name} fill sizes="112px" className="object-cover" /></div>
+            <div className="relative w-28 h-24 rounded-xl overflow-hidden bg-line shrink-0"><Image src={p.images[0]} alt={p.name} fill sizes="112px" className="object-cover" /></div>
             <div className="min-w-0">
-              <p className="text-xs text-gray-500">{p.type} in {p.locationName}, {p.subCounty}</p>
+              <p className="text-xs text-muted">{p.type} in {p.locationName}, {p.subCounty}</p>
               <p className="font-semibold truncate">{p.name}</p>
-              <p className="text-xs mt-1 text-gray-500">{rate.label}</p>
+              <p className="text-xs mt-1 text-muted">{rate.label}</p>
             </div>
           </div>
           <h2 className="text-xl mt-5 mb-3">Price details</h2>
           <div className="flex justify-between py-1"><span><Money kes={rate.price} /> × {nights} night{nights === 1 ? "" : "s"}</span><span><Money kes={b.subtotal} /></span></div>
           <div className="flex justify-between pt-4 mt-3 border-t border-line font-semibold"><span>Total</span><span><Money kes={b.total} /></span></div>
           <p className="text-xs text-muted mt-2">You are charged {kes(b.total)} in Kenya shillings.</p>
-          <p className="mt-4 flex items-center gap-2 text-[13px] text-gray-600"><svg width="16" height="16" viewBox="0 0 24 24" className="text-brand shrink-0"><use href="#i-heart"/></svg><span><Money kes={b.impact} /> (20%) supports maternal health in Marsabit.</span></p>
+          <p className="mt-4 flex items-center gap-2 text-[13px] text-muted"><svg width="16" height="16" viewBox="0 0 24 24" className="text-brand shrink-0"><use href="#i-heart"/></svg><span><Money kes={b.impact} /> (20%) supports maternal health in Marsabit.</span></p>
         </aside>
       </div>
     </div>

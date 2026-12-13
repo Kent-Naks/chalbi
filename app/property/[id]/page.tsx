@@ -8,6 +8,7 @@ import MessageHost from "../../../components/MessageHost";
 import FavoriteButton from "../../../components/FavoriteButton";
 import Money from "../../../components/Money";
 import PropertyCard from "../../../components/PropertyCard";
+import Reveal from "../../../components/Reveal";
 import { PHOTO_CATEGORIES, PROPERTIES, SUB_COUNTY_META, TOTAL_PROPERTIES, getProperty } from "../../../lib/data";
 
 export function generateStaticParams() {
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 export default function PropertyPage(props: { params: Promise<{ id: string }> }) {
   return (
-    <Suspense fallback={<div className="max-w-[1120px] mx-auto px-6 py-6"><div className="h-[420px] rounded-2xl bg-gray-100" /></div>}>
+    <Suspense fallback={<div className="max-w-[1120px] mx-auto px-6 py-6"><div className="h-[420px] rounded-2xl bg-surface" /></div>}>
       <PropertyContent params={props.params} />
     </Suspense>
   );
@@ -45,7 +46,7 @@ async function PropertyContent({ params }: { params: Promise<{ id: string }> }) 
 
   return (
     <div className="max-w-[1120px] mx-auto px-6 py-6">
-      <nav className="flex items-center gap-2 text-[13px] text-gray-500 mb-4">
+      <nav className="flex items-center gap-2 text-[13px] text-muted mb-4">
         <Link href="/" className="hover:underline">Chalbi</Link><span>/</span>
         <Link href="/marsabit" className="hover:underline">Marsabit</Link><span>/</span>
         <Link href={`/marsabit/${SUB_COUNTY_META[p.subCounty].slug}`} className="hover:underline">{p.subCounty}</Link><span>/</span>
@@ -57,20 +58,20 @@ async function PropertyContent({ params }: { params: Promise<{ id: string }> }) 
         <h1 className="text-4xl">{p.name}</h1>
         <FavoriteButton id={p.id} name={p.name} variant="inline" />
       </div>
-      <p className="text-sm text-gray-700 mt-1 mb-5 flex flex-wrap items-center gap-x-2">
+      <p className="text-sm text-ink mt-1 mb-5 flex flex-wrap items-center gap-x-2">
         <span className="font-semibold">{p.type}</span>·
         <span>{p.locationName}, {p.subCounty}, Marsabit County</span>
       </p>
 
       <PropertyGallery images={p.images} name={p.name} categories={categories} />
-      {p.photosArePlaceholder && <p className="text-xs text-gray-500 mt-2">Sample photos and categories. {p.name}&apos;s own photos, tagged by the host, will replace these once the listing is approved.</p>}
+      {p.photosArePlaceholder && <p className="text-xs text-muted mt-2">Sample photos and categories. {p.name}&apos;s own photos, tagged by the host, will replace these once the listing is approved.</p>}
 
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_380px] gap-12 mt-8 items-start">
         <div className="min-w-0">
           <div className="flex items-center justify-between gap-4 pb-6 border-b border-line">
             <div>
               <h2 className="text-2xl">{p.type} in {p.locationName}</h2>
-              <p className="text-gray-500 mt-1">Up to {p.maxGuests} guests · {p.rooms} room{p.rooms === 1 ? "" : "s"}{p.beds ? ` · ${p.beds} beds` : ""}</p>
+              <p className="text-muted mt-1">Up to {p.maxGuests} guests · {p.rooms} room{p.rooms === 1 ? "" : "s"}{p.beds ? ` · ${p.beds} beds` : ""}</p>
             </div>
             <span className="w-14 h-14 rounded-full bg-deep text-white flex items-center justify-center text-xl font-semibold shrink-0" aria-hidden>{p.host.name.charAt(0)}</span>
           </div>
@@ -79,26 +80,26 @@ async function PropertyContent({ params }: { params: Promise<{ id: string }> }) 
             {highlights.map((h) => (
               <li key={h.title} className="flex gap-4">
                 <svg width="26" height="26" viewBox="0 0 24 24" className="text-brand shrink-0 mt-0.5"><use href={h.icon}/></svg>
-                <div><p className="font-semibold">{h.title}</p><p className="text-sm text-gray-500">{h.body}</p></div>
+                <div><p className="font-semibold">{h.title}</p><p className="text-sm text-muted">{h.body}</p></div>
               </li>
             ))}
           </ul>
 
           <section className="py-6 border-b border-line">
             <h2 className="text-2xl mb-3">About this place</h2>
-            <p className="text-gray-700 leading-relaxed">{p.description}</p>
+            <p className="text-ink leading-relaxed">{p.description}</p>
           </section>
 
           <section className="py-6 border-b border-line">
             <h2 className="text-2xl mb-1">Rooms and rates</h2>
-            <p className="text-sm text-gray-500 mb-4">Price per night in KES, as supplied by the host.</p>
-            <ul className="divide-y divide-gray-100 border border-line rounded-2xl">
+            <p className="text-sm text-muted mb-4">Price per night in KES, as supplied by the host.</p>
+            <ul className="divide-y divide-line border border-line rounded-2xl">
               {p.rates.map((r) => (
                 <li key={r.label} className="flex justify-between gap-4 px-4 py-3 text-[15px]"><span>{r.label}</span><span className="font-semibold shrink-0"><Money kes={r.price} /></span></li>
               ))}
             </ul>
-            {p.rateNote && <p className="text-sm text-gray-600 mt-3">{p.rateNote}</p>}
-            {p.groupRates && <p className="text-sm text-gray-600 mt-2"><span className="font-semibold">Groups:</span> {p.groupRates}</p>}
+            {p.rateNote && <p className="text-sm text-muted mt-3">{p.rateNote}</p>}
+            {p.groupRates && <p className="text-sm text-muted mt-2"><span className="font-semibold">Groups:</span> {p.groupRates}</p>}
           </section>
 
           <section className="py-6 border-b border-line">
@@ -113,10 +114,10 @@ async function PropertyContent({ params }: { params: Promise<{ id: string }> }) 
           {p.conference && (
             <section className="py-6 border-b border-line">
               <h2 className="text-2xl mb-3">Meetings and events</h2>
-              <p className="text-gray-700">Conference space for up to {p.conference.capacity} people{p.conference.rate ? `. Package rate as supplied by the host: ${p.conference.rate}.` : "."}</p>
-              {p.conference.note && <p className="text-sm text-gray-600 mt-2">{p.conference.note}</p>}
+              <p className="text-ink">Conference space for up to {p.conference.capacity} people{p.conference.rate ? `. Package rate as supplied by the host: ${p.conference.rate}.` : "."}</p>
+              {p.conference.note && <p className="text-sm text-muted mt-2">{p.conference.note}</p>}
               <ul className="mt-4 flex flex-wrap gap-2">
-                {p.conference.facilities.map((f) => <li key={f} className="text-sm bg-gray-100 text-gray-700 rounded-full px-3 py-1">{f}</li>)}
+                {p.conference.facilities.map((f) => <li key={f} className="text-sm bg-surface text-ink rounded-full px-3 py-1">{f}</li>)}
               </ul>
             </section>
           )}
@@ -143,29 +144,29 @@ async function PropertyContent({ params }: { params: Promise<{ id: string }> }) 
                 <span className="w-24 h-24 rounded-full bg-deep text-white flex items-center justify-center text-4xl font-semibold">{p.host.name.charAt(0)}</span>
                 <p className="mt-3 text-xl font-semibold">{p.host.name}</p>
               </div>
-              <div className="flex-1 text-[15px] text-gray-700">
+              <div className="flex-1 text-[15px] text-ink">
                 <ul className="grid gap-1.5 mb-5">
                   <li>Details on this page were supplied by the host through the Chalbi onboarding form.</li>
                   <li>Ask about rooms, meals, check-in times or group rates by message.</li>
                 </ul>
                 <MessageHost propertyId={p.id} hostName={p.host.name} propertyName={p.name} />
-                <p className="text-xs text-gray-500 mt-4">To protect your payment, always pay and message through Chalbi.</p>
+                <p className="text-xs text-muted mt-4">To protect your payment, always pay and message through Chalbi.</p>
               </div>
             </div>
           </section>
 
           <section className="py-6 border-b border-line">
             <h2 className="text-2xl mb-3">Where you&apos;ll be</h2>
-            <p className="text-gray-700">{p.address}, {p.locationName}, {p.subCounty}, Marsabit County</p>
-            <div className="mt-4 h-48 rounded-2xl bg-gray-100 border border-line flex items-center justify-center text-sm text-gray-500">Map arrives with the live listings</div>
+            <p className="text-ink">{p.address}, {p.locationName}, {p.subCounty}, Marsabit County</p>
+            <div className="mt-4 h-48 rounded-2xl bg-surface border border-line flex items-center justify-center text-sm text-muted">Map arrives with the live listings</div>
           </section>
 
           <section className="py-6">
             <h2 className="text-2xl mb-4">Things to know</h2>
-            <div className="grid sm:grid-cols-3 gap-6 text-sm text-gray-700">
+            <div className="grid sm:grid-cols-3 gap-6 text-sm text-ink">
               <div><p className="font-semibold mb-2">House rules</p><p>Check-in and checkout times: ask the host.</p></div>
               <div><p className="font-semibold mb-2">Safety</p><p>Host reachable by message through Chalbi.</p></div>
-              <div><p className="font-semibold mb-2">Cancellation</p><p>Free cancellation up to 7 days before check-in.</p><p className="text-xs text-gray-500 mt-1">Placeholder policy, to be confirmed.</p></div>
+              <div><p className="font-semibold mb-2">Cancellation</p><p>Free cancellation up to 7 days before check-in.</p><p className="text-xs text-muted mt-1">Placeholder policy, to be confirmed.</p></div>
             </div>
           </section>
         </div>
@@ -178,11 +179,12 @@ async function PropertyContent({ params }: { params: Promise<{ id: string }> }) 
       </div>
 
       {nearby.length > 0 && (
-        <section className="pt-14">
-          <p className="text-xs font-semibold tracking-[0.14em] uppercase text-accent mb-1">Also in {p.subCounty}</p>
-          <h2 className="text-3xl mb-5">More places nearby</h2>
-          <ul className="bleed flex gap-5 overflow-x-auto no-scrollbar snap-x pb-4">
-            {nearby.map((x) => <li key={x.id} className="w-[270px] shrink-0 snap-start"><PropertyCard prop={x} /></li>)}
+        <section className="pt-16">
+          <div className="sh">
+            <Reveal dir="left"><p className="eyebrow">Also in {p.subCounty}</p><h2>More places nearby</h2></Reveal>
+          </div>
+          <ul className="bleed rail">
+            {nearby.map((x, i) => <Reveal key={x.id} as="li" dir="right" delay={Math.min(i, 5) * 90}><PropertyCard prop={x} /></Reveal>)}
           </ul>
         </section>
       )}

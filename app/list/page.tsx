@@ -3,7 +3,7 @@ import ListClient from "./ListClient";
 
 export default function ListPage() {
   return (
-    <Suspense fallback={<div className="max-w-[1280px] mx-auto px-6 py-10 text-gray-500">Loading stays…</div>}>
+    <Suspense fallback={<div className="max-w-[1500px] mx-auto px-6 py-10 text-muted">Loading stays…</div>}>
       <ListClient />
     </Suspense>
   );

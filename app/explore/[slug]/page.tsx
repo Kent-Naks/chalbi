@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default function ExplorePage(props: { params: Promise<{ slug: string }> }) {
   return (
-    <Suspense fallback={<div className="max-w-[1280px] mx-auto px-6 py-6"><div className="h-[360px] rounded-3xl bg-gray-100" /></div>}>
+    <Suspense fallback={<div className="max-w-[1500px] mx-auto px-6 py-6"><div className="h-[360px] rounded-3xl bg-surface" /></div>}>
       <Guide params={props.params} />
     </Suspense>
   );
@@ -40,14 +40,14 @@ async function Guide({ params }: { params: Promise<{ slug: string }> }) {
   const others = GUIDES.filter((x) => x.slug !== g.slug);
 
   return (
-    <div className="max-w-[1280px] mx-auto px-6 py-6">
-      <nav className="flex items-center gap-2 text-[13px] text-gray-500 mb-4">
+    <div className="max-w-[1500px] mx-auto px-6 py-6">
+      <nav className="flex items-center gap-2 text-[13px] text-muted mb-4">
         <Link href="/" className="hover:underline">Chalbi</Link><span>/</span>
         <Link href="/marsabit" className="hover:underline">Marsabit</Link><span>/</span>
-        <span className="text-gray-900">{g.title}</span>
+        <span className="text-ink">{g.title}</span>
       </nav>
 
-      <div className="relative w-full h-[380px] rounded-3xl overflow-hidden bg-gray-200 mb-10 flex items-end">
+      <div className="relative w-full h-[380px] rounded-3xl overflow-hidden bg-line mb-10 flex items-end">
         <Image src={g.hero} alt={g.title} fill priority sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
         <div className="relative z-10 p-10 text-white">
@@ -58,8 +58,8 @@ async function Guide({ params }: { params: Promise<{ slug: string }> }) {
 
       <div className="grid md:grid-cols-[1.4fr_1fr] gap-12 mb-12">
         <div>
-          {g.intro.map((t) => <p key={t} className="text-[16px] text-gray-700 leading-relaxed mb-4">{t}</p>)}
-          <p className="text-[15px] text-gray-500 italic">[Full destination write-up to come]</p>
+          {g.intro.map((t) => <p key={t} className="text-[16px] text-ink leading-relaxed mb-4">{t}</p>)}
+          <p className="text-[15px] text-muted italic">[Full destination write-up to come]</p>
         </div>
         <div>
           <h2 className="text-lg font-semibold mb-3">Don&apos;t miss</h2>
@@ -73,7 +73,7 @@ async function Guide({ params }: { params: Promise<{ slug: string }> }) {
 
       <div className="grid grid-cols-3 gap-3 mb-14">
         {g.photos.map((src, i) => (
-          <div key={src} className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-gray-200">
+          <div key={src} className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-line">
             <Image src={src} alt={`${g.title}, photo ${i + 1}`} fill sizes="33vw" className="object-cover" />
           </div>
         ))}
@@ -90,7 +90,7 @@ async function Guide({ params }: { params: Promise<{ slug: string }> }) {
       <h2 className="text-lg font-semibold mb-4">More to explore</h2>
       <div className="grid sm:grid-cols-2 gap-5">
         {others.map((o) => (
-          <Link key={o.slug} href={`/explore/${o.slug}`} className="group relative h-40 rounded-2xl overflow-hidden bg-gray-200 flex items-end">
+          <Link key={o.slug} href={`/explore/${o.slug}`} className="group relative h-40 rounded-2xl overflow-hidden bg-line flex items-end">
             <Image src={o.hero} alt={o.title} fill sizes="50vw" className="object-cover group-hover:scale-105 transition duration-500" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
             <span className="relative z-10 p-5 text-white font-semibold text-lg">{o.title}</span>
