@@ -1,5 +1,6 @@
 "use client";
 
+import ImpactWave from "../../../components/ImpactWave";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -107,6 +108,7 @@ export default function BookClient({ property: p }: { property: Property }) {
 
       <div className="grid grid-cols-1 md:grid-cols-[1fr_400px] gap-14 items-start">
         <form onSubmit={pay} className="grid gap-8">
+          <div className="panel-box grid gap-8">
           <section>
             <h2 className="text-2xl mb-3">Your trip</h2>
             <div className="flex justify-between py-3 border-b border-line"><span className="font-semibold">Dates</span><span>{formatRange(checkIn, checkOut)}</span></div>
@@ -124,8 +126,9 @@ export default function BookClient({ property: p }: { property: Property }) {
               <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" className={field} />
             </label>
           </section>
+          </div>
 
-          <section className="grid gap-4">
+          <section className="panel-box grid gap-4">
             <h2 className="text-2xl">How would you like to pay?</h2>
             <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3" role="tablist" aria-label="Payment method">
               {([["mpesa", "M-Pesa", "Mobile money, Kenya"], ["card", "Card", "Visa, Mastercard, Amex"]] as const).map(([key, title, sub]) => (
@@ -163,12 +166,11 @@ export default function BookClient({ property: p }: { property: Property }) {
               </div>
             )}
             {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+            <button type="submit" disabled={paying} className="bg-brand text-white py-4 rounded-lg font-semibold hover:bg-deep transition disabled:opacity-70">
+              {paying ? (method === "card" ? "Authorising your card…" : "Waiting for M-Pesa confirmation…") : method === "card" ? `Pay ${kes(b.total)} by card` : `Pay ${kes(b.total)} with M-Pesa`}
+            </button>
+            {paying && <p className="text-sm text-muted" role="status">Demo: simulating the payment.</p>}
           </section>
-
-          <button type="submit" disabled={paying} className="bg-brand text-white py-4 rounded-lg font-semibold hover:bg-deep transition disabled:opacity-70">
-            {paying ? (method === "card" ? "Authorising your card…" : "Waiting for M-Pesa confirmation…") : method === "card" ? `Pay ${kes(b.total)} by card` : `Pay ${kes(b.total)} with M-Pesa`}
-          </button>
-          {paying && <p className="text-sm text-muted -mt-4" role="status">Demo: simulating the payment.</p>}
         </form>
 
         <aside className="md:sticky md:top-[calc(var(--hdr)+20px)] border border-line rounded-2xl p-6 shadow-sm bg-white">
@@ -184,7 +186,7 @@ export default function BookClient({ property: p }: { property: Property }) {
           <div className="flex justify-between py-1"><span><Money kes={rate.price} /> × {nights} night{nights === 1 ? "" : "s"}</span><span><Money kes={b.subtotal} /></span></div>
           <div className="flex justify-between pt-4 mt-3 border-t border-line font-semibold"><span>Total</span><span><Money kes={b.total} /></span></div>
           <p className="text-xs text-muted mt-2">You are charged {kes(b.total)} in Kenya shillings.</p>
-          <p className="mt-4 flex items-center gap-2 text-[13px] text-muted"><svg width="16" height="16" viewBox="0 0 24 24" className="text-brand shrink-0"><use href="#i-heart"/></svg><span><Money kes={b.impact} /> (20%) supports maternal health in Marsabit.</span></p>
+          <ImpactWave kes={b.impact} tail="of this booking supports maternal health in Marsabit." />
         </aside>
       </div>
     </div>

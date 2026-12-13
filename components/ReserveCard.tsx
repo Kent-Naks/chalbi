@@ -1,5 +1,6 @@
 "use client";
 
+import ImpactWave from "./ImpactWave";
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Money, { useMoney } from "./Money";
@@ -91,7 +92,7 @@ export default function ReserveCard({ id, rates, defaultRate, maxGuests }: {
         <div className="mt-5 text-[15px]">
           <div className="flex justify-between py-1"><span className="underline"><Money kes={price} /> × {nights} night{nights === 1 ? "" : "s"}</span><span><Money kes={b.subtotal} /></span></div>
           <div className="flex justify-between pt-4 mt-3 border-t border-line font-semibold"><span>Total</span><span><Money kes={b.total} /></span></div>
-          <p className="mt-3 flex items-center gap-2 text-[13px] text-muted"><svg width="16" height="16" viewBox="0 0 24 24" className="text-brand shrink-0"><use href="#i-heart"/></svg><span><Money kes={b.impact} /> (20%) of this booking supports maternal health.</span></p>
+          <ImpactWave kes={b.impact} />
         </div>
       )}
     </div>

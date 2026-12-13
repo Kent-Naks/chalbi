@@ -258,3 +258,16 @@ html.anim [data-rv].in { opacity: 1; transform: none; }
   .bar i, .split i { transition: none; }
   .fl, .mq .track { animation: none; }
 }
+
+/* Booking: the 20% line stands out, with a gentle wave through the letters */
+@keyframes waveY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3.5px); } }
+.impact-wave { display: flex; align-items: flex-start; gap: 10px; margin-top: 16px; padding: 14px 16px; border-radius: 16px 6px 16px 6px; background: var(--deep); color: #fff; font-weight: 700; font-size: 15.5px; line-height: 1.45; box-shadow: 0 8px 20px rgba(10,40,36,.22); }
+.impact-wave svg { margin-top: 2px; }
+.wave-l { display: inline-block; animation: waveY 1.9s ease-in-out infinite; animation-delay: calc(var(--i) * 70ms); }
+.wave-l.amt { color: #ffd27a; }
+.wave-text { overflow-wrap: break-word; word-break: normal; }
+@media (prefers-reduced-motion: reduce) { .wave-l { animation: none; } }
+
+/* Booking page panels */
+.panel-box { border: 1.5px solid var(--line); border-radius: 30px 8px 30px 8px; background: #fff; padding: 28px; box-shadow: 0 10px 30px rgba(19,32,30,.06); }
+@media (max-width: 640px) { .panel-box { padding: 20px; border-radius: 22px 6px 22px 6px; } }
