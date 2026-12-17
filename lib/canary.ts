@@ -1,6 +1,6 @@
 // Security canaries: decoy URLs that nothing legitimate ever visits. A hit means a scanner or attacker is probing.
 // Each hit is written to the server log as one "[CANARY]" JSON line. To get a real alert, set CANARY_WEBHOOK_URL
-// (an n8n Webhook node URL) and each hit is also posted there as JSON.
+// (a Discord or Slack webhook URL, or an n8n Webhook node) and each hit is also posted there as JSON.
 
 const seen = new Map<string, number>();
 
@@ -18,8 +18,8 @@ export function tripCanary(name: string, req: Request, extra?: Record<string, un
   console.warn("[CANARY]", JSON.stringify(hit));
   const hook = process.env.CANARY_WEBHOOK_URL;
   if (hook) {
-    // One flat JSON object for n8n: canary, method, path, ip, ua, at, plus a ready-made "message" line to put in an email.
+    // One flat JSON object. "content" is read by Discord, "text" by Slack, "message" by n8n. Fields: canary, method, path, ip, ua, at, plus a ready-made "message" line to put in an email.
     const message = `Chalbi alert: ${name} was hit from ${ip} on ${hit.path}`;
-    void fetch(hook, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...hit, message }) }).catch(() => {});
+    void fetch(hook, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...hit, message, content: message, text: message }) }).catch(() => {});
   }
 }
