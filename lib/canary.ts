@@ -17,7 +17,9 @@ export function tripCanary(name: string, req: Request, extra?: Record<string, un
   const hit = { canary: name, method: req.method, path: new URL(req.url).pathname, ip, ua: (h.get("user-agent") ?? "").slice(0, 160), at: new Date(now).toISOString(), ...extra };
   console.warn("[CANARY]", JSON.stringify(hit));
   const hook = process.env.CANARY_WEBHOOK_URL;
+  // "content" is what Discord reads, "text" is what Slack reads; n8n gets every field.
+  const msg = `🚨 Chalbi canary tripped: ${name} from ${ip} (${hit.path})`;
   if (hook) {
-    void fetch(hook, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: `Chalbi canary tripped: ${name} from ${ip} (${hit.path})`, ...hit }) }).catch(() => {});
+    void fetch(hook, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...hit, text: msg, content: msg }) }).catch(() => {});
   }
 }
