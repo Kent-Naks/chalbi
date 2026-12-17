@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+# Well-behaved crawlers stay out of these. Anything that goes there anyway is logged as a canary hit.
+Disallow: /admin-chalbi
+Disallow: /backup.sql
+Disallow: /api/

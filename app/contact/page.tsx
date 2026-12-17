@@ -1,5 +1,6 @@
 "use client";
 
+import Honeypot, { caughtBot } from "../../components/Honeypot";
 import { useState } from "react";
 import InfoPage from "../../components/InfoPage";
 
@@ -12,8 +13,9 @@ export default function ContactPage() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [sent, setSent] = useState<string | null>(null);
 
-  function submit(e: React.FormEvent) {
+  function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (caughtBot(e.currentTarget, "contact")) return;
     const er: Record<string, string> = {};
     if (!v.name.trim()) er.name = "Enter your name.";
     if (!v.email.trim()) er.email = "Email is required.";
@@ -42,6 +44,7 @@ export default function ContactPage() {
         </div>
       ) : (
         <form onSubmit={submit} noValidate className="grid gap-5">
+          <Honeypot />
           <div className="grid gap-5 sm:grid-cols-2">
             <div className="grid gap-1.5"><label htmlFor="name" className="text-sm font-semibold">Name <span className="text-red-700">*</span></label><input {...bind("name")} autoComplete="name" className={input} />{err("name")}</div>
             <div className="grid gap-1.5"><label htmlFor="email" className="text-sm font-semibold">Email <span className="text-red-700">*</span></label><input {...bind("email")} type="email" autoComplete="email" className={input} />{err("email")}</div>

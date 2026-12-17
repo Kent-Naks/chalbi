@@ -1,5 +1,6 @@
 "use client";
 
+import Honeypot, { caughtBot } from "../../components/Honeypot";
 import Link from "next/link";
 import { useState } from "react";
 import Reveal from "../../components/Reveal";
@@ -99,8 +100,9 @@ export default function ListYourPropertyPage() {
     set("amenities", v.amenities.includes(a) ? v.amenities.filter((x) => x !== a) : [...v.amenities, a]);
   }
 
-  function submit(e: React.FormEvent) {
+  function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (caughtBot(e.currentTarget, "list-your-property")) return;
     setAttempted(true);
     const found = validate(v, photos);
     setErrors(found);
@@ -178,6 +180,7 @@ export default function ListYourPropertyPage() {
           <p className="text-xs text-muted mb-6 font-medium"><span className="text-red-700">*</span> Required</p>
 
           <form onSubmit={submit} noValidate className="grid gap-12">
+          <Honeypot />
             <Section n={1} title="About your property">
               <Field id="name" label="Property name" error={err("name")}>
                 <input {...a("name")} value={v.name} onChange={(e) => set("name", e.target.value)} className={input} placeholder="e.g. Kalacha Guesthouse" />

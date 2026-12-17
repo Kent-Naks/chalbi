@@ -62,6 +62,8 @@ export default function RootLayout({
         <main className="flex-grow">
           {children}
         </main>
+        {/* Bait link only crawlers follow; /admin-chalbi is a logged canary and is disallowed in robots.txt. */}
+        <a href="/admin-chalbi" rel="nofollow" tabIndex={-1} aria-hidden="true" style={{ position: "absolute", left: "-10000px" }}>Admin</a>
         <RemindBand />
         <Footer />
 

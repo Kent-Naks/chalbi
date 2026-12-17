@@ -1,5 +1,6 @@
 "use client";
 
+import Honeypot, { caughtBot } from "../../components/Honeypot";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
@@ -25,8 +26,9 @@ function SignInForm() {
   const why = WHY[params.get("why") ?? ""];
   const next = safeNext(params.get("next"));
 
-  function submit(e: React.FormEvent) {
+  function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (caughtBot(e.currentTarget, "signin")) return;
     if (!name.trim()) { setError("Enter your name."); return; }
     if (!/^\S+@\S+\.\S+$/.test(email.trim())) { setError("Enter a valid email address."); return; }
     // Demo account: kept in this browser only until the database backend is in place.
@@ -48,6 +50,7 @@ function SignInForm() {
           </div>
         ) : (
           <form className="grid gap-5" onSubmit={submit} noValidate>
+            <Honeypot />
             <label className="grid gap-1.5 text-sm font-semibold">Full name
               <input value={name} onChange={(e) => { setName(e.target.value); setError(""); }} autoComplete="name" className={field} placeholder="Amina Hassan" />
             </label>

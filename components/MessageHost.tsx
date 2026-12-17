@@ -1,5 +1,6 @@
 "use client";
 
+import Honeypot, { caughtBot } from "./Honeypot";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useUser } from "@/lib/prefs";
@@ -54,8 +55,9 @@ export default function MessageHost({ propertyId, hostName, propertyName }: { pr
     if (open) endRef.current?.scrollIntoView({ block: "end" });
   }, [open, msgs]);
 
-  function send(e: React.FormEvent) {
+  function send(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (caughtBot(e.currentTarget, "message-host")) return;
     const t = text.trim();
     if (!t) return;
     const next = [...msgs, { id: msgs.length + 1, text: t, at: new Date().toISOString() }];
@@ -96,7 +98,8 @@ export default function MessageHost({ propertyId, hostName, propertyName }: { pr
               <div ref={endRef} />
             </div>
 
-            <form onSubmit={send} className="flex gap-2 p-4 border-t border-line">
+            <form onSubmit={send} className="relative flex gap-2 p-4 border-t border-line">
+              <Honeypot />
               <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Write a message…" aria-label="Message" className="flex-1 border border-line rounded-full px-4 py-2.5 text-sm outline-none focus:border-brand" />
               <button type="submit" disabled={!text.trim()} className="bg-brand text-white rounded-full px-5 text-sm font-semibold disabled:opacity-40">Send</button>
             </form>
